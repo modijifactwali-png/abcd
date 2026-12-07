@@ -1,0 +1,6 @@
+{
+  "name": "TOOLORA",
+  "description": "Free online tools platform for everyday digital tasks. Compress images, merge and split PDFs, calculate numbers, format JSON, generate QR codes, and more — all processed privately in your browser.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
