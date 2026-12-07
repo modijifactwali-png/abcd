@@ -1,0 +1,249 @@
+import React, { useEffect, useState } from 'react';
+import { ArrowRight, Check, ChevronDown, ShieldCheck } from 'lucide-react';
+import { CATEGORY_MAP, TOOL_MAP, type ToolMeta } from '../data/toolsCatalog';
+import { Link } from '../lib/router';
+import { useSEO } from '../lib/seo';
+import { recordRecentTool } from '../lib/platform';
+import { Breadcrumbs } from './Breadcrumbs';
+import { ToolIcon } from './ToolIcon';
+import { AdSlot } from './AdSlot';
+
+interface ToolPageLayoutProps {
+  tool: ToolMeta;
+  children: React.ReactNode;
+}
+
+export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
+  const category = CATEGORY_MAP[tool.category];
+  const relatedTools = tool.relatedSlugs
+    .map((slug) => TOOL_MAP[slug])
+    .filter(Boolean);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  useEffect(() => {
+    recordRecentTool(tool.slug);
+    setOpenFaq(0);
+  }, [tool.slug]);
+
+  const breadcrumbs = [
+    { name: 'Home', path: '/' },
+    { name: category.name, path: category.path },
+    { name: tool.name, path: tool.path },
+  ];
+
+  useSEO({
+    title: tool.seoTitle,
+    description: tool.seoDescription,
+    path: tool.path,
+    breadcrumbs,
+    toolSchema: {
+      name: `${tool.name} — Toolixoo`,
+      description: tool.seoDescription,
+      category: category.name,
+    },
+    faqs: tool.faqs,
+  });
+
+  return (
+    <article className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+      <Breadcrumbs items={breadcrumbs} />
+
+      {/* Tool heading & intro */}
+      <header className="mb-8">
+        <div className="mb-2 flex items-center gap-2 text-xs font-medium text-[#2563EB]">
+          <Link to={category.path} className="hover:underline">
+            {category.name}
+          </Link>
+          <span aria-hidden="true" className="text-slate-300">·</span>
+          <span className="text-[#64748B]">Runs locally in your browser · Zero file uploads</span>
+        </div>
+        <h1 className="text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
+          {tool.name}
+        </h1>
+        <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#475569]">
+          {tool.intro}
+        </p>
+      </header>
+
+      {/* Main prominent tool interface */}
+      <section
+        aria-label={`${tool.name} workspace`}
+        className="surface-card rounded-xl p-5 sm:p-7"
+      >
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5 text-xs text-[#64748B]">
+          <span className="inline-flex items-center gap-1.5 font-medium text-[#334155]">
+            <ShieldCheck className="h-4 w-4 text-[#16A34A] shrink-0" aria-hidden="true" />
+            100% browser-local execution · Your files and inputs never leave this device
+          </span>
+          <span className="text-[11px] text-[#64748B]">
+            No sign-up · No watermarks
+          </span>
+        </div>
+        {children}
+      </section>
+
+      {/* Reserved safe AdSense slot AFTER the primary tool controls */}
+      <AdSlot placement="toolAfterMain" />
+
+      {/* Tool-specific SEO & explanatory content */}
+      <div className="mt-14 space-y-12 border-t border-slate-200 pt-12">
+        {/* Step-by-step instructions */}
+        <section aria-labelledby="how-to-use-heading">
+          <h2 id="how-to-use-heading" className="text-xl font-bold text-[#0F172A]">
+            How to Use {tool.name}
+          </h2>
+          <ol className="mt-4 grid gap-3 sm:grid-cols-2">
+            {tool.instructions.map((step, index) => (
+              <li
+                key={index}
+                className="flex gap-3.5 rounded-lg border border-slate-200 bg-white p-4"
+              >
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-blue-50 text-xs font-bold text-[#2563EB] tabular-nums">
+                  {index + 1}
+                </span>
+                <p className="text-sm leading-relaxed text-[#475569]">{step}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* Key features & Practical use cases */}
+        <section className="grid gap-8 md:grid-cols-2">
+          <div>
+            <h2 className="text-xl font-bold text-[#0F172A]">Key Features</h2>
+            <ul className="mt-4 space-y-2.5">
+              {tool.features.map((feat, idx) => (
+                <li key={idx} className="flex items-start gap-2.5 text-sm leading-relaxed text-[#475569]">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" aria-hidden="true" />
+                  <span>{feat}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="text-xl font-bold text-[#0F172A]">Practical Use Cases</h2>
+            <ul className="mt-4 space-y-2.5">
+              {tool.useCases.map((useCase, idx) => (
+                <li key={idx} className="flex items-start gap-2.5 text-sm leading-relaxed text-[#475569]">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2563EB]" aria-hidden="true" />
+                  <span>{useCase}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* How it works + Supported formats & limitations */}
+        <section className="grid gap-8 border-t border-slate-200 pt-10 md:grid-cols-2">
+          <div>
+            <h2 className="text-xl font-bold text-[#0F172A]">How It Works</h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#475569]">
+              {tool.howItWorks}
+            </p>
+          </div>
+
+          <div>
+            <h2 className="text-xl font-bold text-[#0F172A]">
+              Supported Formats &amp; Limitations
+            </h2>
+            <ul className="mt-3 space-y-2 text-sm leading-relaxed text-[#475569]">
+              {tool.supportedAndLimitations.map((item, idx) => (
+                <li key={idx} className="flex items-start gap-2">
+                  <span className="text-slate-400" aria-hidden="true">—</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Reserved AdSense slot for long content sections */}
+        <AdSlot placement="longContent" />
+
+        {/* Tool-specific FAQs */}
+        <section aria-labelledby="tool-faq-heading" className="border-t border-slate-200 pt-10">
+          <h2 id="tool-faq-heading" className="text-xl font-bold text-[#0F172A]">
+            Frequently Asked Questions
+          </h2>
+          <div className="mt-4 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
+            {tool.faqs.map((faq, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div key={idx}>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-[#0F172A] hover:bg-slate-50/70 transition-colors cursor-pointer"
+                  >
+                    <span>{faq.question}</span>
+                    <ChevronDown
+                      className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${
+                        isOpen ? 'rotate-180 text-[#2563EB]' : ''
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 pb-4 text-sm leading-relaxed text-[#475569]">
+                      {faq.answer}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Related tools */}
+        {relatedTools.length > 0 && (
+          <section aria-labelledby="related-tools-heading" className="border-t border-slate-200 pt-10">
+            <div className="flex items-center justify-between">
+              <h2 id="related-tools-heading" className="text-xl font-bold text-[#0F172A]">
+                Related Tools
+              </h2>
+              <Link
+                to={category.path}
+                className="text-sm font-medium text-[#2563EB] hover:text-[#1D4ED8] inline-flex items-center gap-1"
+              >
+                All {category.name}
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="mt-4 grid gap-4 sm:grid-cols-3">
+              {relatedTools.map((rel) => (
+                <Link
+                  key={rel.slug}
+                  to={rel.path}
+                  className="surface-card-interactive group flex flex-col rounded-xl p-5"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[#2563EB]">
+                      <ToolIcon name={rel.iconName} className="h-4 w-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <h3 className="text-sm font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors truncate">
+                        {rel.name}
+                      </h3>
+                      <p className="text-xs text-[#64748B]">
+                        {CATEGORY_MAP[rel.category].name}
+                      </p>
+                    </div>
+                  </div>
+                  <p className="mt-3 flex-1 text-xs leading-relaxed text-[#64748B]">
+                    {rel.shortDescription}
+                  </p>
+                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB]">
+                    Open Tool
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+    </article>
+  );
+}

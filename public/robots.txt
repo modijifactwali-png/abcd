@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /404/
+Disallow: /api/
+
+# Replace https://toolixoo.app with your live production domain before launch
+Sitemap: https://toolixoo.app/sitemap.xml

@@ -1,0 +1,962 @@
+import { useState } from 'react';
+import { PDFDocument, degrees } from 'pdf-lib';
+import * as pdfjsLib from 'pdfjs-dist';
+import pdfjsWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+import {
+  Download,
+  RotateCcw,
+  RotateCw,
+  AlertCircle,
+  Loader2,
+  ArrowUp,
+  ArrowDown,
+  Trash2,
+  Check,
+  Minimize2,
+  Save,
+} from 'lucide-react';
+import { FileDropzone } from '../../components/FileDropzone';
+import { MAX_PDF_BYTES, downloadBlob, formatBytes, sanitizeBaseName } from '../../lib/fileUtils';
+import { useToast } from '../../lib/toast';
+
+pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorkerUrl;
+
+/* ============================================================================
+ * 1. PDF COMPRESSOR
+ * ============================================================================ */
+
+type CompressLevel = 'light' | 'balanced' | 'strong';
+
+export function PdfCompressorTool() {
+  const { showToast } = useToast();
+  const [file, setFile] = useState<File | null>(null);
+  const [bytes, setBytes] = useState<Uint8Array | null>(null);
+  const [pageCount, setPageCount] = useState(0);
+  const [level, setLevel] = useState<CompressLevel>('balanced');
+  const [processing, setProcessing] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [resultBlob, setResultBlob] = useState<Blob | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleFiles = async (files: FileList | File[]) => {
+    const picked = files[0];
+    if (!picked) return;
+    setError(null);
+    setResultBlob(null);
+    if (picked.type !== 'application/pdf' && !picked.name.toLowerCase().endsWith('.pdf')) {
+      setError('Please select a valid PDF file.');
+      return;
+    }
+    if (picked.size > MAX_PDF_BYTES) {
+      setError('PDF exceeds 50 MB limit.');
+      return;
+    }
+    try {
+      const buf = new Uint8Array(await picked.arrayBuffer());
+      const doc = await PDFDocument.load(buf);
+      setFile(picked);
+      setBytes(buf);
+      setPageCount(doc.getPageCount());
+    } catch {
+      setError('Could not read this PDF. It may be encrypted or damaged.');
+    }
+  };
+
+  const handleCompress = async () => {
+    if (!file || !bytes) return;
+    setError(null);
+    setProcessing(true);
+    setProgress(5);
+    setResultBlob(null);
+
+    try {
+      if (level === 'light') {
+        const doc = await PDFDocument.load(bytes);
+        const saved = await doc.save({ useObjectStreams: true });
+        setProgress(100);
+        const blob = new Blob([saved.buffer as ArrayBuffer], { type: 'application/pdf' });
+        setResultBlob(blob);
+        showToast(`Optimized PDF (${formatBytes(blob.size)})`);
+      } else {
+        if (pageCount > 999) {
+          setError('Raster compression supports up to 999 pages per batch. Use Light (Lossless) for longer PDFs.');
+          setProcessing(false);
+          return;
+        }
+        const scale = level === 'balanced' ? 1.3 : 1.0;
+        const quality = level === 'balanced' ? 0.68 : 0.45;
+        const loadingTask = pdfjsLib.getDocument({ data: bytes.slice() });
+        const pdfDoc = await loadingTask.promise;
+        const outDoc = await PDFDocument.create();
+
+        for (let p = 1; p <= pdfDoc.numPages; p++) {
+          setProgress(Math.round((p / pdfDoc.numPages) * 95));
+          const page = await pdfDoc.getPage(p);
+          const origVp = page.getViewport({ scale: 1 });
+          const renderVp = page.getViewport({ scale });
+
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(renderVp.width);
+          canvas.height = Math.round(renderVp.height);
+          const ctx = canvas.getContext('2d');
+          if (!ctx) throw new Error('Canvas unavailable.');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          await page.render({ canvasContext: ctx, viewport: renderVp, canvas }).promise;
+
+          const jpgBlob = await new Promise<Blob>((resolve, reject) => {
+            canvas.toBlob(
+              (b) => (b ? resolve(b) : reject(new Error('Failed to encode page.'))),
+              'image/jpeg',
+              quality
+            );
+          });
+          const jpgBytes = new Uint8Array(await jpgBlob.arrayBuffer());
+          const embedded = await outDoc.embedJpg(jpgBytes);
+          const newPage = outDoc.addPage([origVp.width, origVp.height]);
+          newPage.drawImage(embedded, {
+            x: 0,
+            y: 0,
+            width: origVp.width,
+            height: origVp.height,
+          });
+        }
+
+        await loadingTask.destroy();
+        const saved = await outDoc.save({ useObjectStreams: true });
+        setProgress(100);
+        const blob = new Blob([saved.buffer as ArrayBuffer], { type: 'application/pdf' });
+        setResultBlob(blob);
+        showToast(`Compressed PDF (${formatBytes(blob.size)})`);
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'PDF compression failed.');
+    } finally {
+      setProcessing(false);
+    }
+  };
+
+  const savingsPct =
+    file && resultBlob ? ((file.size - resultBlob.size) / file.size) * 100 : 0;
+
+  return (
+    <div className="space-y-6">
+      {error && (
+        <div role="alert" className="flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-[#DC2626]">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{error}</span>
+        </div>
+      )}
+
+      {!file ? (
+        <FileDropzone
+          accept="application/pdf,.pdf"
+          label="Drop a PDF document here to compress"
+          hint="Maximum 50 MB · Choose lossless optimization or image-level compression"
+          onFiles={handleFiles}
+        />
+      ) : (
+        <div className="space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-xs">
+            <span>
+              <strong className="text-[#0F172A]">{file.name}</strong> · {pageCount} pages ·{' '}
+              <span className="font-mono tabular-nums">{formatBytes(file.size)}</span>
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                setFile(null);
+                setBytes(null);
+                setResultBlob(null);
+              }}
+              className="btn-secondary py-1.5 px-3 text-xs"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              Change PDF
+            </button>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-3">
+            {[
+              {
+                id: 'light' as CompressLevel,
+                title: 'Light (Lossless)',
+                desc: 'Re-packs PDF object streams; keeps selectable text intact',
+              },
+              {
+                id: 'balanced' as CompressLevel,
+                title: 'Balanced (Recommended)',
+                desc: 'Re-compresses pages cleanly for strong size reduction on scans',
+              },
+              {
+                id: 'strong' as CompressLevel,
+                title: 'Strong (Smallest)',
+                desc: 'Maximum compression for email and portal upload limits',
+              },
+            ].map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => {
+                  setLevel(opt.id);
+                  setResultBlob(null);
+                }}
+                className={`rounded-lg border p-3.5 text-left transition-colors cursor-pointer ${
+                  level === opt.id
+                    ? 'border-[#2563EB] bg-blue-50/70'
+                    : 'border-slate-200 bg-white hover:border-slate-300'
+                }`}
+              >
+                <p className={`text-xs font-bold ${level === opt.id ? 'text-[#2563EB]' : 'text-[#0F172A]'}`}>
+                  {opt.title}
+                </p>
+                <p className="mt-1 text-xs text-[#64748B]">{opt.desc}</p>
+              </button>
+            ))}
+          </div>
+
+          {level !== 'light' && pageCount > 50 && (
+            <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-900">
+              This PDF has {pageCount} pages. Balanced/Strong mode re-encodes each page locally via Canvas and may take a moment—switch to Light (Lossless) for instant text-preserving optimization.
+            </div>
+          )}
+
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-xs text-[#64748B]">
+              {level === 'light'
+                ? 'Light mode re-packs PDF object streams losslessly via pdf-lib.'
+                : 'Balanced & Strong modes re-encode pages locally via PDF.js + Canvas for maximum byte reduction.'}
+            </p>
+            <button
+              type="button"
+              onClick={handleCompress}
+              disabled={processing}
+              className="btn-primary px-5 py-2.5"
+            >
+              {processing ? (
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              ) : (
+                <Minimize2 className="h-4 w-4" aria-hidden="true" />
+              )}
+              {processing ? `Compressing (${progress}%)...` : 'Compress PDF'}
+            </button>
+          </div>
+
+          {resultBlob && (
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-5 space-y-4">
+              <div className="grid grid-cols-3 gap-4 text-xs">
+                <div>
+                  <p className="text-[#64748B]">Original</p>
+                  <p className="mt-1 font-mono text-base font-bold text-[#0F172A] tabular-nums">
+                    {formatBytes(file.size)}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[#64748B]">Compressed</p>
+                  <p className="mt-1 font-mono text-base font-bold text-[#0F172A] tabular-nums">
+                    {formatBytes(resultBlob.size)}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[#64748B]">Reduction</p>
+                  <p
+                    className={`mt-1 font-mono text-base font-bold tabular-nums ${
+                      savingsPct > 0 ? 'text-[#16A34A]' : 'text-[#D97706]'
+                    }`}
+                  >
+                    {savingsPct >= 0 ? `-${savingsPct.toFixed(1)}%` : `+${Math.abs(savingsPct).toFixed(1)}%`}
+                  </p>
+                </div>
+              </div>
+              {savingsPct <= 0 && (
+                <p className="text-xs text-amber-900">
+                  This PDF is already tightly optimized. Try Strong compression for image-heavy scans.
+                </p>
+              )}
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const outName = `${sanitizeBaseName(file.name)}-compressed.pdf`;
+                    downloadBlob(resultBlob, outName);
+                    showToast(`Downloaded ${outName}`);
+                  }}
+                  className="btn-primary"
+                >
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                  Download Compressed PDF
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ============================================================================
+ * 2. PDF PAGE EXTRACTOR (click-to-select pages cleanly)
+ * ============================================================================ */
+
+export function PdfPageExtractorTool() {
+  const { showToast } = useToast();
+  const [file, setFile] = useState<File | null>(null);
+  const [bytes, setBytes] = useState<ArrayBuffer | null>(null);
+  const [pageCount, setPageCount] = useState(0);
+  const [selected, setSelected] = useState<Set<number>>(new Set());
+  const [extracting, setExtracting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleFiles = async (files: FileList | File[]) => {
+    const picked = files[0];
+    if (!picked) return;
+    setError(null);
+    if (picked.type !== 'application/pdf' && !picked.name.toLowerCase().endsWith('.pdf')) {
+      setError('Please select a PDF file.');
+      return;
+    }
+    try {
+      const buf = await picked.arrayBuffer();
+      const doc = await PDFDocument.load(buf);
+      const count = doc.getPageCount();
+      setFile(picked);
+      setBytes(buf);
+      setPageCount(count);
+      setSelected(new Set([1]));
+    } catch {
+      setError('Could not read this PDF. It may be encrypted or damaged.');
+    }
+  };
+
+  const togglePage = (p: number) => {
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (next.has(p)) next.delete(p);
+      else next.add(p);
+      return next;
+    });
+  };
+
+  const selectPreset = (kind: 'all' | 'none' | 'odd' | 'even') => {
+    const next = new Set<number>();
+    for (let i = 1; i <= pageCount; i++) {
+      if (kind === 'all') next.add(i);
+      else if (kind === 'odd' && i % 2 === 1) next.add(i);
+      else if (kind === 'even' && i % 2 === 0) next.add(i);
+    }
+    setSelected(next);
+  };
+
+  const handleExtract = async () => {
+    if (!file || !bytes || selected.size === 0) {
+      setError('Select at least one page to extract.');
+      return;
+    }
+    setExtracting(true);
+    setError(null);
+    try {
+      const src = await PDFDocument.load(bytes);
+      const out = await PDFDocument.create();
+      const indices = Array.from(selected)
+        .sort((a, b) => a - b)
+        .map((p) => p - 1);
+      const copied = await out.copyPages(src, indices);
+      copied.forEach((p) => out.addPage(p));
+      const outBytes = await out.save();
+      const blob = new Blob([outBytes.buffer as ArrayBuffer], { type: 'application/pdf' });
+      const outName = `${sanitizeBaseName(file.name)}-extracted-${indices.length}p.pdf`;
+      downloadBlob(blob, outName);
+      showToast(`Extracted ${indices.length} pages to ${outName}`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Extraction failed.');
+    } finally {
+      setExtracting(false);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      {error && (
+        <div role="alert" className="flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-[#DC2626]">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{error}</span>
+        </div>
+      )}
+
+      {!file ? (
+        <FileDropzone
+          accept="application/pdf,.pdf"
+          label="Drop a PDF file to visually pick and extract pages"
+          hint="Click individual page tiles, odd pages, or even pages to create a focused PDF"
+          onFiles={handleFiles}
+        />
+      ) : (
+        <div className="space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-xs">
+            <span>
+              <strong className="text-[#0F172A]">{file.name}</strong> ·{' '}
+              <strong className="text-[#2563EB] tabular-nums">{selected.size}</strong> of {pageCount} selected
+            </span>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button type="button" onClick={() => selectPreset('all')} className="btn-secondary py-1 px-2.5 text-xs">All</button>
+              <button type="button" onClick={() => selectPreset('odd')} className="btn-secondary py-1 px-2.5 text-xs">Odd</button>
+              <button type="button" onClick={() => selectPreset('even')} className="btn-secondary py-1 px-2.5 text-xs">Even</button>
+              <button type="button" onClick={() => selectPreset('none')} className="btn-secondary py-1 px-2.5 text-xs">None</button>
+              <button
+                type="button"
+                onClick={() => {
+                  setFile(null);
+                  setBytes(null);
+                }}
+                className="btn-secondary py-1 px-2.5 text-xs"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-4 gap-2.5 sm:grid-cols-6 md:grid-cols-8">
+            {Array.from({ length: pageCount }, (_, i) => i + 1).map((p) => {
+              const isSelected = selected.has(p);
+              return (
+                <button
+                  key={p}
+                  type="button"
+                  onClick={() => togglePage(p)}
+                  aria-pressed={isSelected}
+                  className={`flex flex-col items-center justify-center rounded-lg border py-3 font-mono text-xs font-semibold transition-colors cursor-pointer tabular-nums ${
+                    isSelected
+                      ? 'border-[#2563EB] bg-blue-50 text-[#2563EB]'
+                      : 'border-slate-200 bg-white text-[#475569] hover:border-slate-300'
+                  }`}
+                >
+                  <span>Page {p}</span>
+                  {isSelected && <Check className="mt-1 h-3.5 w-3.5" aria-hidden="true" />}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={handleExtract}
+              disabled={selected.size === 0 || extracting}
+              className="btn-primary px-5 py-2.5"
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              {extracting ? 'Extracting...' : `Extract ${selected.size} Selected ${selected.size === 1 ? 'Page' : 'Pages'}`}
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ============================================================================
+ * 3. PDF PAGE ROTATOR
+ * ============================================================================ */
+
+export function PdfPageRotatorTool() {
+  const { showToast } = useToast();
+  const [file, setFile] = useState<File | null>(null);
+  const [bytes, setBytes] = useState<ArrayBuffer | null>(null);
+  const [rotations, setRotations] = useState<number[]>([]);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleFiles = async (files: FileList | File[]) => {
+    const picked = files[0];
+    if (!picked) return;
+    setError(null);
+    if (picked.type !== 'application/pdf' && !picked.name.toLowerCase().endsWith('.pdf')) {
+      setError('Please upload a PDF file.');
+      return;
+    }
+    try {
+      const buf = await picked.arrayBuffer();
+      const doc = await PDFDocument.load(buf);
+      setFile(picked);
+      setBytes(buf);
+      setRotations(Array.from({ length: doc.getPageCount() }, () => 0));
+    } catch {
+      setError('Could not open this PDF.');
+    }
+  };
+
+  const rotateAll = (delta: number) => {
+    setRotations((prev) => prev.map((r) => (r + delta + 360) % 360));
+  };
+
+  const rotateOne = (idx: number, delta: number) => {
+    setRotations((prev) => prev.map((r, i) => (i === idx ? (r + delta + 360) % 360 : r)));
+  };
+
+  const handleSave = async () => {
+    if (!file || !bytes) return;
+    setSaving(true);
+    try {
+      const doc = await PDFDocument.load(bytes);
+      const pages = doc.getPages();
+      pages.forEach((page, i) => {
+        const delta = rotations[i] || 0;
+        if (delta !== 0) {
+          const current = page.getRotation().angle;
+          page.setRotation(degrees((current + delta) % 360));
+        }
+      });
+      const outBytes = await doc.save();
+      const blob = new Blob([outBytes.buffer as ArrayBuffer], { type: 'application/pdf' });
+      const outName = `${sanitizeBaseName(file.name)}-rotated.pdf`;
+      downloadBlob(blob, outName);
+      showToast(`Saved rotated PDF (${outName})`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to save rotated PDF.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      {error && (
+        <div role="alert" className="flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-[#DC2626]">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{error}</span>
+        </div>
+      )}
+
+      {!file ? (
+        <FileDropzone
+          accept="application/pdf,.pdf"
+          label="Drop a PDF file to rotate individual or all pages"
+          hint="Rotate 90°, 180°, or 270° cleanly without re-encoding text"
+          onFiles={handleFiles}
+        />
+      ) : (
+        <div className="space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-[#F8FAFC] p-4">
+            <span className="text-xs font-semibold text-[#0F172A]">
+              {file.name} ({rotations.length} pages)
+            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <button type="button" onClick={() => rotateAll(-90)} className="btn-secondary py-1.5 px-3 text-xs">
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                Rotate All Left
+              </button>
+              <button type="button" onClick={() => rotateAll(90)} className="btn-secondary py-1.5 px-3 text-xs">
+                <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
+                Rotate All Right
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setFile(null);
+                  setBytes(null);
+                  setRotations([]);
+                }}
+                className="btn-secondary py-1.5 px-3 text-xs"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
+            {rotations.map((angle, idx) => (
+              <div
+                key={idx}
+                className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3"
+              >
+                <div>
+                  <p className="text-xs font-bold text-[#0F172A]">Page {idx + 1}</p>
+                  <p className="font-mono text-xs text-[#2563EB] tabular-nums">+{angle}°</p>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => rotateOne(idx, -90)}
+                    aria-label={`Rotate page ${idx + 1} left`}
+                    className="rounded border border-slate-200 p-1.5 hover:bg-slate-50 cursor-pointer"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => rotateOne(idx, 90)}
+                    aria-label={`Rotate page ${idx + 1} right`}
+                    className="rounded border border-slate-200 p-1.5 hover:bg-slate-50 cursor-pointer"
+                  >
+                    <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex justify-end">
+            <button type="button" onClick={handleSave} disabled={saving} className="btn-primary px-5 py-2.5">
+              <Download className="h-4 w-4" aria-hidden="true" />
+              {saving ? 'Saving...' : 'Download Rotated PDF'}
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ============================================================================
+ * 4. PDF PAGE REORDER
+ * ============================================================================ */
+
+export function PdfPageReorderTool() {
+  const { showToast } = useToast();
+  const [file, setFile] = useState<File | null>(null);
+  const [bytes, setBytes] = useState<ArrayBuffer | null>(null);
+  const [order, setOrder] = useState<number[]>([]); // 1-based original page numbers
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleFiles = async (files: FileList | File[]) => {
+    const picked = files[0];
+    if (!picked) return;
+    setError(null);
+    if (picked.type !== 'application/pdf' && !picked.name.toLowerCase().endsWith('.pdf')) {
+      setError('Please upload a PDF file.');
+      return;
+    }
+    try {
+      const buf = await picked.arrayBuffer();
+      const doc = await PDFDocument.load(buf);
+      setFile(picked);
+      setBytes(buf);
+      setOrder(Array.from({ length: doc.getPageCount() }, (_, i) => i + 1));
+    } catch {
+      setError('Could not load this PDF.');
+    }
+  };
+
+  const move = (idx: number, dir: -1 | 1) => {
+    const next = idx + dir;
+    if (next < 0 || next >= order.length) return;
+    setOrder((prev) => {
+      const copy = [...prev];
+      const [item] = copy.splice(idx, 1);
+      copy.splice(next, 0, item);
+      return copy;
+    });
+  };
+
+  const removeAt = (idx: number) => {
+    if (order.length <= 1) {
+      setError('A PDF must keep at least one page.');
+      return;
+    }
+    setOrder((prev) => prev.filter((_, i) => i !== idx));
+  };
+
+  const handleSave = async () => {
+    if (!file || !bytes || order.length === 0) return;
+    setSaving(true);
+    setError(null);
+    try {
+      const src = await PDFDocument.load(bytes);
+      const out = await PDFDocument.create();
+      const copied = await out.copyPages(
+        src,
+        order.map((p) => p - 1)
+      );
+      copied.forEach((p) => out.addPage(p));
+      const outBytes = await out.save();
+      const blob = new Blob([outBytes.buffer as ArrayBuffer], { type: 'application/pdf' });
+      const outName = `${sanitizeBaseName(file.name)}-reordered.pdf`;
+      downloadBlob(blob, outName);
+      showToast(`Saved reordered PDF (${order.length} pages)`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not save reordered PDF.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      {error && (
+        <div role="alert" className="flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-[#DC2626]">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{error}</span>
+        </div>
+      )}
+
+      {!file ? (
+        <FileDropzone
+          accept="application/pdf,.pdf"
+          label="Drop a PDF file to reorder, reverse, or remove pages"
+          hint="Rearrange pages locally using pdf-lib without re-compressing quality"
+          onFiles={handleFiles}
+        />
+      ) : (
+        <div className="space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-[#F8FAFC] p-4">
+            <span className="text-xs font-semibold text-[#0F172A]">
+              {file.name} · {order.length} pages in new order
+            </span>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setOrder((prev) => [...prev].reverse())}
+                className="btn-secondary py-1.5 px-3 text-xs"
+              >
+                Reverse Order
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setFile(null);
+                  setBytes(null);
+                  setOrder([]);
+                }}
+                className="btn-secondary py-1.5 px-3 text-xs"
+              >
+                Change PDF
+              </button>
+            </div>
+          </div>
+
+          <ul className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white max-h-96 overflow-y-auto">
+            {order.map((origPage, idx) => (
+              <li key={`${origPage}-${idx}`} className="flex items-center justify-between px-4 py-2.5">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-7 w-7 items-center justify-center rounded bg-blue-50 font-mono text-xs font-bold text-[#2563EB] tabular-nums">
+                    {idx + 1}
+                  </span>
+                  <span className="text-sm font-medium text-[#0F172A]">
+                    Original Page {origPage}
+                  </span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => move(idx, -1)}
+                    disabled={idx === 0}
+                    aria-label="Move page up"
+                    className="rounded border border-slate-200 p-1.5 hover:bg-slate-50 disabled:opacity-35 cursor-pointer"
+                  >
+                    <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => move(idx, 1)}
+                    disabled={idx === order.length - 1}
+                    aria-label="Move page down"
+                    className="rounded border border-slate-200 p-1.5 hover:bg-slate-50 disabled:opacity-35 cursor-pointer"
+                  >
+                    <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => removeAt(idx)}
+                    aria-label="Remove page"
+                    className="rounded border border-slate-200 p-1.5 text-slate-500 hover:text-[#DC2626] cursor-pointer"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <div className="flex justify-end">
+            <button type="button" onClick={handleSave} disabled={saving} className="btn-primary px-5 py-2.5">
+              <Download className="h-4 w-4" aria-hidden="true" />
+              {saving ? 'Saving...' : 'Download Reordered PDF'}
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ============================================================================
+ * 5. PDF METADATA VIEWER & EDITOR
+ * ============================================================================ */
+
+export function PdfMetadataViewerTool() {
+  const { showToast } = useToast();
+  const [file, setFile] = useState<File | null>(null);
+  const [bytes, setBytes] = useState<ArrayBuffer | null>(null);
+  const [pageCount, setPageCount] = useState(0);
+  const [firstPageDims, setFirstPageDims] = useState('');
+
+  const [title, setTitle] = useState('');
+  const [author, setAuthor] = useState('');
+  const [subject, setSubject] = useState('');
+  const [keywords, setKeywords] = useState('');
+  const [creator, setCreator] = useState('');
+  const [producer, setProducer] = useState('');
+  const [dates, setDates] = useState<{ created: string; modified: string }>({
+    created: '—',
+    modified: '—',
+  });
+  const [error, setError] = useState<string | null>(null);
+
+  const handleFiles = async (files: FileList | File[]) => {
+    const picked = files[0];
+    if (!picked) return;
+    setError(null);
+    if (picked.type !== 'application/pdf' && !picked.name.toLowerCase().endsWith('.pdf')) {
+      setError('Please select a PDF document.');
+      return;
+    }
+    try {
+      const buf = await picked.arrayBuffer();
+      const doc = await PDFDocument.load(buf);
+      setFile(picked);
+      setBytes(buf);
+      setPageCount(doc.getPageCount());
+      const first = doc.getPage(0);
+      if (first) {
+        const sz = first.getSize();
+        setFirstPageDims(`${Math.round(sz.width)} × ${Math.round(sz.height)} pt`);
+      }
+      setTitle(doc.getTitle() ?? '');
+      setAuthor(doc.getAuthor() ?? '');
+      setSubject(doc.getSubject() ?? '');
+      setKeywords(doc.getKeywords() ?? '');
+      setCreator(doc.getCreator() ?? '');
+      setProducer(doc.getProducer() ?? '');
+      setDates({
+        created: doc.getCreationDate()?.toLocaleString() ?? 'Not set',
+        modified: doc.getModificationDate()?.toLocaleString() ?? 'Not set',
+      });
+    } catch {
+      setError('Could not inspect this PDF.');
+    }
+  };
+
+  const handleSaveMetadata = async () => {
+    if (!file || !bytes) return;
+    const doc = await PDFDocument.load(bytes);
+    doc.setTitle(title);
+    doc.setAuthor(author);
+    doc.setSubject(subject);
+    doc.setKeywords(
+      keywords
+        .split(',')
+        .map((k) => k.trim())
+        .filter(Boolean)
+    );
+    doc.setCreator(creator);
+    doc.setProducer(producer);
+    doc.setModificationDate(new Date());
+    const outBytes = await doc.save();
+    const blob = new Blob([outBytes.buffer as ArrayBuffer], { type: 'application/pdf' });
+    const outName = `${sanitizeBaseName(file.name)}-metadata.pdf`;
+    downloadBlob(blob, outName);
+    showToast(`Saved updated PDF (${outName})`);
+  };
+
+  return (
+    <div className="space-y-6">
+      {error && (
+        <div role="alert" className="flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-[#DC2626]">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{error}</span>
+        </div>
+      )}
+
+      {!file ? (
+        <FileDropzone
+          accept="application/pdf,.pdf"
+          label="Drop a PDF file to inspect or update its metadata"
+          hint="View Author, Title, Creator, Dates, Page Count, and optionally edit or strip fields"
+          onFiles={handleFiles}
+        />
+      ) : (
+        <div className="space-y-6">
+          <div className="grid grid-cols-2 gap-4 rounded-xl border border-slate-200 bg-[#F8FAFC] p-4 sm:grid-cols-4 text-xs">
+            <div>
+              <p className="text-[#64748B]">File Size</p>
+              <p className="mt-1 font-mono font-bold text-[#0F172A] tabular-nums">
+                {formatBytes(file.size)}
+              </p>
+            </div>
+            <div>
+              <p className="text-[#64748B]">Pages</p>
+              <p className="mt-1 font-mono font-bold text-[#0F172A] tabular-nums">{pageCount}</p>
+            </div>
+            <div>
+              <p className="text-[#64748B]">Page 1 Size</p>
+              <p className="mt-1 font-mono font-bold text-[#0F172A] tabular-nums">{firstPageDims}</p>
+            </div>
+            <div>
+              <p className="text-[#64748B]">Created</p>
+              <p className="mt-1 font-medium text-[#0F172A] truncate">{dates.created}</p>
+            </div>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            {[
+              { id: 'pdf-m-title', label: 'Title', value: title, set: setTitle },
+              { id: 'pdf-m-author', label: 'Author', value: author, set: setAuthor },
+              { id: 'pdf-m-subject', label: 'Subject', value: subject, set: setSubject },
+              { id: 'pdf-m-keywords', label: 'Keywords (comma-separated)', value: keywords, set: setKeywords },
+              { id: 'pdf-m-creator', label: 'Creator Application', value: creator, set: setCreator },
+              { id: 'pdf-m-producer', label: 'PDF Producer', value: producer, set: setProducer },
+            ].map((field) => (
+              <div key={field.id}>
+                <label htmlFor={field.id} className="block text-xs font-semibold text-[#0F172A]">
+                  {field.label}
+                </label>
+                <input
+                  id={field.id}
+                  type="text"
+                  value={field.value}
+                  onChange={(e) => field.set(e.target.value)}
+                  className="input-field mt-1.5 text-sm"
+                />
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setTitle('');
+                  setAuthor('');
+                  setSubject('');
+                  setKeywords('');
+                  setCreator('');
+                  setProducer('');
+                }}
+                className="btn-secondary text-xs"
+              >
+                Clear All Fields
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setFile(null);
+                  setBytes(null);
+                }}
+                className="btn-secondary text-xs"
+              >
+                Change PDF
+              </button>
+            </div>
+            <button type="button" onClick={handleSaveMetadata} className="btn-primary px-5 py-2.5">
+              <Save className="h-4 w-4" aria-hidden="true" />
+              Save &amp; Download PDF
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
