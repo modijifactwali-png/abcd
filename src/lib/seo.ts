@@ -43,10 +43,7 @@ function setCanonical(url: string) {
 
 export function useSEO(options: SEOOptions) {
   useEffect(() => {
-    const origin =
-      window.location.origin && !window.location.origin.includes('localhost')
-        ? window.location.origin
-        : SITE_CONFIG.productionUrl;
+    const origin = SITE_CONFIG.productionUrl;
     const cleanPath = options.path.startsWith('/') ? options.path : `/${options.path}`;
     const canonicalUrl = `${origin}${cleanPath}`;
 

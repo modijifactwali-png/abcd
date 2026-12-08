@@ -1,53 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- Homepage & Directory -->
-  <url>
-    <loc>https://toolixoo.com/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://toolixoo.com/all-tools/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
+  <url><loc>https://toolixoo.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://toolixoo.com/all-tools/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
 
   <!-- Category Pages -->
-  <url>
-    <loc>https://toolixoo.com/image-tools/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://toolixoo.com/pdf-tools/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://toolixoo.com/calculators/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://toolixoo.com/developer-tools/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://toolixoo.com/text-tools/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://toolixoo.com/other-tools/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://toolixoo.com/social-media-tools/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
+  <url><loc>https://toolixoo.com/image-tools/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://toolixoo.com/pdf-tools/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://toolixoo.com/calculators/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://toolixoo.com/social-media-tools/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://toolixoo.com/other-tools/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://toolixoo.com/text-tools/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://toolixoo.com/developer-tools/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
 
   <!-- Image Tools -->
   <url><loc>https://toolixoo.com/image-compressor/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
@@ -58,10 +22,10 @@
   <url><loc>https://toolixoo.com/image-watermark-tool/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
 
   <!-- PDF Tools -->
+  <url><loc>https://toolixoo.com/image-to-pdf/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://toolixoo.com/pdf-merger/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://toolixoo.com/pdf-splitter/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://toolixoo.com/pdf-to-jpg/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://toolixoo.com/image-to-pdf/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://toolixoo.com/pdf-compressor/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://toolixoo.com/pdf-page-extractor/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://toolixoo.com/pdf-page-rotator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
@@ -90,6 +54,35 @@
   <url><loc>https://toolixoo.com/date-difference-calculator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://toolixoo.com/time-calculator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://toolixoo.com/average-calculator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+
+  <!-- Social Media Tools -->
+  <url><loc>https://toolixoo.com/youtube-description-generator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://toolixoo.com/youtube-hashtag-generator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://toolixoo.com/youtube-thumbnail-downloader/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://toolixoo.com/instagram-bio-generator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://toolixoo.com/instagram-caption-generator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://toolixoo.com/hashtag-generator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://toolixoo.com/social-media-character-counter/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://toolixoo.com/youtube-rpm-calculator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://toolixoo.com/instagram-engagement-rate-calculator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+
+  <!-- Utility Tools -->
+  <url><loc>https://toolixoo.com/qr-code-generator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://toolixoo.com/password-generator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://toolixoo.com/unit-converter/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://toolixoo.com/color-picker/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://toolixoo.com/url-encoder-decoder/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://toolixoo.com/video-compressor/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://toolixoo.com/color-palette-generator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://toolixoo.com/favicon-generator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://toolixoo.com/random-number-generator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://toolixoo.com/random-name-generator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://toolixoo.com/typing-speed-test/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://toolixoo.com/stopwatch/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://toolixoo.com/countdown-timer/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://toolixoo.com/world-clock/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://toolixoo.com/binary-converter/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://toolixoo.com/roman-numeral-converter/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
 
   <!-- Text Tools -->
   <url><loc>https://toolixoo.com/word-counter/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
@@ -124,64 +117,11 @@
   <url><loc>https://toolixoo.com/jwt-decoder/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://toolixoo.com/html-preview-editor/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
 
-  <!-- Other Utility Tools -->
-  <url><loc>https://toolixoo.com/qr-code-generator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://toolixoo.com/password-generator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://toolixoo.com/unit-converter/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://toolixoo.com/color-picker/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://toolixoo.com/url-encoder-decoder/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://toolixoo.com/video-compressor/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://toolixoo.com/color-palette-generator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://toolixoo.com/favicon-generator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://toolixoo.com/random-number-generator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://toolixoo.com/random-name-generator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://toolixoo.com/typing-speed-test/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://toolixoo.com/stopwatch/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://toolixoo.com/countdown-timer/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://toolixoo.com/world-clock/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://toolixoo.com/binary-converter/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://toolixoo.com/roman-numeral-converter/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
-
-  <!-- Social Media Tools -->
-  <url><loc>https://toolixoo.com/youtube-description-generator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://toolixoo.com/youtube-hashtag-generator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://toolixoo.com/youtube-thumbnail-downloader/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://toolixoo.com/instagram-bio-generator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://toolixoo.com/instagram-caption-generator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://toolixoo.com/hashtag-generator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://toolixoo.com/social-media-character-counter/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://toolixoo.com/youtube-rpm-calculator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://toolixoo.com/instagram-engagement-rate-calculator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
-
   <!-- Company & Legal Pages -->
-  <url>
-    <loc>https://toolixoo.com/about/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://toolixoo.com/contact/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://toolixoo.com/faq/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://toolixoo.com/privacy-policy/</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://toolixoo.com/terms/</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://toolixoo.com/disclaimer/</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
-  </url>
+  <url><loc>https://toolixoo.com/about/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://toolixoo.com/contact/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://toolixoo.com/faq/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://toolixoo.com/privacy-policy/</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://toolixoo.com/terms/</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://toolixoo.com/disclaimer/</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
 </urlset>

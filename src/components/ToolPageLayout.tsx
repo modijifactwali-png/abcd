@@ -19,6 +19,7 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
   const seo = TOOL_SEO_CONTENT[tool.slug];
   const seoTitle = seo?.seoTitle ?? tool.seoTitle;
   const seoDescription = seo?.seoDescription ?? tool.seoDescription;
+  const pageH1 = seoTitle.replace(/\s*\|\s*Toolixoo\s*$/i, '').trim() || tool.name;
   const whatIs = seo?.whatIs ?? tool.whatIs;
   const whyUse = seo?.whyUse ?? tool.whyUse;
   const faqs = seo?.faqs ?? tool.faqs;
@@ -76,8 +77,8 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
               <span aria-hidden="true" className="text-slate-300">·</span>
               <span>Free access</span>
             </div>
-            <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
-              {tool.name}
+            <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-3xl lg:text-4xl">
+              {pageH1}
             </h1>
             <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#475569] sm:text-base">
               {tool.intro}

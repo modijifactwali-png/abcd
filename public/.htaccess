@@ -2,16 +2,17 @@
   RewriteEngine On
   RewriteBase /
 
-  # Enforce HTTPS on Hostinger
-  RewriteCond %{HTTPS} !=on
-  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # Enforce canonical HTTPS non-www domain (https://toolixoo.com)
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://toolixoo.com%{REQUEST_URI} [L,R=301]
 
-  # Serve existing files and directories directly
+  # Serve existing static files (assets, sitemap.xml, robots.txt, ads.txt) directly
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
-  # Route all client-side React paths cleanly to index.html
+  # Route all dedicated React tool URLs cleanly to index.html (never 404)
   RewriteRule ^ index.html [L]
 </IfModule>
 

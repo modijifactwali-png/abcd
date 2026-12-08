@@ -43,7 +43,30 @@ const CATEGORY_PATH_MAP = new Map(CATEGORIES.map((c) => [c.path, c.id]));
 const TOOL_PATH_MAP = new Map(TOOLS.map((t) => [t.path, t.slug]));
 
 const RETIRED_ROUTE_REDIRECTS: Record<string, string> = {
+  // High-intent SEO keyword aliases → canonical tool routes
+  '/compress-image-to-100kb/': '/image-compressor/',
+  '/compress-image/': '/image-compressor/',
+  '/resize-image/': '/image-resizer/',
+  '/convert-image/': '/image-converter/',
+  '/crop-image/': '/image-cropper/',
   '/jpg-to-pdf/': '/image-to-pdf/',
+  '/png-to-pdf/': '/image-to-pdf/',
+  '/images-to-pdf/': '/image-to-pdf/',
+  '/merge-pdf/': '/pdf-merger/',
+  '/split-pdf/': '/pdf-splitter/',
+  '/compress-pdf/': '/pdf-compressor/',
+  '/rotate-pdf/': '/pdf-page-rotator/',
+  '/protect-pdf/': '/pdf-password-protection/',
+  '/unlock-pdf/': '/pdf-unlocker/',
+  '/emi-calculator/': '/loan-emi-calculator/',
+  '/format-json/': '/json-formatter/',
+  '/base64-to-text/': '/base64-encoder-decoder/',
+  '/base64-decoder/': '/base64-encoder-decoder/',
+  '/base64-encoder/': '/base64-encoder-decoder/',
+  '/remove-duplicates/': '/remove-duplicate-lines/',
+  '/compress-video/': '/video-compressor/',
+  '/qr-generator/': '/qr-code-generator/',
+  // Retired legacy routes
   '/youtube-title-generator/': '/social-media-tools/',
   '/internet-speed-test/': '/other-tools/',
   '/video-audio-downloaders/': '/all-tools/',
