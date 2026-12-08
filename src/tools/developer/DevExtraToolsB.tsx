@@ -336,7 +336,7 @@ interface RegexMatchInfo {
 export function RegexTesterTool() {
   const [pattern, setPattern] = useState('([a-zA-Z0-9._%+-]+)@([a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})');
   const [flags, setFlags] = useState('g');
-  const [testText, setTestText] = useState('Contact support@toolixoo.app or billing@example.org for assistance.');
+  const [testText, setTestText] = useState('Contact support@toolixoo.com or billing@example.org for assistance.');
 
   const toggleFlag = (f: string) => {
     setFlags((prev) => (prev.includes(f) ? prev.replace(f, '') : prev + f));

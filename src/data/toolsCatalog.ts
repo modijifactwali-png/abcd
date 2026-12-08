@@ -182,28 +182,16 @@ export const CATEGORIES: CategoryMeta[] = [
     iconName: 'Calculator',
   },
   {
-    id: 'developer-tools',
-    name: 'Developer Tools',
-    path: '/developer-tools/',
-    shortDescription: 'Format and validate JSON, convert Base64 to text, generate UUIDs, test regex, and decode JWTs.',
+    id: 'social-media-tools',
+    name: 'Social Media Tools',
+    path: '/social-media-tools/',
+    shortDescription: 'Build YouTube descriptions, hashtags, thumbnails, Instagram bios, captions, and creator analytics.',
     longDescription:
-      'Inspect API responses, pinpoint JSON syntax errors by line and column, decode UTF-8 Base64 strings, generate RFC 4122 UUIDs, and test regular expressions locally without sending payloads to third-party servers.',
-    seoTitle: 'Online Developer Tools — JSON, Base64 & Regex | Toolixoo',
+      'Creator-ready utilities for YouTube, Instagram, TikTok, LinkedIn, and X—including thumbnail previews, bio and caption builders, multi-platform character counters, RPM estimators, and engagement calculators.',
+    seoTitle: 'Social Media Tools — Creator & Growth Utilities | Toolixoo',
     seoDescription:
-      'Format and validate JSON, convert Base64 to UTF-8 text, generate UUID v4 IDs, test regular expressions, and decode JWT payloads locally.',
-    iconName: 'Code2',
-  },
-  {
-    id: 'text-tools',
-    name: 'Text Tools',
-    path: '/text-tools/',
-    shortDescription: 'Count words and characters, convert letter cases, remove duplicate lines, sort, and compare text.',
-    longDescription:
-      'Clean, inspect, and transform drafts for essays, articles, marketing copy, and spreadsheets without installing desktop software.',
-    seoTitle: 'Online Text Tools — Word Counter & Case Tools | Toolixoo',
-    seoDescription:
-      'Count words and characters live, convert letter cases, remove duplicate lines, strip extra spaces, sort lists, and compare text diffs locally.',
-    iconName: 'Type',
+      'Use free browser utilities for YouTube descriptions, HD thumbnails, Instagram bios and captions, character limits, RPM, and engagement rates.',
+    iconName: 'Share2',
   },
   {
     id: 'other-tools',
@@ -218,16 +206,28 @@ export const CATEGORIES: CategoryMeta[] = [
     iconName: 'Wrench',
   },
   {
-    id: 'social-media-tools',
-    name: 'Social Media Tools',
-    path: '/social-media-tools/',
-    shortDescription: 'Build YouTube descriptions, hashtags, thumbnails, Instagram bios, captions, and creator analytics.',
+    id: 'text-tools',
+    name: 'Text Tools',
+    path: '/text-tools/',
+    shortDescription: 'Count words and characters, convert letter cases, remove duplicate lines, sort, and compare text.',
     longDescription:
-      'Creator-ready utilities for YouTube, Instagram, TikTok, LinkedIn, and X—including thumbnail previews, bio and caption builders, multi-platform character counters, RPM estimators, and engagement calculators.',
-    seoTitle: 'Social Media Tools — Creator & Growth Utilities | Toolixoo',
+      'Clean, inspect, and transform drafts for essays, articles, marketing copy, and spreadsheets without installing desktop software.',
+    seoTitle: 'Online Text Tools — Word Counter & Case Tools | Toolixoo',
     seoDescription:
-      'Use free browser utilities for YouTube descriptions, HD thumbnails, Instagram bios and captions, character limits, RPM, and engagement rates.',
-    iconName: 'Share2',
+      'Count words and characters live, convert letter cases, remove duplicate lines, strip extra spaces, sort lists, and compare text diffs locally.',
+    iconName: 'Type',
+  },
+  {
+    id: 'developer-tools',
+    name: 'Developer Tools',
+    path: '/developer-tools/',
+    shortDescription: 'Format and validate JSON, convert Base64 to text, generate UUIDs, test regex, and decode JWTs.',
+    longDescription:
+      'Inspect API responses, pinpoint JSON syntax errors by line and column, decode UTF-8 Base64 strings, generate RFC 4122 UUIDs, and test regular expressions locally without sending payloads to third-party servers.',
+    seoTitle: 'Online Developer Tools — JSON, Base64 & Regex | Toolixoo',
+    seoDescription:
+      'Format and validate JSON, convert Base64 to UTF-8 text, generate UUID v4 IDs, test regular expressions, and decode JWT payloads locally.',
+    iconName: 'Code2',
   },
 ];
 

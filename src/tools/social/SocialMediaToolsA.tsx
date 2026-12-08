@@ -11,7 +11,7 @@ export function YoutubeDescriptionGeneratorTool() {
   const [title, setTitle] = useState('How to Compress Images Without Losing Quality');
   const [summary, setSummary] = useState('In this video, we walk through practical image compression settings for faster websites, smaller email attachments, and crisp visuals.');
   const [chapters, setChapters] = useState('00:00 Introduction\n01:15 Choosing JPG vs WebP\n03:40 Quality Slider Comparison\n06:10 Final Export Tips');
-  const [links, setLinks] = useState('Free Image Compressor: https://toolixoo.app/image-compressor/');
+  const [links, setLinks] = useState('Free Image Compressor: https://toolixoo.com/image-compressor/');
   const [tags, setTags] = useState('#ImageCompression #WebPerformance #CreatorTips');
 
   const output = useMemo(() => {

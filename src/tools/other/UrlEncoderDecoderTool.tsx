@@ -132,8 +132,8 @@ export function UrlEncoderDecoderTool() {
             onChange={(e) => setInput(e.target.value)}
             placeholder={
               mode === 'encode'
-                ? 'e.g. https://toolixoo.app/search?q=café & tools'
-                : 'e.g. https%3A%2F%2Ftoolixoo.app%2Fsearch%3Fq%3Dcaf%C3%A9%20%26%20tools'
+                ? 'e.g. https://toolixoo.com/search?q=café & tools'
+                : 'e.g. https%3A%2F%2Ftoolixoo.com%2Fsearch%3Fq%3Dcaf%C3%A9%20%26%20tools'
             }
             className={`input-field min-h-[210px] resize-y font-mono text-sm ${
               result.error ? 'input-field-error' : ''

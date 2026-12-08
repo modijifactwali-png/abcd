@@ -5,36 +5,74 @@ interface BrandLogoProps {
 export function BrandLogo({ className = '' }: BrandLogoProps) {
   return (
     <span
-      className={`inline-flex items-center gap-2.5 select-none whitespace-nowrap ${className}`}
+      className={`inline-flex items-center select-none whitespace-nowrap text-[#0F172A] ${className}`}
     >
-      {/* Royal-blue rounded-square emblem with minimal geometric wrench + spark */}
+      {/* Transparent vector Toolixoo wordmark with twin curved smile & arch arrows */}
       <svg
-        viewBox="0 0 36 36"
-        className="h-9 w-9 shrink-0"
+        viewBox="0 0 218 54"
+        className="h-10 w-auto shrink-0"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
+        role="img"
+        aria-label="Toolixoo"
       >
-        <rect width="36" height="36" rx="9" fill="#2563EB" />
-        {/* Clean geometric diagonal wrench */}
+        {/* Top curved arch arrow over the second "oo" */}
         <path
-          d="M23.15 11.1a4.85 4.85 0 0 0-5.4 5.95l-6.35 6.35a1.85 1.85 0 1 0 2.62 2.62l6.35-6.35a4.85 4.85 0 0 0 5.95-5.4l-2.66 2.66-2.58-.59-.59-2.58 2.66-2.66Z"
-          fill="#FFFFFF"
+          d="M144 13.5C153.5 3.8 182.5 3.8 192.5 13.5"
+          stroke="currentColor"
+          strokeWidth="2.8"
+          strokeLinecap="round"
         />
-        {/* Crisp 4-point spark accent in upper-left */}
         <path
-          d="M11.6 7.4l.78 2.22 2.22.78-2.22.78-.78 2.22-.78-2.22-2.22-.78 2.22-.78.78-2.22Z"
-          fill="#BFDBFE"
+          d="M142.5 9.6L143.6 14.3L148.3 13.6"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M194 9.6L192.9 14.3L188.2 13.6"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+
+        {/* Bold geometric Toolixoo wordmark */}
+        <text
+          x="6"
+          y="37"
+          fill="currentColor"
+          fontFamily="var(--font-display), 'Manrope', sans-serif"
+          fontWeight="800"
+          fontSize="35"
+          letterSpacing="-0.5"
+        >
+          Toolixoo
+        </text>
+
+        {/* Bottom curved smile arrow under the first "oo" */}
+        <path
+          d="M36 41.2C45.5 50.6 74.5 50.6 84 41.2"
+          stroke="currentColor"
+          strokeWidth="2.8"
+          strokeLinecap="round"
+        />
+        <path
+          d="M34.5 45L35.6 40.3L40.3 41"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M85.5 45L84.4 40.3L79.7 41"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
       </svg>
-
-      {/* Bold, sharp, well-spaced sans-serif wordmark */}
-      <span
-        className="text-[1.28rem] font-extrabold leading-none text-[#0F172A] tracking-[0.025em]"
-        style={{ fontFamily: 'var(--font-display)' }}
-      >
-        Tool<span className="inline-block tracking-[0.04em]">ix</span>oo
-      </span>
     </span>
   );
 }

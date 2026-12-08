@@ -9,7 +9,7 @@
       content="Use 90 free browser-local tools on Toolixoo to compress images to 100KB, build and merge PDFs, calculate EMIs, format JSON, and clean text with zero uploads."
     />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://toolixoo.app/" />
+    <link rel="canonical" href="https://toolixoo.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Toolixoo" />
@@ -18,7 +18,7 @@
       property="og:description"
       content="Use 90 free browser-local tools on Toolixoo to compress images to 100KB, build and merge PDFs, calculate EMIs, format JSON, and clean text with zero uploads."
     />
-    <meta property="og:url" content="https://toolixoo.app/" />
+    <meta property="og:url" content="https://toolixoo.com/" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Toolixoo — Free Online PDF, Image &amp; Office Tools Suite" />
     <meta
@@ -44,18 +44,39 @@
           {
             "@type": "Organization",
             "name": "Toolixoo",
-            "url": "https://toolixoo.app/",
+            "url": "https://toolixoo.com/",
             "description": "Free privacy-conscious online tools platform for everyday digital tasks."
           },
           {
             "@type": "WebSite",
             "name": "Toolixoo",
-            "url": "https://toolixoo.app/",
+            "url": "https://toolixoo.com/",
             "description": "Everything You Need, All in One Place. Free browser-based online tools."
           }
         ]
       }
     </script>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('toolixoo_theme');
+          if (t === 'dark' || t === 'night') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.documentElement.style.colorScheme = 'dark';
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute('content', '#000000');
+          } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+            document.documentElement.style.colorScheme = 'light';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2100588164961067"
+      crossorigin="anonymous"
+    ></script>
   </head>
   <body class="bg-[#F8FAFC] text-[#0F172A] antialiased selection:bg-[#2563EB]/15 selection:text-[#1D4ED8]">
     <div id="root"></div>

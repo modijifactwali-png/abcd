@@ -61,16 +61,16 @@ const ALL_CATEGORY_CARDS: PriorityGroup[] = [
     featuredSlugs: ['loan-emi-calculator', 'percentage-calculator', 'gst-calculator', 'age-calculator', 'discount-calculator'],
   },
   {
-    categoryId: 'developer-tools',
-    headline: 'Developer Tools',
-    summary: 'Format and validate JSON payloads, convert Base64 to UTF-8 text, generate RFC 4122 UUIDs, and compute hashes locally.',
-    featuredSlugs: ['json-formatter', 'base64-encoder-decoder', 'uuid-generator', 'json-validator', 'hash-generator'],
-  },
-  {
-    categoryId: 'text-tools',
-    headline: 'Text Tools',
-    summary: 'Count words and characters, convert letter cases cleanly, remove duplicate lines, and run instant find-and-replace.',
-    featuredSlugs: ['word-counter', 'case-converter', 'remove-duplicate-lines', 'character-counter', 'find-and-replace'],
+    categoryId: 'social-media-tools',
+    headline: 'Social Media Tools',
+    summary: 'Download HD YouTube thumbnails, draft descriptions, polish Instagram bios and captions, and organize hashtags quickly.',
+    featuredSlugs: [
+      'youtube-thumbnail-downloader',
+      'youtube-description-generator',
+      'instagram-bio-generator',
+      'instagram-caption-generator',
+      'hashtag-generator',
+    ],
   },
   {
     categoryId: 'other-tools',
@@ -79,16 +79,22 @@ const ALL_CATEGORY_CARDS: PriorityGroup[] = [
     featuredSlugs: ['qr-code-generator', 'password-generator', 'video-compressor', 'unit-converter', 'color-picker'],
   },
   {
-    categoryId: 'social-media-tools',
-    headline: 'Social Media Tools',
-    summary: 'Download HD YouTube thumbnails, draft descriptions, polish Instagram bios and captions, check character limits, and organize hashtags quickly.',
+    categoryId: 'text-tools',
+    headline: 'Text Tools',
+    summary: 'Count words and characters, convert letter cases cleanly, remove duplicate lines, and run instant find-and-replace.',
+    featuredSlugs: ['word-counter', 'case-converter', 'remove-duplicate-lines', 'character-counter', 'find-and-replace'],
+  },
+  {
+    categoryId: 'developer-tools',
+    headline: 'Developer Tools',
+    summary: 'Format and validate JSON payloads, convert Base64 to UTF-8 text, generate RFC 4122 UUIDs, compute hashes, and encode URLs locally.',
     featuredSlugs: [
-      'youtube-thumbnail-downloader',
-      'youtube-description-generator',
-      'instagram-bio-generator',
-      'instagram-caption-generator',
-      'hashtag-generator',
-      'social-media-character-counter',
+      'json-formatter',
+      'base64-encoder-decoder',
+      'uuid-generator',
+      'json-validator',
+      'hash-generator',
+      'url-encoder-decoder',
     ],
   },
 ];
@@ -487,7 +493,7 @@ export function HomePage() {
                 Explore All {CATEGORIES.length} Tool Categories
               </h2>
               <p className="mt-1.5 max-w-2xl text-sm text-[#64748B]">
-                Launch our top image, PDF, calculator, developer, text, utility, and social media tools directly—organized by category and running 100% locally in your browser.
+                Launch our top image, PDF, calculator, social media, utility, text, and developer tools directly—organized by category and running 100% locally in your browser.
               </p>
             </div>
             <Link
@@ -500,10 +506,10 @@ export function HomePage() {
           </div>
 
           <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {ALL_CATEGORY_CARDS.map((group) => {
+            {ALL_CATEGORY_CARDS.map((group, groupIndex) => {
               const cat = CATEGORY_MAP[group.categoryId];
               const totalCount = getToolsByCategory(group.categoryId).length;
-              const isWideBanner = group.categoryId === 'social-media-tools';
+              const isWideBanner = groupIndex === ALL_CATEGORY_CARDS.length - 1;
 
               if (isWideBanner) {
                 return (

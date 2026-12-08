@@ -52,13 +52,13 @@ export const SITE_CONFIG = {
    * Set to your production domain before deployment (no trailing slash).
    * At runtime, canonical links also respect `window.location.origin` when hosted live.
    */
-  productionUrl: 'https://toolixoo.app',
-  contactEmail: 'support@toolixoo.app',
+  productionUrl: 'https://toolixoo.com',
+  contactEmail: 'support@toolixoo.com',
   copyrightYear: new Date().getFullYear(),
 
   ads: {
     enabled: false,
-    publisherId: '',
+    publisherId: 'ca-pub-2100588164961067',
     slots: {
       homepageContent: '',
       categoryContent: '',

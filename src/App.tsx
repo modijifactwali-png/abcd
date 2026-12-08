@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useState } from 'react';
 import { CATEGORIES, TOOLS } from './data/toolsCatalog';
 import { RouterProvider, useRouter } from './lib/router';
 import { ToastProvider } from './lib/toast';
+import { ThemeProvider } from './lib/theme';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { SearchModal } from './components/SearchModal';
@@ -143,10 +144,12 @@ function AppShell() {
 
 export default function App() {
   return (
-    <RouterProvider>
-      <ToastProvider>
-        <AppShell />
-      </ToastProvider>
-    </RouterProvider>
+    <ThemeProvider>
+      <RouterProvider>
+        <ToastProvider>
+          <AppShell />
+        </ToastProvider>
+      </RouterProvider>
+    </ThemeProvider>
   );
 }

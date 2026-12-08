@@ -36,7 +36,7 @@ export function QrCodeGeneratorTool() {
 
   const [qrType, setQrType] = useState<QrType>('url');
   // Payloads
-  const [urlVal, setUrlVal] = useState('https://toolixoo.app');
+  const [urlVal, setUrlVal] = useState('https://toolixoo.com');
   const [textVal, setTextVal] = useState('Hello from Toolixoo');
   const [wifiSsid, setWifiSsid] = useState('');
   const [wifiPassword, setWifiPassword] = useState('');
@@ -164,7 +164,7 @@ export function QrCodeGeneratorTool() {
   };
 
   const handleReset = () => {
-    setUrlVal('https://toolixoo.app');
+    setUrlVal('https://toolixoo.com');
     setTextVal('');
     setWifiSsid('');
     setWifiPassword('');

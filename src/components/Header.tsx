@@ -3,6 +3,7 @@ import { Search, Menu, X } from 'lucide-react';
 import { Link, useRouter } from '../lib/router';
 import { useShortcutHint } from '../lib/platform';
 import { BrandLogo } from './BrandLogo';
+import { ThemeSwitcher } from './ThemeSwitcher';
 
 interface HeaderProps {
   onOpenSearch: () => void;
@@ -73,17 +74,19 @@ export function Header({ onOpenSearch }: HeaderProps) {
           })}
         </nav>
 
-        {/* Zone 3: Search trigger & mobile toggle */}
+        {/* Zone 3: Animated theme switcher, search trigger & mobile toggle */}
         <div className="flex items-center gap-2 shrink-0">
+          <ThemeSwitcher />
+
           <button
             type="button"
             onClick={onOpenSearch}
             aria-label={`Search tools (${shortcut.label})`}
-            className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-[#F8FAFC] px-3 text-sm font-medium text-[#475569] hover:border-slate-300 hover:bg-white hover:text-[#0F172A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-[#F8FAFC] px-2.5 sm:px-3 text-sm font-medium text-[#475569] hover:border-slate-300 hover:bg-white hover:text-[#0F172A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Search className="h-4 w-4 text-slate-500" aria-hidden="true" />
-            <span className="hidden sm:inline">Search</span>
-            <kbd className="hidden md:inline-block rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[11px] font-mono text-slate-500">
+            <span className="hidden md:inline">Search</span>
+            <kbd className="hidden xl:inline-block rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[11px] font-mono text-slate-500">
               {shortcut.label}
             </kbd>
           </button>
@@ -133,10 +136,10 @@ export function Header({ onOpenSearch }: HeaderProps) {
             })}
             <li className="pt-1 border-t border-slate-100">
               <Link
-                to="/text-tools/"
+                to="/social-media-tools/"
                 className="block rounded-lg px-3 py-2 text-sm text-[#475569] hover:bg-slate-50"
               >
-                Text Tools
+                Social Media Tools
               </Link>
               <Link
                 to="/other-tools/"
@@ -145,10 +148,10 @@ export function Header({ onOpenSearch }: HeaderProps) {
                 Utility Tools
               </Link>
               <Link
-                to="/social-media-tools/"
+                to="/text-tools/"
                 className="block rounded-lg px-3 py-2 text-sm text-[#475569] hover:bg-slate-50"
               >
-                Social Media Tools
+                Text Tools
               </Link>
               <Link
                 to="/about/"

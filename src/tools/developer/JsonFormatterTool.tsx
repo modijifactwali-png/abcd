@@ -26,7 +26,7 @@ const SAMPLE_JSON = JSON.stringify(
       maxPdfMb: 50,
     },
     contact: {
-      email: 'support@toolixoo.app',
+      email: 'support@toolixoo.com',
       registrationRequired: false,
     },
   },
