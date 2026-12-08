@@ -16,6 +16,7 @@ export interface SEOOptions {
     name: string;
     description: string;
     category: string;
+    features?: string[];
   };
   faqs?: Array<{ question: string; answer: string }>;
 }
@@ -54,29 +55,38 @@ export function useSEO(options: SEOOptions) {
     setMeta('name', 'robots', options.noindex ? 'noindex, follow' : 'index, follow');
     setCanonical(canonicalUrl);
 
-    // OpenGraph
+    // OpenGraph metadata
     setMeta('property', 'og:type', 'website');
+    setMeta('property', 'og:locale', 'en_US');
     setMeta('property', 'og:site_name', SITE_CONFIG.brandName);
     setMeta('property', 'og:title', options.title);
     setMeta('property', 'og:description', options.description);
     setMeta('property', 'og:url', canonicalUrl);
 
-    // Twitter Cards
+    // Twitter Card metadata
     setMeta('name', 'twitter:card', 'summary_large_image');
     setMeta('name', 'twitter:title', options.title);
     setMeta('name', 'twitter:description', options.description);
 
-    // Structured Data (JSON-LD)
+    // Structured Data (JSON-LD) — strictly accurate, zero fake ratings or reviews
     const graph: Record<string, unknown>[] = [
       {
         '@type': 'Organization',
+        '@id': `${origin}/#organization`,
         name: SITE_CONFIG.brandName,
         url: `${origin}/`,
+        description: SITE_CONFIG.description,
       },
       {
         '@type': 'WebSite',
+        '@id': `${origin}/#website`,
         name: SITE_CONFIG.brandName,
         url: `${origin}/`,
+        inLanguage: 'en',
+        description: SITE_CONFIG.description,
+        publisher: {
+          '@id': `${origin}/#organization`,
+        },
       },
     ];
 
@@ -93,12 +103,15 @@ export function useSEO(options: SEOOptions) {
     }
 
     if (options.toolSchema) {
-      graph.push({
+      const appSchema: Record<string, unknown> = {
         '@type': 'SoftwareApplication',
         name: options.toolSchema.name,
         description: options.toolSchema.description,
         applicationCategory: 'UtilitiesApplication',
+        applicationSubCategory: options.toolSchema.category,
         operatingSystem: 'All',
+        browserRequirements: 'Requires JavaScript and a modern HTML5 browser',
+        isAccessibleForFree: true,
         url: canonicalUrl,
         offers: {
           '@type': 'Offer',
@@ -106,10 +119,15 @@ export function useSEO(options: SEOOptions) {
           priceCurrency: 'USD',
         },
         publisher: {
-          '@type': 'Organization',
-          name: SITE_CONFIG.brandName,
+          '@id': `${origin}/#organization`,
         },
-      });
+      };
+
+      if (options.toolSchema.features && options.toolSchema.features.length > 0) {
+        appSchema.featureList = options.toolSchema.features.join('; ');
+      }
+
+      graph.push(appSchema);
     }
 
     if (options.faqs && options.faqs.length > 0) {

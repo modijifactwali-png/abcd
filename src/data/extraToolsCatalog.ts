@@ -1,4 +1,4 @@
-import type { CategoryId, ToolMeta, ToolSlug } from './toolsCatalog';
+import type { CategoryId, RawToolMeta, ToolSlug } from './toolsCatalog';
 
 interface ExtraToolSeed {
   slug: ToolSlug;
@@ -21,7 +21,7 @@ interface ExtraToolSeed {
   relatedSlugs: ToolSlug[];
 }
 
-function defineTool(seed: ExtraToolSeed): ToolMeta {
+function defineTool(seed: ExtraToolSeed): RawToolMeta {
   const path = `/${seed.slug}/`;
   return {
     slug: seed.slug,
@@ -65,7 +65,7 @@ function defineTool(seed: ExtraToolSeed): ToolMeta {
   };
 }
 
-export const EXTRA_TOOLS: ToolMeta[] = [
+export const EXTRA_TOOLS: RawToolMeta[] = [
   // ===================== EXTRA IMAGE TOOLS (2) =====================
   defineTool({
     slug: 'image-metadata-viewer',

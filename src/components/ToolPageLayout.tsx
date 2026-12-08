@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, Check, ChevronDown, ShieldCheck } from 'lucide-react';
 import { CATEGORY_MAP, TOOL_MAP, type ToolMeta } from '../data/toolsCatalog';
+import { TOOL_SEO_CONTENT } from '../data/seoContent';
 import { Link } from '../lib/router';
 import { useSEO } from '../lib/seo';
 import { recordRecentTool } from '../lib/platform';
@@ -15,6 +16,12 @@ interface ToolPageLayoutProps {
 
 export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
   const category = CATEGORY_MAP[tool.category];
+  const seo = TOOL_SEO_CONTENT[tool.slug];
+  const seoTitle = seo?.seoTitle ?? tool.seoTitle;
+  const seoDescription = seo?.seoDescription ?? tool.seoDescription;
+  const whatIs = seo?.whatIs ?? tool.whatIs;
+  const whyUse = seo?.whyUse ?? tool.whyUse;
+  const faqs = seo?.faqs ?? tool.faqs;
   const relatedTools = tool.relatedSlugs
     .map((slug) => TOOL_MAP[slug])
     .filter(Boolean);
@@ -32,63 +39,101 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
   ];
 
   useSEO({
-    title: tool.seoTitle,
-    description: tool.seoDescription,
+    title: seoTitle,
+    description: seoDescription,
     path: tool.path,
     breadcrumbs,
     toolSchema: {
       name: `${tool.name} — Toolixoo`,
-      description: tool.seoDescription,
+      description: seoDescription,
       category: category.name,
+      features: tool.features,
     },
-    faqs: tool.faqs,
+    faqs,
   });
 
   return (
-    <article className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    <article className="mx-auto max-w-5xl px-4 py-7 sm:px-6 sm:py-10 lg:px-8">
+      {/* A. Breadcrumb navigation */}
       <Breadcrumbs items={breadcrumbs} />
 
-      {/* Tool heading & intro */}
-      <header className="mb-8">
-        <div className="mb-2 flex items-center gap-2 text-xs font-medium text-[#2563EB]">
-          <Link to={category.path} className="hover:underline">
-            {category.name}
-          </Link>
-          <span aria-hidden="true" className="text-slate-300">·</span>
-          <span className="text-[#64748B]">Runs locally in your browser · Zero file uploads</span>
+      {/* B. Tool heading with relevant icon, category context, and clear intro */}
+      <header className="mb-7">
+        <div className="flex items-start gap-4">
+          <span
+            className="mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-blue-50/80 text-[#2563EB]"
+            aria-hidden="true"
+          >
+            <ToolIcon name={tool.iconName} className="h-6 w-6" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-[#64748B]">
+              <Link to={category.path} className="text-[#2563EB] hover:underline">
+                {category.name}
+              </Link>
+              <span aria-hidden="true" className="text-slate-300">·</span>
+              <span>Browser-local utility</span>
+              <span aria-hidden="true" className="text-slate-300">·</span>
+              <span>Free access</span>
+            </div>
+            <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
+              {tool.name}
+            </h1>
+            <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#475569] sm:text-base">
+              {tool.intro}
+            </p>
+          </div>
         </div>
-        <h1 className="text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
-          {tool.name}
-        </h1>
-        <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#475569]">
-          {tool.intro}
-        </p>
       </header>
 
-      {/* Main prominent tool interface */}
+      {/* C. Prominent dashboard-style main tool workspace */}
       <section
         aria-label={`${tool.name} workspace`}
-        className="surface-card rounded-xl p-5 sm:p-7"
+        className="surface-card overflow-hidden rounded-xl"
       >
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5 text-xs text-[#64748B]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 bg-[#F8FAFC] px-5 py-3 text-xs text-[#64748B] sm:px-7">
           <span className="inline-flex items-center gap-1.5 font-medium text-[#334155]">
-            <ShieldCheck className="h-4 w-4 text-[#16A34A] shrink-0" aria-hidden="true" />
-            100% browser-local execution · Your files and inputs never leave this device
+            <ShieldCheck className="h-4 w-4 shrink-0 text-[#16A34A]" aria-hidden="true" />
+            Runs 100% locally in your browser — files and inputs never leave your device
           </span>
-          <span className="text-[11px] text-[#64748B]">
+          <span className="text-[11px] font-medium text-[#64748B]">
             No sign-up · No watermarks
           </span>
         </div>
-        {children}
+        <div className="p-5 sm:p-7">{children}</div>
       </section>
 
-      {/* Reserved safe AdSense slot AFTER the primary tool controls */}
+      {/* Reserved safe AdSense slot AFTER primary tool controls */}
       <AdSlot placement="toolAfterMain" />
 
-      {/* Tool-specific SEO & explanatory content */}
+      {/* D. Comprehensive, unique tool-specific SEO documentation */}
       <div className="mt-14 space-y-12 border-t border-slate-200 pt-12">
+        {/* What is this tool & Why use this tool */}
+        <section
+          aria-labelledby="what-is-heading"
+          className="grid gap-8 md:grid-cols-2"
+        >
+          <div>
+            <h2 id="what-is-heading" className="text-xl font-bold text-[#0F172A]">
+              What Is {tool.name}?
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#475569]">
+              {whatIs}
+            </p>
+          </div>
+
+          <div>
+            <h2 className="text-xl font-bold text-[#0F172A]">
+              Why Use {tool.name}?
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#475569]">
+              {whyUse}
+            </p>
+          </div>
+        </section>
+
         {/* Step-by-step instructions */}
-        <section aria-labelledby="how-to-use-heading">
+        <section aria-labelledby="how-to-use-heading" className="border-t border-slate-200 pt-10">
           <h2 id="how-to-use-heading" className="text-xl font-bold text-[#0F172A]">
             How to Use {tool.name}
           </h2>
@@ -107,14 +152,22 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
           </ol>
         </section>
 
-        {/* Key features & Practical use cases */}
-        <section className="grid gap-8 md:grid-cols-2">
+        {/* Key features & Real-world use cases */}
+        <section className="grid gap-8 border-t border-slate-200 pt-10 md:grid-cols-2">
           <div>
-            <h2 className="text-xl font-bold text-[#0F172A]">Key Features</h2>
+            <h2 className="text-xl font-bold text-[#0F172A]">
+              Key Features &amp; Benefits
+            </h2>
             <ul className="mt-4 space-y-2.5">
               {tool.features.map((feat, idx) => (
-                <li key={idx} className="flex items-start gap-2.5 text-sm leading-relaxed text-[#475569]">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" aria-hidden="true" />
+                <li
+                  key={idx}
+                  className="flex items-start gap-2.5 text-sm leading-relaxed text-[#475569]"
+                >
+                  <Check
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]"
+                    aria-hidden="true"
+                  />
                   <span>{feat}</span>
                 </li>
               ))}
@@ -122,11 +175,19 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
           </div>
 
           <div>
-            <h2 className="text-xl font-bold text-[#0F172A]">Practical Use Cases</h2>
+            <h2 className="text-xl font-bold text-[#0F172A]">
+              Real-World Use Cases
+            </h2>
             <ul className="mt-4 space-y-2.5">
               {tool.useCases.map((useCase, idx) => (
-                <li key={idx} className="flex items-start gap-2.5 text-sm leading-relaxed text-[#475569]">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2563EB]" aria-hidden="true" />
+                <li
+                  key={idx}
+                  className="flex items-start gap-2.5 text-sm leading-relaxed text-[#475569]"
+                >
+                  <span
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2563EB]"
+                    aria-hidden="true"
+                  />
                   <span>{useCase}</span>
                 </li>
               ))}
@@ -150,7 +211,9 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
             <ul className="mt-3 space-y-2 text-sm leading-relaxed text-[#475569]">
               {tool.supportedAndLimitations.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-2">
-                  <span className="text-slate-400" aria-hidden="true">—</span>
+                  <span className="text-slate-400" aria-hidden="true">
+                    —
+                  </span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -161,19 +224,21 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
         {/* Reserved AdSense slot for long content sections */}
         <AdSlot placement="longContent" />
 
-        {/* Tool-specific FAQs */}
+        {/* E. Tool-specific FAQ accordion */}
         <section aria-labelledby="tool-faq-heading" className="border-t border-slate-200 pt-10">
           <h2 id="tool-faq-heading" className="text-xl font-bold text-[#0F172A]">
             Frequently Asked Questions
           </h2>
-          <div className="mt-4 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
-            {tool.faqs.map((faq, idx) => {
+          <div className="mt-4 divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white">
+            {faqs.map((faq, idx) => {
               const isOpen = openFaq === idx;
+              const panelId = `tool-faq-panel-${idx}`;
               return (
                 <div key={idx}>
                   <button
                     type="button"
                     aria-expanded={isOpen}
+                    aria-controls={panelId}
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
                     className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-[#0F172A] hover:bg-slate-50/70 transition-colors cursor-pointer"
                   >
@@ -186,7 +251,7 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-5 pb-4 text-sm leading-relaxed text-[#475569]">
+                    <div id={panelId} className="px-5 pb-4 text-sm leading-relaxed text-[#475569]">
                       {faq.answer}
                     </div>
                   )}
@@ -196,16 +261,16 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
           </div>
         </section>
 
-        {/* Related tools */}
+        {/* F. Related tools with internal links */}
         {relatedTools.length > 0 && (
           <section aria-labelledby="related-tools-heading" className="border-t border-slate-200 pt-10">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-4">
               <h2 id="related-tools-heading" className="text-xl font-bold text-[#0F172A]">
                 Related Tools
               </h2>
               <Link
                 to={category.path}
-                className="text-sm font-medium text-[#2563EB] hover:text-[#1D4ED8] inline-flex items-center gap-1"
+                className="inline-flex items-center gap-1 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] whitespace-nowrap shrink-0"
               >
                 All {category.name}
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -223,7 +288,7 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
                       <ToolIcon name={rel.iconName} className="h-4 w-4" />
                     </span>
                     <div className="min-w-0">
-                      <h3 className="text-sm font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors truncate">
+                      <h3 className="truncate text-sm font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
                         {rel.name}
                       </h3>
                       <p className="text-xs text-[#64748B]">
@@ -236,7 +301,10 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
                   </p>
                   <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB]">
                     Open Tool
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                    <ArrowRight
+                      className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
                   </span>
                 </Link>
               ))}

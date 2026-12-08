@@ -17,6 +17,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const itemRefs = useRef<Array<HTMLLIElement | null>>([]);
 
   const results = useMemo(() => searchTools(query), [query]);
   const recentTools = useMemo(
@@ -25,17 +26,28 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
   );
 
   useEffect(() => {
-    if (isOpen) {
-      setActiveIndex(0);
-      window.setTimeout(() => inputRef.current?.focus(), 20);
-    } else {
+    if (!isOpen) {
       setQuery('');
+      return;
     }
+    setActiveIndex(0);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const focusTimer = window.setTimeout(() => inputRef.current?.focus(), 20);
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.body.style.overflow = prevOverflow;
+    };
   }, [isOpen]);
 
   useEffect(() => {
     setActiveIndex(0);
   }, [query]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    itemRefs.current[activeIndex]?.scrollIntoView({ block: 'nearest' });
+  }, [activeIndex, isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -127,7 +139,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
           {!query.trim() && recentTools.length > 0 && (
             <div className="mb-2 rounded-lg border border-slate-100 bg-[#F8FAFC] p-3">
               <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#475569]">
                   <Clock className="h-3.5 w-3.5 text-[#2563EB]" aria-hidden="true" />
                   Recently Used
                 </span>
@@ -176,7 +188,14 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
               {results.map((tool, index) => {
                 const isActive = index === activeIndex;
                 return (
-                  <li key={tool.slug} role="option" aria-selected={isActive}>
+                  <li
+                    key={tool.slug}
+                    ref={(el) => {
+                      itemRefs.current[index] = el;
+                    }}
+                    role="option"
+                    aria-selected={isActive}
+                  >
                     <button
                       type="button"
                       onClick={() => handleSelect(tool.path)}

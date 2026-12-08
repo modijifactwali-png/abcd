@@ -1,0 +1,21 @@
+import type { ToolSlug } from '../toolsCatalog';
+import type { ToolSeoProfile } from './types';
+import { IMAGE_SEO } from './imageSeo';
+import { PDF_SEO } from './pdfSeo';
+import { CALCULATOR_SEO } from './calculatorSeo';
+import { TEXT_SEO } from './textSeo';
+import { DEVELOPER_SEO } from './developerSeo';
+import { UTILITY_SEO } from './utilitySeo';
+import { SOCIAL_SEO } from './socialSeo';
+
+export type { ToolSeoFaq, ToolSeoProfile } from './types';
+
+export const TOOL_SEO_CONTENT: Record<ToolSlug, ToolSeoProfile> = {
+  ...IMAGE_SEO,
+  ...PDF_SEO,
+  ...CALCULATOR_SEO,
+  ...TEXT_SEO,
+  ...DEVELOPER_SEO,
+  ...UTILITY_SEO,
+  ...SOCIAL_SEO,
+};

@@ -175,6 +175,7 @@ export function PdfMergerTool() {
       <FileDropzone
         accept="application/pdf,.pdf"
         multiple
+        compact={items.length > 0}
         disabled={loadingFiles || merging}
         label={
           items.length === 0
@@ -243,7 +244,7 @@ export function PdfMergerTool() {
                     onClick={() => moveItem(idx, -1)}
                     disabled={idx === 0}
                     aria-label={`Move ${item.file.name} up`}
-                    className="rounded-md border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-50 disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-[#0F172A] disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed transition-colors"
                   >
                     <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
@@ -252,7 +253,7 @@ export function PdfMergerTool() {
                     onClick={() => moveItem(idx, 1)}
                     disabled={idx === items.length - 1}
                     aria-label={`Move ${item.file.name} down`}
-                    className="rounded-md border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-50 disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-[#0F172A] disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed transition-colors"
                   >
                     <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
@@ -260,7 +261,7 @@ export function PdfMergerTool() {
                     type="button"
                     onClick={() => removeItem(item.id)}
                     aria-label={`Remove ${item.file.name}`}
-                    className="rounded-md border border-slate-200 p-1.5 text-slate-500 hover:border-red-200 hover:bg-red-50 hover:text-[#DC2626] cursor-pointer"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-500 hover:border-red-200 hover:bg-red-50 hover:text-[#DC2626] cursor-pointer transition-colors"
                   >
                     <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>

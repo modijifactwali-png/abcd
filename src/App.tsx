@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { CATEGORIES, TOOLS } from './data/toolsCatalog';
 import { RouterProvider, useRouter } from './lib/router';
 import { ToastProvider } from './lib/toast';
@@ -6,18 +6,37 @@ import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { SearchModal } from './components/SearchModal';
 import { HomePage } from './pages/HomePage';
-import { AllToolsPage } from './pages/AllToolsPage';
-import { CategoryPage } from './pages/CategoryPage';
-import { ToolPage } from './pages/ToolPage';
-import {
-  AboutPage,
-  ContactPage,
-  PrivacyPolicyPage,
-  TermsPage,
-  DisclaimerPage,
-  FaqPage,
-} from './pages/InfoPages';
-import { NotFoundPage } from './pages/NotFoundPage';
+
+const AllToolsPage = lazy(() =>
+  import('./pages/AllToolsPage').then((m) => ({ default: m.AllToolsPage }))
+);
+const CategoryPage = lazy(() =>
+  import('./pages/CategoryPage').then((m) => ({ default: m.CategoryPage }))
+);
+const ToolPage = lazy(() =>
+  import('./pages/ToolPage').then((m) => ({ default: m.ToolPage }))
+);
+const AboutPage = lazy(() =>
+  import('./pages/InfoPages').then((m) => ({ default: m.AboutPage }))
+);
+const ContactPage = lazy(() =>
+  import('./pages/InfoPages').then((m) => ({ default: m.ContactPage }))
+);
+const PrivacyPolicyPage = lazy(() =>
+  import('./pages/InfoPages').then((m) => ({ default: m.PrivacyPolicyPage }))
+);
+const TermsPage = lazy(() =>
+  import('./pages/InfoPages').then((m) => ({ default: m.TermsPage }))
+);
+const DisclaimerPage = lazy(() =>
+  import('./pages/InfoPages').then((m) => ({ default: m.DisclaimerPage }))
+);
+const FaqPage = lazy(() =>
+  import('./pages/InfoPages').then((m) => ({ default: m.FaqPage }))
+);
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
+);
 
 const CATEGORY_PATH_MAP = new Map(CATEGORIES.map((c) => [c.path, c.id]));
 const TOOL_PATH_MAP = new Map(TOOLS.map((t) => [t.path, t.slug]));
@@ -44,6 +63,21 @@ const RETIRED_ROUTE_REDIRECTS: Record<string, string> = {
   '/twitch-clip-downloader/': '/all-tools/',
   '/soundcloud-audio-downloader/': '/all-tools/',
 };
+
+function RouteFallback() {
+  return (
+    <div
+      className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8"
+      aria-busy="true"
+      aria-live="polite"
+    >
+      <div className="h-4 w-32 animate-pulse rounded bg-slate-200" />
+      <div className="mt-4 h-9 w-72 max-w-full animate-pulse rounded-lg bg-slate-200" />
+      <div className="mt-3 h-4 w-96 max-w-full animate-pulse rounded bg-slate-100" />
+      <div className="mt-8 h-72 w-full animate-pulse rounded-2xl border border-slate-200 bg-white" />
+    </div>
+  );
+}
 
 function AppShell() {
   const { pathname, navigate } = useRouter();
@@ -97,7 +131,7 @@ function AppShell() {
       <Header onOpenSearch={() => setSearchOpen(true)} />
 
       <main id="main-content" className="flex-1">
-        {renderRoute()}
+        <Suspense fallback={<RouteFallback />}>{renderRoute()}</Suspense>
       </main>
 
       <Footer />

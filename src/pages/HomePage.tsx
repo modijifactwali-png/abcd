@@ -145,6 +145,36 @@ const HIGH_INTENT_TASKS: Array<{
   },
 ];
 
+const RECENTLY_ADDED_SLUGS: ToolSlug[] = [
+  'image-to-pdf',
+  'video-compressor',
+  'image-metadata-viewer',
+  'image-watermark-tool',
+  'pdf-password-protection',
+  'favicon-generator',
+];
+
+const HOW_IT_WORKS_STEPS = [
+  {
+    step: '01',
+    title: 'Find Your Tool Instantly',
+    description:
+      'Browse all 7 productivity categories or search any task by name, format, or keyword with zero sign-up barriers.',
+  },
+  {
+    step: '02',
+    title: 'Process Locally in Browser',
+    description:
+      'Drop files, paste data, or enter figures. HTML5 Canvas, pdf-lib, PDF.js, and Web Crypto execute everything on your own device.',
+  },
+  {
+    step: '03',
+    title: 'Verify & Export Clean Output',
+    description:
+      'Review live previews, byte savings, or transparent formulas, then copy or download clean files with zero watermarks.',
+  },
+];
+
 const HOME_FAQS = [
   {
     question: 'Are my photos, PDFs, and text uploaded to Toolixoo servers?',
@@ -154,7 +184,7 @@ const HOME_FAQS = [
   {
     question: 'Is Toolixoo free to use without creating an account?',
     answer:
-      'Yes. All tools on Toolixoo are completely free to use with no sign-up walls, credit cards, trial watermarks, or forced software downloads.',
+      'Yes. All 90 tools on Toolixoo are completely free to use with no sign-up walls, credit cards, trial watermarks, or forced software downloads.',
   },
   {
     question: 'How can I compress an image to 100KB without ruining sharpness?',
@@ -192,9 +222,9 @@ export function HomePage() {
   }, [heroQuery]);
 
   useSEO({
-    title: 'Toolixoo — Free Online Image, PDF, Calculator & Developer Tools',
+    title: 'Toolixoo — Free Online PDF, Image & Office Tools Suite',
     description:
-      'Privacy-first online tools that run directly in your browser. Compress images to 100KB, convert up to 999 images to PDF, merge and compress PDFs, calculate monthly loan EMI and percentages, format JSON, and clean text with zero file uploads.',
+      'Use 90 free browser-local tools on Toolixoo to compress images to 100KB, build and merge PDFs, calculate EMIs, format JSON, and clean text with zero uploads.',
     path: '/',
     faqs: HOME_FAQS,
   });
@@ -447,7 +477,7 @@ export function HomePage() {
         <section aria-labelledby="core-categories-heading" className="py-16">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
+              <p className="text-xs font-semibold text-[#2563EB]">
                 All Tool Categories
               </p>
               <h2
@@ -645,7 +675,7 @@ export function HomePage() {
                       <ToolIcon name={tool.iconName} className="h-4 w-4" />
                     </span>
                     <div className="min-w-0">
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#2563EB]">
+                      <p className="text-xs font-medium text-[#2563EB]">
                         {CATEGORY_MAP[tool.category].name}
                       </p>
                       <h3 className="text-sm font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors truncate">
@@ -669,6 +699,102 @@ export function HomePage() {
           </div>
         </section>
 
+        {/* RECENTLY ADDED TOOLS */}
+        <section aria-labelledby="recent-added-heading" className="border-t border-slate-200 py-14">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2
+                id="recent-added-heading"
+                className="text-2xl font-bold tracking-tight text-[#0F172A]"
+              >
+                Recently Added Tools
+              </h2>
+              <p className="mt-1.5 text-sm text-[#64748B]">
+                Our newest browser-local utilities for document preparation, media compression, and privacy hygiene.
+              </p>
+            </div>
+            <Link
+              to="/all-tools/"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] whitespace-nowrap shrink-0"
+            >
+              View all {TOOLS.length} tools
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {RECENTLY_ADDED_SLUGS.map((slug) => {
+              const tool = TOOL_MAP[slug];
+              if (!tool) return null;
+              return (
+                <Link
+                  key={slug}
+                  to={tool.path}
+                  className="surface-card-interactive group flex flex-col rounded-xl p-5"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[#2563EB]">
+                      <ToolIcon name={tool.iconName} className="h-4 w-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-xs font-medium text-[#64748B]">
+                        {CATEGORY_MAP[tool.category].name}
+                      </p>
+                      <h3 className="truncate text-sm font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
+                        {tool.name}
+                      </h3>
+                    </div>
+                  </div>
+                  <p className="mt-3 flex-1 text-xs leading-relaxed text-[#64748B]">
+                    {tool.shortDescription}
+                  </p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB]">
+                    Open Tool
+                    <ArrowRight
+                      className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* HOW IT WORKS (3-STEP OFFICE WORKFLOW) */}
+        <section aria-labelledby="how-it-works-home-heading" className="border-t border-slate-200 py-14">
+          <div className="max-w-2xl">
+            <h2
+              id="how-it-works-home-heading"
+              className="text-2xl font-bold tracking-tight text-[#0F172A]"
+            >
+              How Toolixoo Works
+            </h2>
+            <p className="mt-1.5 text-sm text-[#64748B]">
+              Finish routine image, PDF, calculation, and formatting tasks in three clean steps—without installing software or uploading files.
+            </p>
+          </div>
+
+          <ol className="mt-7 grid gap-5 md:grid-cols-3">
+            {HOW_IT_WORKS_STEPS.map((item) => (
+              <li
+                key={item.step}
+                className="rounded-xl border border-slate-200 bg-white p-6"
+              >
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 font-mono text-xs font-bold text-[#2563EB] tabular-nums">
+                  {item.step}
+                </span>
+                <h3 className="mt-4 text-base font-bold text-[#0F172A]">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
+                  {item.description}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
         {/* Reserved safe AdSense slot inside homepage content area */}
         <AdSlot placement="homepageContent" />
 
@@ -676,7 +802,7 @@ export function HomePage() {
         <section aria-labelledby="trust-heading" className="border-t border-slate-200 py-16">
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
+              <p className="text-xs font-semibold text-[#2563EB]">
                 Built for Reliability
               </p>
               <h2 id="trust-heading" className="mt-1 text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl">

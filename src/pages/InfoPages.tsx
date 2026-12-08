@@ -12,6 +12,8 @@ function LegalShell({
   path,
   seoTitle,
   seoDescription,
+  faqs,
+  framed = true,
   children,
 }: {
   title: string;
@@ -19,6 +21,8 @@ function LegalShell({
   path: string;
   seoTitle: string;
   seoDescription: string;
+  faqs?: Array<{ question: string; answer: string }>;
+  framed?: boolean;
   children: React.ReactNode;
 }) {
   const breadcrumbs = [
@@ -31,6 +35,7 @@ function LegalShell({
     description: seoDescription,
     path,
     breadcrumbs,
+    faqs,
   });
 
   return (
@@ -40,9 +45,17 @@ function LegalShell({
         <h1 className="text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
           {title}
         </h1>
-        <p className="mt-3 text-base leading-relaxed text-[#475569]">{subtitle}</p>
+        <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#475569]">{subtitle}</p>
       </header>
-      <div className="space-y-8 text-sm leading-relaxed text-[#334155]">{children}</div>
+      {framed ? (
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 lg:p-10">
+          <div className="max-w-3xl space-y-8 text-sm leading-relaxed text-[#334155]">
+            {children}
+          </div>
+        </div>
+      ) : (
+        <div className="space-y-8 text-sm leading-relaxed text-[#334155]">{children}</div>
+      )}
     </article>
   );
 }
@@ -141,6 +154,7 @@ export function ContactPage() {
       path="/contact/"
       seoTitle="Contact Toolixoo — Feedback & Support"
       seoDescription="Contact the Toolixoo team with tool requests, bug reports, privacy inquiries, or general feedback."
+      framed={false}
     >
       <div className="grid gap-8 md:grid-cols-12">
         <div className="md:col-span-7">
@@ -464,17 +478,21 @@ export function FaqPage() {
       path="/faq/"
       seoTitle="Frequently Asked Questions — Toolixoo"
       seoDescription="Find answers to common questions about Toolixoo free online tools, privacy-first browser processing, supported file formats, and security."
+      faqs={GENERAL_FAQS}
+      framed={false}
     >
-      <div className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
+      <div className="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
         {GENERAL_FAQS.map((item, idx) => {
           const isOpen = openIdx === idx;
+          const panelId = `general-faq-panel-${idx}`;
           return (
             <div key={idx}>
               <button
                 type="button"
                 aria-expanded={isOpen}
+                aria-controls={panelId}
                 onClick={() => setOpenIdx(isOpen ? null : idx)}
-                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-[#0F172A] hover:bg-slate-50/70 transition-colors cursor-pointer"
+                className="flex w-full items-center justify-between gap-4 px-6 py-4.5 text-left text-sm font-semibold text-[#0F172A] hover:bg-slate-50/70 transition-colors cursor-pointer"
               >
                 <span>{item.question}</span>
                 <ChevronDown
@@ -485,7 +503,10 @@ export function FaqPage() {
                 />
               </button>
               {isOpen && (
-                <div className="px-5 pb-4 text-sm leading-relaxed text-[#475569]">
+                <div
+                  id={panelId}
+                  className="px-6 pb-5 text-sm leading-relaxed text-[#475569]"
+                >
                   {item.answer}
                 </div>
               )}

@@ -86,22 +86,24 @@ export function CategoryPage({ categoryId }: { categoryId: CategoryId }) {
         <h2 id="other-categories-heading" className="text-xl font-bold text-[#0F172A]">
           Explore Other Categories
         </h2>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {otherCategories.map((cat) => (
             <Link
               key={cat.id}
               to={cat.path}
-              className="surface-card-interactive group rounded-xl p-4"
+              className="surface-card-interactive group flex items-center gap-3.5 rounded-xl p-4"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-[#2563EB]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[#2563EB]">
                 <ToolIcon name={cat.iconName} className="h-4 w-4" />
               </span>
-              <h3 className="mt-3 text-sm font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
-                {cat.name}
-              </h3>
-              <p className="mt-1 text-xs text-[#64748B] tabular-nums">
-                {getToolsByCategory(cat.id).length} tools
-              </p>
+              <div className="min-w-0">
+                <h3 className="truncate text-sm font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
+                  {cat.name}
+                </h3>
+                <p className="mt-0.5 text-xs text-[#64748B] tabular-nums">
+                  {getToolsByCategory(cat.id).length} tools
+                </p>
+              </div>
             </Link>
           ))}
         </div>
