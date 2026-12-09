@@ -81,8 +81,8 @@ const ALL_CATEGORY_CARDS: PriorityGroup[] = [
   {
     categoryId: 'text-tools',
     headline: 'Text Tools',
-    summary: 'Count words and characters, convert letter cases cleanly, remove duplicate lines, and run instant find-and-replace.',
-    featuredSlugs: ['word-counter', 'case-converter', 'remove-duplicate-lines', 'character-counter', 'find-and-replace'],
+    summary: 'Test your typing speed (WPM), count words and characters, convert letter cases cleanly, and remove duplicate lines.',
+    featuredSlugs: ['typing-speed-test', 'word-counter', 'case-converter', 'remove-duplicate-lines', 'character-counter'],
   },
   {
     categoryId: 'developer-tools',

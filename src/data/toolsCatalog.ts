@@ -1492,7 +1492,19 @@ const CORE_TOOLS: RawToolMeta[] = [
   },
 ];
 
-export const TOOLS: ToolMeta[] = [...CORE_TOOLS, ...EXTRA_TOOLS];
+const ALL_RAW_TOOLS: ToolMeta[] = [...CORE_TOOLS, ...EXTRA_TOOLS];
+const typingSpeedTool = ALL_RAW_TOOLS.find((t) => t.slug === 'typing-speed-test');
+const otherRawTools = ALL_RAW_TOOLS.filter((t) => t.slug !== 'typing-speed-test');
+const firstTextIndex = otherRawTools.findIndex((t) => t.category === 'text-tools');
+
+export const TOOLS: ToolMeta[] =
+  typingSpeedTool && firstTextIndex >= 0
+    ? [
+        ...otherRawTools.slice(0, firstTextIndex),
+        typingSpeedTool,
+        ...otherRawTools.slice(firstTextIndex),
+      ]
+    : ALL_RAW_TOOLS;
 
 export const CATEGORY_MAP: Record<CategoryId, CategoryMeta> = CATEGORIES.reduce(
   (acc, cat) => {

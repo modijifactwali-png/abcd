@@ -1476,7 +1476,7 @@ export const EXTRA_TOOLS: RawToolMeta[] = [
   defineTool({
     slug: 'typing-speed-test',
     name: 'Typing Speed Test',
-    category: 'other-tools',
+    category: 'text-tools',
     shortDescription: 'Measure your typing speed in WPM and accuracy % with 30s, 60s, or 120s timed passages.',
     intro: 'Practice keyboard fluency and measure real words per minute (WPM) and character accuracy. Live green/red feedback tracks every keystroke as the countdown runs.',
     iconName: 'Keyboard',
