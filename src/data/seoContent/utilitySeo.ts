@@ -6,7 +6,6 @@ export type UtilityToolSlug =
   | 'unit-converter'
   | 'color-picker'
   | 'url-encoder-decoder'
-  | 'video-compressor'
   | 'color-palette-generator'
   | 'favicon-generator'
   | 'random-number-generator'
@@ -175,38 +174,6 @@ export const UTILITY_SEO: Record<UtilityToolSlug, ToolSeoProfile> = {
         question: 'Can I decode long UTM or OAuth redirect URLs to inspect their parameters?',
         answer:
           'Yes. Paste any percent-encoded link and click Decode to reveal readable query values privately in your browser.',
-      },
-    ],
-  },
-
-  'video-compressor': {
-    seoTitle: 'Online Video Compressor — Shrink MP4 & WebM | Toolixoo',
-    seoDescription:
-      'Compress MP4, WebM, and MOV videos directly inside your browser by tuning resolution, bitrate, frame rate, and audio—with zero cloud uploads.',
-    whatIs:
-      'Video Compressor shrinks local MP4, WebM, and MOV clips directly inside your browser using HTML5 Video, Canvas, Web Audio, and MediaRecorder—giving you direct control over maximum resolution (1080p down to 360p), video bitrate, frame rate, and audio retention.',
-    whyUse:
-      'Email clients, Slack workspaces, Discord servers, and support ticket portals impose tight attachment limits on screen recordings and phone clips. Compressing locally avoids waiting for slow gigabyte cloud uploads and keeps private recordings on your device.',
-    faqs: [
-      {
-        question: 'Why does browser video compression run at roughly real-time speed?',
-        answer:
-          'Because MediaRecorder encodes frames live as the video plays internally inside your browser without uploading to remote servers, a 30-second clip compresses in about 30 seconds.',
-      },
-      {
-        question: 'Which settings cut video file size the fastest?',
-        answer:
-          'Stepping resolution down to 720p or 480p, lowering video bitrate to 0.8–1.5 Mbps, setting 24 FPS, and muting unneeded background audio typically cuts clip weight dramatically.',
-      },
-      {
-        question: 'What format does the compressed video download in?',
-        answer:
-          'Your browser exports the best natively supported compressed container (WebM VP9/VP8 or MP4 depending on browser codec support) with exact before/after size comparison.',
-      },
-      {
-        question: 'Does Toolixoo upload my screen recordings to compress them?',
-        answer:
-          'Never. Every video frame is decoded and re-encoded inside your local browser session so private product demos and personal videos stay on your machine.',
       },
     ],
   },

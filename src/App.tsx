@@ -17,6 +17,9 @@ const CategoryPage = lazy(() =>
 const ToolPage = lazy(() =>
   import('./pages/ToolPage').then((m) => ({ default: m.ToolPage }))
 );
+const ImageEditorStudio = lazy(() =>
+  import('./tools/image/ImageEditorTool').then((m) => ({ default: m.ImageEditorTool }))
+);
 const AboutPage = lazy(() =>
   import('./pages/InfoPages').then((m) => ({ default: m.AboutPage }))
 );
@@ -46,7 +49,13 @@ const RETIRED_ROUTE_REDIRECTS: Record<string, string> = {
   // High-intent SEO keyword aliases → canonical tool routes
   '/compress-image-to-100kb/': '/image-compressor/',
   '/compress-image/': '/image-compressor/',
+  '/image-filters/': '/image-editor/',
+  '/photo-editor/': '/image-editor/',
+  '/edit-image/': '/image-editor/',
   '/resize-image/': '/image-resizer/',
+  '/remove-background/': '/image-background-remover/',
+  '/background-remover/': '/image-background-remover/',
+  '/bg-remover/': '/image-background-remover/',
   '/convert-image/': '/image-converter/',
   '/crop-image/': '/image-cropper/',
   '/jpg-to-pdf/': '/image-to-pdf/',
@@ -58,13 +67,27 @@ const RETIRED_ROUTE_REDIRECTS: Record<string, string> = {
   '/rotate-pdf/': '/pdf-page-rotator/',
   '/protect-pdf/': '/pdf-password-protection/',
   '/unlock-pdf/': '/pdf-unlocker/',
+  '/video-quality-upscaler/': '/video-upscaler/',
+  '/upscale-video/': '/video-upscaler/',
+  '/video-enhancer/': '/video-upscaler/',
+  '/remove-video-subtitles/': '/video-subtitle-remover/',
+  '/subtitle-remover/': '/video-subtitle-remover/',
+  '/convert-video/': '/video-converter/',
+  '/mp4-to-gif/': '/video-to-gif/',
+  '/video-to-audio/': '/extract-audio-from-video/',
+  '/video-to-mp3/': '/extract-audio-from-video/',
+  '/compress-video/': '/video-compressor/',
+  '/remove-audio-from-video/': '/mute-video/',
+  '/watermark-video/': '/video-watermark/',
+  '/video-speed-changer/': '/change-video-speed/',
+  '/negative-marking/': '/negative-marking-calculator/',
+  '/exam-marks-calculator/': '/negative-marking-calculator/',
   '/emi-calculator/': '/loan-emi-calculator/',
   '/format-json/': '/json-formatter/',
   '/base64-to-text/': '/base64-encoder-decoder/',
   '/base64-decoder/': '/base64-encoder-decoder/',
   '/base64-encoder/': '/base64-encoder-decoder/',
   '/remove-duplicates/': '/remove-duplicate-lines/',
-  '/compress-video/': '/video-compressor/',
   '/qr-generator/': '/qr-code-generator/',
   // Retired legacy routes
   '/youtube-title-generator/': '/social-media-tools/',
@@ -142,6 +165,16 @@ function AppShell() {
         return <NotFoundPage onOpenSearch={() => setSearchOpen(true)} />;
     }
   };
+
+  if (!redirectTarget && pathname === '/image-editor/') {
+    return (
+      <div className="h-dvh w-full overflow-hidden bg-[#F8FAFC] text-[#0F172A]">
+        <Suspense fallback={<RouteFallback />}>
+          <ImageEditorStudio fullscreen />
+        </Suspense>
+      </div>
+    );
+  }
 
   return (
     <div className="flex min-h-screen flex-col bg-[#F8FAFC] text-[#0F172A]">

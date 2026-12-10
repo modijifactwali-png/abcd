@@ -1,6 +1,7 @@
 import type { ToolSeoProfile } from './types';
 
 export type CalculatorToolSlug =
+  | 'negative-marking-calculator'
   | 'percentage-calculator'
   | 'age-calculator'
   | 'discount-calculator'
@@ -18,6 +19,38 @@ export type CalculatorToolSlug =
   | 'average-calculator';
 
 export const CALCULATOR_SEO: Record<CalculatorToolSlug, ToolSeoProfile> = {
+  'negative-marking-calculator': {
+    seoTitle: 'Negative Marking Calculator — Exam Marks & Percentage | Toolixoo',
+    seoDescription:
+      'Calculate final exam score, negative marking deductions (1/4, 1/3, 1/2, or custom), percentage, accuracy, and Pass/Fail status with visual breakdown charts.',
+    whatIs:
+      'Negative Marking Calculator is a student-focused exam score calculator that computes exact net marks, negative penalty deductions, percentage, accuracy rate, and Pass/Fail status from Total Questions, Maximum Marks, Attempted Questions, and Wrong Answers.',
+    whyUse:
+      'Competitive exams like UPSC, JEE Main, NEET, SSC CGL, IBPS PO, and RRB deduct fractional marks for wrong answers, making manual tallying error-prone after mock tests. Seeing positive marks, negative deductions, accuracy percentage, and a pie breakdown side by side helps students evaluate exam strategy immediately.',
+    faqs: [
+      {
+        question: 'How does the calculator determine marks per question?',
+        answer:
+          'It divides Maximum Marks by Total Questions automatically (for instance, 500 marks ÷ 100 questions = 5 marks per question) and multiplies that by your chosen negative marking ratio.',
+      },
+      {
+        question: 'Which competitive exam presets are included?',
+        answer:
+          'One-click presets are built in for UPSC Prelims (1/3), JEE Main (1/4), NEET UG (1/4), SSC CGL Tier-1 (1/4), IBPS/SBI PO (1/4), and RRB NTPC (1/3), alongside full custom inputs.',
+      },
+      {
+        question: 'Can I change the passing percentage threshold?',
+        answer:
+          'Yes. The Passing Percentage field defaults to 33% and can be changed to any cutoff such as 40%, 50%, or your target exam cutoff.',
+      },
+      {
+        question: 'Are my test scores saved or sent anywhere?',
+        answer:
+          'No. All exam calculations execute locally in your browser with zero account sign-in or server tracking.',
+      },
+    ],
+  },
+
   'percentage-calculator': {
     seoTitle: 'Calculate Percentage Online Free — Formulas | Toolixoo',
     seoDescription:

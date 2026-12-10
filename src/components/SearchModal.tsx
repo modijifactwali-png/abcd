@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Search, X, ArrowRight, Clock } from 'lucide-react';
 import { CATEGORY_MAP, TOOL_MAP, TOOLS, searchTools } from '../data/toolsCatalog';
-import { useRouter } from '../lib/router';
+import { Link, useRouter } from '../lib/router';
 import { useRecentToolSlugs, useShortcutHint } from '../lib/platform';
 import { ToolIcon } from './ToolIcon';
 
@@ -81,7 +81,12 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
       }
     } else if (e.key === 'Enter' && results[activeIndex]) {
       e.preventDefault();
-      handleSelect(results[activeIndex].path);
+      const anchor = itemRefs.current[activeIndex]?.querySelector('a');
+      if (anchor) {
+        anchor.click();
+      } else {
+        handleSelect(results[activeIndex].path);
+      }
     }
   };
 
@@ -153,15 +158,15 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
               </div>
               <div className="grid gap-1.5 sm:grid-cols-2">
                 {recentTools.map((tool) => (
-                  <button
+                  <Link
                     key={tool.slug}
-                    type="button"
-                    onClick={() => handleSelect(tool.path)}
+                    to={tool.path}
+                    onClick={onClose}
                     className="flex items-center gap-2.5 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-left text-xs font-semibold text-[#0F172A] hover:border-[#2563EB] hover:text-[#2563EB] transition-colors cursor-pointer"
                   >
                     <ToolIcon name={tool.iconName} className="h-3.5 w-3.5 shrink-0 text-[#2563EB]" />
                     <span className="truncate">{tool.name}</span>
-                  </button>
+                  </Link>
                 ))}
               </div>
             </div>
@@ -196,9 +201,9 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                     role="option"
                     aria-selected={isActive}
                   >
-                    <button
-                      type="button"
-                      onClick={() => handleSelect(tool.path)}
+                    <Link
+                      to={tool.path}
+                      onClick={onClose}
                       onMouseEnter={() => setActiveIndex(index)}
                       className={`flex w-full items-center gap-3.5 rounded-lg px-3.5 py-3 text-left transition-colors cursor-pointer ${
                         isActive ? 'bg-blue-50/70' : 'hover:bg-slate-50'
@@ -226,7 +231,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                         }`}
                         aria-hidden="true"
                       />
-                    </button>
+                    </Link>
                   </li>
                 );
               })}

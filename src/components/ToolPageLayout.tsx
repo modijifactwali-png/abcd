@@ -55,8 +55,8 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
 
   return (
     <article className="mx-auto max-w-5xl px-4 py-7 sm:px-6 sm:py-10 lg:px-8">
-      {/* A. Breadcrumb navigation */}
-      <Breadcrumbs items={breadcrumbs} />
+      {/* A. Back button + Breadcrumb navigation */}
+      <Breadcrumbs items={breadcrumbs} showBackButton backFallback={category.path} />
 
       {/* B. Tool heading with relevant icon, category context, and clear intro */}
       <header className="mb-7">

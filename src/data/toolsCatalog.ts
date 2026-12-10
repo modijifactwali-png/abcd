@@ -3,6 +3,7 @@ import { EXTRA_TOOLS } from './extraToolsCatalog';
 export type CategoryId =
   | 'image-tools'
   | 'pdf-tools'
+  | 'video-tools'
   | 'calculators'
   | 'developer-tools'
   | 'text-tools'
@@ -11,12 +12,23 @@ export type CategoryId =
 
 export type ToolSlug =
   | 'image-compressor'
+  | 'image-editor'
+  | 'image-background-remover'
   | 'image-resizer'
   | 'image-converter'
   | 'image-cropper'
   | 'image-metadata-viewer'
   | 'image-watermark-tool'
   | 'image-to-pdf'
+  | 'video-upscaler'
+  | 'video-subtitle-remover'
+  | 'video-converter'
+  | 'video-to-gif'
+  | 'extract-audio-from-video'
+  | 'video-compressor'
+  | 'mute-video'
+  | 'video-watermark'
+  | 'change-video-speed'
   | 'pdf-merger'
   | 'pdf-splitter'
   | 'pdf-to-jpg'
@@ -31,6 +43,7 @@ export type ToolSlug =
   | 'pdf-page-numbering'
   | 'pdf-viewer'
   | 'pdf-text-extractor'
+  | 'negative-marking-calculator'
   | 'percentage-calculator'
   | 'age-calculator'
   | 'discount-calculator'
@@ -80,7 +93,6 @@ export type ToolSlug =
   | 'unit-converter'
   | 'color-picker'
   | 'url-encoder-decoder'
-  | 'video-compressor'
   | 'color-palette-generator'
   | 'favicon-generator'
   | 'random-number-generator'
@@ -170,6 +182,18 @@ export const CATEGORIES: CategoryMeta[] = [
     iconName: 'FileText',
   },
   {
+    id: 'video-tools',
+    name: 'Video Tools',
+    path: '/video-tools/',
+    shortDescription: 'Convert videos, make animated GIFs, extract audio, compress clips, mute sound, add watermarks, and change playback speed locally.',
+    longDescription:
+      'Edit and optimize MP4, WebM, and MOV videos right inside your browser with zero file uploads. Convert formats, export looping GIFs, extract lossless WAV audio, shrink video size, strip audio, burn text or logo watermarks, and adjust speed from 0.25x to 4x.',
+    seoTitle: 'Online Video Tools — Convert, Compress, GIF & Speed | Toolixoo',
+    seoDescription:
+      'Convert videos, create animated GIFs, extract audio, compress MP4/WebM, mute video, add watermarks, and change video speed privately in your browser on Toolixoo.',
+    iconName: 'Video',
+  },
+  {
     id: 'calculators',
     name: 'Calculators',
     path: '/calculators/',
@@ -197,12 +221,12 @@ export const CATEGORIES: CategoryMeta[] = [
     id: 'other-tools',
     name: 'Utility Tools',
     path: '/other-tools/',
-    shortDescription: 'Generate QR codes and strong passwords, compress local videos, convert units, pick colors, and time tasks.',
+    shortDescription: 'Generate QR codes and strong passwords, convert units, pick colors, build palettes, and time tasks.',
     longDescription:
-      'Everyday digital utilities built for reliability—including Web Crypto API password generation, client-side video compression, multi-category unit conversions, color palettes, favicons, world clocks, and custom QR codes.',
+      'Everyday digital utilities built for reliability—including Web Crypto API password generation, multi-category unit conversions, color palettes, favicons, world clocks, and custom QR codes.',
     seoTitle: 'Online Utility Tools — QR, Password & Units | Toolixoo',
     seoDescription:
-      'Generate static PNG QR codes, strong Web Crypto passwords, compress videos locally, convert units, pick colors, and run timers free on Toolixoo.',
+      'Generate static PNG QR codes, strong Web Crypto passwords, convert units, pick colors, and run timers free on Toolixoo.',
     iconName: 'Wrench',
   },
   {
@@ -295,7 +319,136 @@ const CORE_TOOLS: RawToolMeta[] = [
           'PNG uses lossless compression, so browsers ignore the quality slider when exporting PNG. Switching the output format to WebP or JPEG allows lossy compression and dramatically smaller sizes.',
       },
     ],
-    relatedSlugs: ['image-resizer', 'image-converter', 'image-cropper'],
+    relatedSlugs: ['image-editor', 'image-resizer', 'image-background-remover'],
+  },
+  {
+    slug: 'image-editor',
+    name: 'Image Editor',
+    path: '/image-editor/',
+    category: 'image-tools',
+    shortDescription: 'Edit photos online with 10 studio tools: Filter, Resize, Crop, Draw, Text, Shapes, Stickers, Frame, Corners, and Merge.',
+    intro:
+      'Edit photos in a clean, full-featured studio right inside your browser with zero uploads or watermarks. Apply color filters, resize exact pixels, crop and rotate, draw freehand, add stylish text, vector shapes, promo stickers, photo frames, rounded corners, and merge two images seamlessly.',
+    seoTitle: 'Online Image Editor Free — Filter, Crop, Resize, Draw, Text & Merge | Toolixoo',
+    seoDescription:
+      'Free online Image Editor with 10 studio tools: Filter, Resize, Crop, Draw, Text, Shapes, Stickers, Frame, Rounded Corners, and Merge. 100% browser-local with PNG, JPG & WebP export.',
+    iconName: 'SlidersHorizontal',
+    keywords: [
+      'image editor',
+      'photo editor online free',
+      'edit image online',
+      'add text to photo',
+      'crop and filter image',
+      'draw on image',
+      'merge images online',
+      'rounded corners image',
+    ],
+    popular: true,
+    recentlyAdded: true,
+    howItWorks:
+      'Toolixoo renders your photo onto an interactive HTML5 Canvas studio with live non-destructive layers for filters, drawings, text, vector shapes, stickers, photo frames, rounded corners, and multi-image merges—exporting at full original resolution locally on your device.',
+    instructions: [
+      'Upload or drop any JPG, PNG, or WebP photo into the Image Editor workspace.',
+      'Select any of the 10 studio tools in the bottom dock: Filter, Resize, Crop, Draw, Text, Shapes, Stickers, Frame, Corners, or Merge.',
+      'Drag text, shapes, stickers, or overlay photos directly on the canvas, and use Undo/Redo or Compare Original anytime.',
+      'Pick PNG, JPG, or WebP output format and click Download Edited Image.',
+    ],
+    features: [
+      '10 complete editing tools in one dock: Filter, Resize, Crop, Draw, Text, Shapes, Stickers, Frame, Corners & Merge',
+      'Direct on-canvas dragging for crop box, freehand drawing, text, shapes, stickers, and PiP overlays',
+      'Full Undo/Redo history stack, Hold-to-Compare original view, and Zoom controls',
+      'Full-resolution PNG (with transparent corners), JPG, and WebP export with zero watermarks',
+    ],
+    useCases: [
+      'Creating polished social media posts, thumbnails, and promo banners with badges and text',
+      'Cropping, straightening, color-grading, and framing portraits or product photos locally',
+      'Annotating screenshots with arrows, highlighters, shapes, and side-by-side image comparisons',
+    ],
+    supportedAndLimitations: [
+      'Supports JPG, JPEG, PNG, and WebP images up to 25 MB directly in your browser.',
+      'To preserve transparent rounded corners from the Corners tool, export as PNG or WebP.',
+    ],
+    faqs: [
+      {
+        question: 'Does the online Image Editor upload my photos to a server?',
+        answer:
+          'No. Every filter, crop, drawing, text layer, frame, and merge renders locally inside your browser using HTML5 Canvas so your images stay 100% private.',
+      },
+      {
+        question: 'What tools are included in Toolixoo Image Editor?',
+        answer:
+          'You get all 10 essential photo studio tools: Filter, Resize, Crop (with Rotate & Flip), Draw, Text, Shapes, Stickers, Frame, Rounded Corners, and Merge (Overlay, Side-by-Side, and Top & Bottom).',
+      },
+      {
+        question: 'Can I undo edits or compare against my original photo?',
+        answer:
+          'Yes. Use the Undo and Redo buttons in the top studio bar anytime, or press and hold Compare to preview your untouched original image.',
+      },
+    ],
+    relatedSlugs: ['image-compressor', 'image-background-remover', 'image-cropper'],
+  },
+  {
+    slug: 'image-background-remover',
+    name: 'Image Background Remover',
+    path: '/image-background-remover/',
+    category: 'image-tools',
+    shortDescription: 'Remove image backgrounds online with Smart Auto cutout, Magic Wand, Erase/Restore brushes, and transparent PNG export.',
+    intro:
+      'Remove backgrounds from photos, product images, and logos right inside your browser with zero uploads. Use Smart Auto border detection, click interior areas with Magic Wand, polish edges with Erase/Restore brushes, and export crisp transparent PNG or solid-backdrop images.',
+    seoTitle: 'Image Background Remover Online Free — Transparent PNG Cutout | Toolixoo',
+    seoDescription:
+      'Remove image backgrounds online for free directly in your browser. Smart Auto cutout, Magic Wand, touch-up brush, and instant transparent PNG export on Toolixoo.',
+    iconName: 'Wand2',
+    keywords: [
+      'image background remover',
+      'remove background from image',
+      'transparent background maker',
+      'bg remover online free',
+      'png cutout tool',
+    ],
+    popular: true,
+    recentlyAdded: true,
+    howItWorks:
+      'Toolixoo samples perimeter backdrop colors and runs edge-aware perceptual flood-fill segmentation locally on HTML5 Canvas—keeping foreground subjects intact while letting you click interior pockets with Magic Wand or refine fine edges with Erase and Restore brushes.',
+    instructions: [
+      'Drop or upload a JPG, PNG, or WebP photo or logo (up to 25 MB).',
+      'Smart Auto immediately removes the outer background; adjust Color Sensitivity and Edge Smoothness sliders for crisp edges.',
+      'Use Magic Wand to click enclosed pockets (like inside letters or handles) or switch to Erase/Restore Brush for fine manual touch-ups.',
+      'Keep Transparent background or pick a solid color fill, then click Download Cutout Image.',
+    ],
+    features: [
+      'Instant Smart Auto border flood-fill with perceptual color matching and edge smoothing',
+      'Interactive Magic Wand to clear enclosed background pockets in one click',
+      'Precision Erase & Restore touch-up brushes with adjustable brush size and Undo',
+      'Export transparent PNG/WebP or place cutouts onto White, Dark, Blue, or custom backgrounds',
+    ],
+    useCases: [
+      'Preparing clean white or transparent product photos for e-commerce stores and catalogs',
+      'Creating transparent company logos and icons for slide decks and websites',
+      'Isolating headshots and profile avatars onto custom solid studio backdrops',
+    ],
+    supportedAndLimitations: [
+      'Supports JPG, PNG, and WebP files up to 25 MB processed 100% locally in your browser.',
+      'Works fastest and cleanest on studio, solid, white, green-screen, or high-contrast backgrounds; busy multi-color scenes can be refined easily with the Erase and Restore brushes.',
+    ],
+    faqs: [
+      {
+        question: 'Does Image Background Remover upload my photo to any server?',
+        answer:
+          'No. Every pixel is segmented and rendered locally inside your browser tab via HTML5 Canvas so private portraits and product images never leave your device.',
+      },
+      {
+        question: 'How do I remove background inside enclosed areas like the letter O or between arms?',
+        answer:
+          'Select Magic Wand and click inside the enclosed area, or check "Also clear enclosed interior background holes" for uniform backdrops.',
+      },
+      {
+        question: 'Can I put a pure white background behind my cutout for passport or product photos?',
+        answer:
+          'Yes. Click "White" under Background Fill and download as PNG, WebP, or JPG.',
+      },
+    ],
+    relatedSlugs: ['image-compressor', 'image-editor', 'image-cropper'],
   },
   {
     slug: 'image-resizer',
@@ -359,7 +512,7 @@ const CORE_TOOLS: RawToolMeta[] = [
           'Choose WebP for modern web performance, JPEG for photographs, or PNG when you need crisp sharp graphics or transparent backgrounds.',
       },
     ],
-    relatedSlugs: ['image-compressor', 'image-cropper', 'image-converter'],
+    relatedSlugs: ['image-compressor', 'image-editor', 'image-background-remover'],
   },
   {
     slug: 'image-converter',
@@ -705,6 +858,71 @@ const CORE_TOOLS: RawToolMeta[] = [
   },
 
   // ===================== CALCULATORS =====================
+  {
+    slug: 'negative-marking-calculator',
+    name: 'Negative Marking Calculator',
+    path: '/negative-marking-calculator/',
+    category: 'calculators',
+    shortDescription: 'Calculate exam marks, negative marking deductions, percentage, accuracy, and Pass/Fail status with a visual breakdown.',
+    intro:
+      'Calculate your exact competitive exam score and percentage with negative marking in seconds. Enter Total Questions, Maximum Marks, Attempted Questions, Wrong Answers, and Negative Marking Ratio (1/4, 1/3, 1/2, or custom)—or pick presets for UPSC, JEE Main, NEET, SSC CGL, IBPS PO, and RRB.',
+    seoTitle: 'Negative Marking Calculator Online Free — Exam Marks & Percentage | Toolixoo',
+    seoDescription:
+      'Calculate exam final score, negative marking deductions, percentage, accuracy, and Pass/Fail status online for free. Supports 1/4, 1/3, 1/2, and custom ratios for UPSC, JEE, NEET, SSC & banking exams.',
+    iconName: 'Calculator',
+    keywords: [
+      'negative marking calculator',
+      'exam marks calculator',
+      'exam percentage calculator',
+      '1/4 negative marking calculator',
+      '1/3 negative marking calculator',
+      'upsc marks calculator',
+      'neet jee ssc score calculator',
+    ],
+    popular: true,
+    recentlyAdded: true,
+    howItWorks:
+      'Toolixoo automatically computes marks per question (Maximum Marks ÷ Total Questions), derives Correct Answers (Attempted − Wrong), deducts the chosen negative ratio per wrong answer, and plots your exact Final Score, Percentage, Accuracy %, and visual pie chart locally in your browser.',
+    instructions: [
+      'Enter Total Questions and Maximum Marks—or tap a 1-click preset like UPSC Prelims, JEE Main, NEET UG, SSC CGL, IBPS PO, or RRB NTPC.',
+      'Enter your Attempted Questions and Wrong Answers.',
+      'Select your exam’s Negative Marking Ratio (1/4, 1/3, 1/2, 1/5, No Negative, or Custom marks per wrong answer) and optional Passing Percentage.',
+      'Click Calculate (or view live results instantly) to inspect Final Score, Percentage, Pass/Fail status, Accuracy %, and the visual chart.',
+    ],
+    features: [
+      'Instant Final Score, Percentage, Accuracy %, and Pass/Fail evaluation',
+      'Supports 1/4, 1/3, 1/2, 1/5, 1/6, 2/3, 1/1, No Negative, and Custom penalty schemes',
+      'One-click presets for UPSC Prelims, JEE Main, NEET UG, SSC CGL, IBPS/SBI PO, and RRB NTPC',
+      'Interactive visual breakdown chart (Correct vs. Wrong vs. Unattempted) and visible step-by-step formula',
+    ],
+    useCases: [
+      'Checking mock test and answer-key scores for UPSC, SSC, JEE, NEET, GATE, and banking exams',
+      'Testing how guessing extra questions impacts your final percentage under 1/4 or 1/3 negative marking',
+      'Quickly sharing a clean copied score summary with mentors or study groups',
+    ],
+    supportedAndLimitations: [
+      'Runs 100% locally in your browser with instant validation so Wrong Answers never exceed Attempted Questions.',
+      'Supports decimal maximum marks and fractional negative penalties cleanly rounded to two decimal places.',
+    ],
+    faqs: [
+      {
+        question: 'How is 1/4 negative marking calculated?',
+        answer:
+          'Under 1/4 negative marking, each wrong answer deducts 25% of the marks allotted to one question. For example, if each question carries 5 marks (500 marks ÷ 100 questions), every wrong answer deducts 1.25 marks.',
+      },
+      {
+        question: 'What happens to unattempted questions?',
+        answer:
+          'Unattempted questions earn 0 marks and incur 0 negative penalty. Toolixoo automatically calculates Unattempted = Total Questions − Attempted Questions.',
+      },
+      {
+        question: 'Can I use custom negative marks like -0.5 or -1 per wrong answer?',
+        answer:
+          'Yes. Select "Custom Deduction (marks/wrong)" in the Negative Marking Ratio dropdown and type any exact deduction value.',
+      },
+    ],
+    relatedSlugs: ['percentage-calculator', 'average-calculator', 'age-calculator'],
+  },
   {
     slug: 'percentage-calculator',
     name: 'Percentage Calculator',
@@ -1433,19 +1651,321 @@ const CORE_TOOLS: RawToolMeta[] = [
     ],
     relatedSlugs: ['base64-encoder-decoder', 'qr-code-generator', 'json-formatter'],
   },
+
+  // ===================== VIDEO TOOLS (9) =====================
+  {
+    slug: 'video-upscaler',
+    name: 'Video Quality Upscaler',
+    path: '/video-upscaler/',
+    category: 'video-tools',
+    shortDescription: 'Upscale low-res videos to 1080p, 2K, or 4K UHD with GPU Contrast-Adaptive Sharpening, smart denoise, and live split preview.',
+    intro:
+      'Enhance blurry or compressed videos locally in your browser. Upscale resolution to 1080p Full HD, 2K QHD, 4K UHD, or 2× native scale with real-time GPU detail sharpening, edge-preserving denoise, micro-contrast clarity, color vibrance, and a live Before/After split slider.',
+    seoTitle: 'Video Quality Upscaler Online Free — Enhance Video to 1080p, 2K & 4K | Toolixoo',
+    seoDescription:
+      'Upscale and enhance video quality online for free in your browser. Boost resolution up to 4K, sharpen details, reduce noise, preview Before/After live, and export clean watermark-free MP4 or WebM videos.',
+    iconName: 'Sparkles',
+    keywords: [
+      'video quality upscaler',
+      'video upscaler online',
+      'video quality enhancer',
+      'upscale video to 4k',
+      'upscale video to 1080p',
+      'sharpen blurry video',
+      'enhance video quality free',
+    ],
+    popular: true,
+    recentlyAdded: true,
+    howItWorks:
+      'Uses a hardware-accelerated WebGL GPU fragment shader directly inside your browser to perform bilateral edge-preserving denoising, Contrast-Adaptive Sharpening (CAS), micro-contrast clarity, and high-bitrate upscaling with zero cloud uploads.',
+    instructions: [
+      'Upload any browser-playable MP4, WebM, MOV, or OGG clip (up to 150 MB).',
+      'Select your target upscale resolution (1080p HD, 2K QHD, 4K UHD, or 2× Scale) and pick a studio preset or fine-tune Sharpness, Denoise, Clarity, and Vibrance.',
+      'Drag the live Before / After split divider across the playing preview to verify sharpness and detail.',
+      'Choose your export format (MP4, WebM, MOV, MKV, AVI, or FLV), bitrate, and FPS, then click Upscale & Enhance Video.',
+    ],
+    features: [
+      'Upscale video resolution up to 1080p Full HD, 2K QHD (1440p), 4K UHD (2160p), or 2× Scale',
+      'Real-time WebGL GPU Contrast-Adaptive Sharpening (CAS) and edge-preserving noise reduction',
+      'Interactive live Before / After split slider while playing or scrubbing your video',
+      'One-click presets (HD Crisp, 4K Ultra, Low-Light Fix, Anime/Screen, Cinema Pop) with audio preservation',
+    ],
+    useCases: [
+      'Restoring clarity and sharpness in old 480p or 720p mobile videos before uploading to YouTube or Reels',
+      'Cleaning up grainy low-light footage and boosting micro-contrast locally without desktop software',
+      'Upscaling screen recordings, tutorials, and animations cleanly with zero watermarks',
+    ],
+    supportedAndLimitations: [
+      'Supports browser-playable MP4, WebM, MOV, and OGG files up to 150 MB.',
+      'Processing runs locally using your device GPU and MediaRecorder; higher 4K resolutions and 60 FPS exports take slightly longer on older hardware.',
+    ],
+    faqs: [
+      {
+        question: 'Does the Video Quality Upscaler upload my video to a server?',
+        answer:
+          'No. Every frame is upscaled and sharpened right on your device GPU using WebGL and HTML5 MediaRecorder. Your video never leaves your browser.',
+      },
+      {
+        question: 'Can I preview the quality improvement before exporting?',
+        answer:
+          'Yes. The interactive Before / After split slider lets you play your video and drag the divider left or right to compare the original frame with the sharpened output in real time.',
+      },
+      {
+        question: 'Does upscaling keep the original video audio?',
+        answer:
+          'Yes. Keep Original Audio is enabled by default so your upscaled MP4, WebM, or MOV export retains full sound.',
+      },
+    ],
+    relatedSlugs: ['video-subtitle-remover', 'video-converter', 'video-compressor'],
+  },
+  {
+    slug: 'video-subtitle-remover',
+    name: 'Video Subtitle Remover',
+    path: '/video-subtitle-remover/',
+    category: 'video-tools',
+    shortDescription: 'Remove burned-in subtitles and text from videos using Manual Box/Brush masking or AI Auto Subtitle Detection.',
+    intro:
+      'Erase hardcoded subtitles, captions, watermarks, or text banners cleanly right in your browser. Use Manual Mode (draggable subtitle boxes, freehand paint brush, and eraser) or click AI Auto Detect to scan video frames automatically, then export clean audio-preserved video.',
+    seoTitle: 'Video Subtitle Remover Online Free — Manual & AI Auto Detect | Toolixoo',
+    seoDescription:
+      'Remove hardcoded subtitles and captions from videos online for free. Supports both Manual Box/Brush masking and AI Auto Subtitle Detection with smart inpainting and zero uploads.',
+    iconName: 'Eraser',
+    keywords: [
+      'video subtitle remover',
+      'remove subtitles from video',
+      'remove hardcoded subtitles',
+      'ai subtitle remover',
+      'erase captions from video',
+      'remove text from video online',
+    ],
+    popular: true,
+    recentlyAdded: true,
+    howItWorks:
+      'Scans video keyframes locally for high-contrast caption stroke energy in AI Auto Detect mode, or uses your manual boxes and brush masks, then synthesizes surrounding background pixels inward with directional edge-aware inpainting on every exported frame.',
+    instructions: [
+      'Drop any MP4, WebM, MOV, or OGG video (up to 150 MB) onto the studio canvas.',
+      'In Manual Mode, draw or resize subtitle boxes (or paint directly with the Brush tool). Or switch to AI Auto Detect and click Auto Detect Subtitles Now to scan frames automatically.',
+      'Choose Basic (Fast) or Pro Smooth inpainting and preview the live subtitle-free video while scrubbing.',
+      'Pick your export format (MP4, WebM, MOV, MKV, AVI, or FLV) and click Remove Subtitles & Export.',
+    ],
+    features: [
+      'Dual workflow: Manual Box + Freehand Paint Brush + Mask Eraser AND AI Multi-Frame Auto Subtitle Detection',
+      'Live real-time preview lets you inspect cleaned frames before exporting the full video',
+      'Basic (Fast) and Pro Smooth multi-pass edge-feathered inpainting models',
+      'Supports multiple subtitle regions, keyboard Delete removal, Undo history, and audio-preserved multi-format export',
+    ],
+    useCases: [
+      'Removing burned-in captions before translating and re-subtitling clips into another language',
+      'Cleaning up text banners, lower-third tickers, or date stamps from recorded footage',
+      'Preparing clean video clips for social media edits without cropping away the bottom of the frame',
+    ],
+    supportedAndLimitations: [
+      'Supports browser-playable MP4, WebM, MOV, and OGG videos up to 150 MB.',
+      'Works best when subtitles sit over relatively consistent backgrounds; fast complex motion behind large captions may show slight smoothing.',
+    ],
+    faqs: [
+      {
+        question: 'How does AI Auto Detect find subtitles locally?',
+        answer:
+          'Toolixoo samples multiple keyframes across your video timeline in your browser, analyzes high-contrast text-stroke edges and caption luminance bands, and automatically places tight bounding boxes over detected subtitle regions.',
+      },
+      {
+        question: 'Can I combine AI detection with manual brush or box tweaks?',
+        answer:
+          'Yes. After running AI Auto Detect, you can drag, resize, add, or delete any box (press Delete/Backspace), or switch to the Manual Brush to touch up extra text.',
+      },
+      {
+        question: 'Are my videos uploaded anywhere when removing subtitles?',
+        answer:
+          'Never. Both subtitle detection and frame-by-frame inpainting run 100% locally inside your browser tab with zero server uploads.',
+      },
+    ],
+    relatedSlugs: ['video-upscaler', 'video-watermark', 'video-converter'],
+  },
+  {
+    slug: 'video-converter',
+    name: 'Video Converter',
+    path: '/video-converter/',
+    category: 'video-tools',
+    shortDescription: 'Convert MP4, WebM, MOV, and OGG videos into clean WebM (VP9/VP8) or MP4 files right inside your browser.',
+    intro:
+      'Convert video formats privately on your own device with zero server uploads. Pick WebM (VP9), WebM (VP8), or MP4 (H.264) where supported, tune resolution, bitrate quality, FPS, and audio, and download a clean watermark-free file.',
+    seoTitle: 'Online Video Converter Free — Convert MP4, WebM & MOV | Toolixoo',
+    seoDescription:
+      'Convert MP4, WebM, MOV, and OGG videos locally in your browser with resolution, quality, FPS, and audio controls on Toolixoo.',
+    iconName: 'Video',
+    keywords: ['video converter', 'convert mp4 to webm', 'mov to mp4', 'online video converter', 'webm converter'],
+    popular: true,
+    recentlyAdded: true,
+    howItWorks:
+      'Decodes your video locally and re-encodes frames via HTML5 Canvas, Web Audio, and MediaRecorder using native browser codecs (VP9, VP8, or H.264) without sending files over the network.',
+    instructions: [
+      'Upload an MP4, MOV, WebM, or OGG clip (up to 150 MB).',
+      'Select your target Output Format, Resolution, Encoding Quality, FPS, and Audio option.',
+      'Click Convert Video and keep the tab open while frames encode cleanly.',
+      'Preview the converted clip and click Download Converted Video.',
+    ],
+    features: [
+      'Auto-detects natively supported WebM (VP9/VP8) and MP4 codecs in your browser',
+      'Optional downscaling to 1080p, 720p, or 480p during conversion',
+      'High, Balanced, and Compact bitrate presets with 24/30/60 FPS selection',
+      '100% browser-local conversion with zero watermarks or uploads',
+    ],
+    useCases: [
+      'Converting heavy MOV screen captures into lightweight WebM clips for web pages',
+      'Standardizing video containers and resolutions before sharing in documentation or chat',
+      'Re-encoding browser-playable clips while stripping or keeping original sound',
+    ],
+    supportedAndLimitations: [
+      'Supports browser-playable MP4, WebM, MOV, and OGG clips up to 150 MB.',
+      'Available output containers depend on codecs supported by your browser’s MediaRecorder engine.',
+    ],
+    faqs: [
+      {
+        question: 'Are my videos uploaded to a server during conversion?',
+        answer:
+          'No. All conversion runs inside your local browser memory using HTML5 Canvas and MediaRecorder.',
+      },
+      {
+        question: 'Which format offers the smallest file size?',
+        answer:
+          'WebM (VP9) delivers excellent visual sharpness at significantly smaller file sizes than older codecs.',
+      },
+      {
+        question: 'Is there any watermark added to converted videos?',
+        answer:
+          'Never. Exported videos are completely clean and free to use anywhere.',
+      },
+    ],
+    relatedSlugs: ['video-compressor', 'video-to-gif', 'extract-audio-from-video'],
+  },
+  {
+    slug: 'video-to-gif',
+    name: 'Video to GIF',
+    path: '/video-to-gif/',
+    category: 'video-tools',
+    shortDescription: 'Convert MP4, WebM, and MOV clips into smooth looping animated GIFs with exact trim, width, and FPS controls.',
+    intro:
+      'Turn highlights, UI screen recordings, and short clips into crisp animated GIF89a files right in your browser. Choose exact start and end timestamps (up to 15 seconds), pick output width and FPS, toggle smooth dithering, and download immediately.',
+    seoTitle: 'Video to GIF Converter Online Free — MP4 to GIF Maker | Toolixoo',
+    seoDescription:
+      'Convert MP4, WebM, and MOV videos to animated GIF online for free in your browser. Trim start/end, set FPS and width, and download clean watermark-free GIFs.',
+    iconName: 'Film',
+    keywords: ['video to gif', 'mp4 to gif', 'convert video to gif', 'gif maker online', 'animated gif from video'],
+    popular: true,
+    recentlyAdded: true,
+    howItWorks:
+      'Seeks through your selected start-to-end range frame by frame on an HTML5 Canvas, quantizes colors cleanly with optional smooth error diffusion, and encodes a standard binary GIF89a file with LZW compression locally in TypeScript.',
+    instructions: [
+      'Drop or upload an MP4, WebM, or MOV video file (up to 150 MB).',
+      'Set your Start Time and End Time (up to a 15-second clip) and pick GIF Width (320px–640px) and FPS (8–15 FPS).',
+      'Choose infinite looping and smooth dithering, then click Convert to GIF.',
+      'Preview the live animated GIF and click Download Animated GIF.',
+    ],
+    features: [
+      'Pure browser-local GIF89a LZW encoder—no server upload or external queue',
+      'Precise start and end second trimming with frame count readout',
+      'Selectable 320px, 480px, and 640px widths plus 8 to 15 FPS smoothness presets',
+      'Infinite loop toggle and smooth color dithering for cleaner gradients',
+    ],
+    useCases: [
+      'Creating lightweight auto-playing UI demos for GitHub PRs, docs, and bug tickets',
+      'Turning short reaction clips or tutorial steps into shareable social GIFs',
+      'Embedding animated product previews in emails and slide decks',
+    ],
+    supportedAndLimitations: [
+      'Supports browser-playable MP4, WebM, MOV, and OGG clips up to 150 MB.',
+      'Clip duration is capped at 15 seconds (up to 180 frames) to keep GIF file sizes practical and browser encoding snappy.',
+    ],
+    faqs: [
+      {
+        question: 'What width and FPS make the sharpest yet lightweight GIF?',
+        answer:
+          '480px width at 10–12 FPS balances crisp readability and smooth motion while keeping file size small.',
+      },
+      {
+        question: 'Can I trim a 5-second section from a longer video?',
+        answer:
+          'Yes. Enter exact Start Time and End Time seconds to turn only that highlight into an animated GIF.',
+      },
+      {
+        question: 'Are watermarks added to exported GIFs?',
+        answer:
+          'No. Every animated GIF is 100% watermark-free.',
+      },
+    ],
+    relatedSlugs: ['video-compressor', 'video-converter', 'change-video-speed'],
+  },
+  {
+    slug: 'extract-audio-from-video',
+    name: 'Extract Audio from Video',
+    path: '/extract-audio-from-video/',
+    category: 'video-tools',
+    shortDescription: 'Extract clean lossless WAV audio tracks from MP4, WebM, and MOV videos with waveform preview and trimming.',
+    intro:
+      'Pull crystal-clear audio out of any local video file in seconds. Powered by the browser Web Audio API, Toolixoo decodes the audio track directly in memory, previews the waveform, lets you trim exact start/end times, and exports lossless 16-bit WAV.',
+    seoTitle: 'Extract Audio from Video Online Free — Video to WAV | Toolixoo',
+    seoDescription:
+      'Extract audio from MP4, WebM, and MOV videos online for free in your browser. Fast Web Audio decoding, trim controls, waveform preview, and lossless WAV export.',
+    iconName: 'Music',
+    keywords: ['extract audio from video', 'video to audio', 'mp4 to wav', 'rip audio from video', 'strip audio track'],
+    recentlyAdded: true,
+    howItWorks:
+      'Uses the browser Web Audio API (`decodeAudioData`) to decode the audio stream directly from your video buffer in memory—much faster than real-time playback—and packs the selected segment into a standard 16-bit PCM WAV file.',
+    instructions: [
+      'Upload an MP4, WebM, or MOV video file (up to 150 MB).',
+      'Optionally adjust Trim Start and Trim End seconds, or enable Downmix to Mono for 50% smaller files.',
+      'Click Extract Audio (WAV) to decode and visualize the waveform.',
+      'Listen in the built-in audio player and click Download Extracted Audio (.WAV).',
+    ],
+    features: [
+      'Fast in-memory Web Audio API decoding—no real-time playback waiting',
+      'Lossless 16-bit PCM WAV export compatible with all editors and players',
+      'Start/end timestamp trimming and Mono downmix option for voice recordings',
+      'Visual waveform bar preview and built-in audio player before download',
+    ],
+    useCases: [
+      'Extracting spoken narration, interviews, or lectures from screen and camera recordings',
+      'Saving sound effects or music clips from project videos for editing in DAWs',
+      'Preparing clean WAV audio for transcription workflows privately on your device',
+    ],
+    supportedAndLimitations: [
+      'Accepts browser-decodable MP4, WebM, MOV, and OGG files up to 150 MB.',
+      'Videos with no audio track or unsupported proprietary codecs will display a clear error notice.',
+    ],
+    faqs: [
+      {
+        question: 'Why does the tool output WAV format?',
+        answer:
+          '16-bit PCM WAV preserves lossless audio clarity, plays universally on every device and editor, and encodes almost instantaneously inside the browser.',
+      },
+      {
+        question: 'How can I reduce the size of the extracted audio file?',
+        answer:
+          'Enable "Downmix to Mono" before extracting to cut WAV size in half—ideal for speech, podcasts, and lectures.',
+      },
+      {
+        question: 'Does Toolixoo upload my video to extract the audio?',
+        answer:
+          'No. Audio extraction happens strictly inside your browser tab.',
+      },
+    ],
+    relatedSlugs: ['mute-video', 'video-converter', 'video-compressor'],
+  },
   {
     slug: 'video-compressor',
     name: 'Video Compressor',
     path: '/video-compressor/',
-    category: 'other-tools',
+    category: 'video-tools',
     shortDescription: 'Compress MP4, WebM, and MOV videos in your browser by adjusting resolution, bitrate, frame rate, and audio.',
     intro:
       'Reduce oversized video files for messaging apps, email attachments, and faster web sharing—without uploading private footage to remote servers. Adjust target resolution, bitrate, and frame rate, compare original and compressed playback side by side, and download instantly.',
     seoTitle: 'Video Compressor Online Free — Shrink MP4 & WebM Videos | Toolixoo',
     seoDescription:
       'Compress MP4, WebM, and MOV videos online for free in your browser. Reduce file size with custom resolution, bitrate, and frame rate controls on Toolixoo.',
-    iconName: 'Video',
+    iconName: 'Minimize2',
     keywords: ['video compressor', 'compress mp4', 'reduce video size', 'shrink video online', 'webm compressor'],
+    popular: true,
     recentlyAdded: true,
     howItWorks:
       'Toolixoo decodes your video locally and re-encodes frames through an HTML5 Canvas and the browser MediaRecorder API at your selected resolution, frame rate, and target bitrate—optionally preserving the audio track via the Web Audio API without uploading a single byte.',
@@ -1488,7 +2008,175 @@ const CORE_TOOLS: RawToolMeta[] = [
           'Lower Max Resolution to 480p or 360p, drag the Video Bitrate slider below 1.0 Mbps, choose 24 FPS, and uncheck Keep Original Audio if sound is not needed.',
       },
     ],
-    relatedSlugs: ['image-compressor', 'image-resizer', 'pdf-merger'],
+    relatedSlugs: ['video-converter', 'mute-video', 'video-to-gif'],
+  },
+  {
+    slug: 'mute-video',
+    name: 'Mute Video',
+    path: '/mute-video/',
+    category: 'video-tools',
+    shortDescription: 'Permanently remove sound and background noise from MP4, WebM, and MOV videos right inside your browser.',
+    intro:
+      'Strip unwanted background noise, chatter, or room audio from any video clip privately on your own device. Export a clean video-only file with zero audio tracks and compare before-and-after playback side by side.',
+    seoTitle: 'Mute Video Online Free — Remove Audio from Video | Toolixoo',
+    seoDescription:
+      'Mute MP4, WebM, and MOV videos online for free in your browser. Permanently strip audio tracks with zero server uploads and side-by-side preview on Toolixoo.',
+    iconName: 'VolumeX',
+    keywords: ['mute video', 'remove audio from video', 'delete sound from video', 'silent video maker', 'strip video audio'],
+    recentlyAdded: true,
+    howItWorks:
+      'Captures only the visual frames through an HTML5 Canvas stream with no audio tracks attached and encodes a crisp silent video locally via MediaRecorder.',
+    instructions: [
+      'Drop or choose an MP4, WebM, or MOV video file (up to 150 MB).',
+      'Choose Output Resolution (Original, 1080p, or 720p) and Video Quality Bitrate.',
+      'Click Remove Audio & Mute Video and wait while frames encode locally.',
+      'Verify silence in the side-by-side player and click Download Muted Video.',
+    ],
+    features: [
+      'Permanently strips the audio track—exports a pure silent video stream',
+      'Preserves original resolution and adjustable high-bitrate picture clarity',
+      'Side-by-side original vs. muted comparison players before download',
+      '100% browser-local processing with zero file uploads or watermarks',
+    ],
+    useCases: [
+      'Removing distracting office chatter or wind noise from smartphone recordings',
+      'Preparing silent auto-playing background video loops for websites and slides',
+      'Stripping accidental microphone audio from software screen captures',
+    ],
+    supportedAndLimitations: [
+      'Supports browser-playable MP4, WebM, MOV, and OGG clips up to 150 MB.',
+      'Encoding runs at real-time playback speed; keep the tab active while processing.',
+    ],
+    faqs: [
+      {
+        question: 'Does Mute Video permanently delete the audio track?',
+        answer:
+          'Yes. The output file contains only the video track with no audio stream at all.',
+      },
+      {
+        question: 'Does muting reduce video file size slightly?',
+        answer:
+          'Removing the audio stream eliminates audio bitrate overhead, and you can also tune output resolution or bitrate if you want an even smaller clip.',
+      },
+      {
+        question: 'Are my videos uploaded to external servers?',
+        answer:
+          'No. Everything runs locally inside your browser.',
+      },
+    ],
+    relatedSlugs: ['extract-audio-from-video', 'video-compressor', 'video-watermark'],
+  },
+  {
+    slug: 'video-watermark',
+    name: 'Video Watermark',
+    path: '/video-watermark/',
+    category: 'video-tools',
+    shortDescription: 'Add custom text or transparent PNG logo watermarks to videos with live preview and corner or tiled placement.',
+    intro:
+      'Brand your videos or protect client review cuts right inside your browser. Overlay crisp custom text or a transparent PNG logo in any corner, center, or diagonal tiled grid—inspect placement live on your actual video frame, then render and download.',
+    seoTitle: 'Video Watermark Online Free — Add Text or Logo to Video | Toolixoo',
+    seoDescription:
+      'Add custom text or PNG logo watermarks to MP4, WebM, and MOV videos right in your browser. Live placement preview, tiled mode, and audio preservation on Toolixoo.',
+    iconName: 'Stamp',
+    keywords: ['video watermark', 'add watermark to video', 'add logo to video', 'stamp text on video', 'brand video online'],
+    recentlyAdded: true,
+    howItWorks:
+      'Renders each video frame onto an HTML5 Canvas and composites your styled text or transparent PNG logo cleanly at your selected coordinates, opacity, and mode while preserving original audio through Web Audio.',
+    instructions: [
+      'Upload an MP4, WebM, or MOV video file (up to 150 MB).',
+      'Choose Text Watermark (enter brand text, size, color, optional dark backdrop) or Logo Image (upload a transparent PNG).',
+      'Pick a placement preset (Bottom Right, Top Left, Center, or Diagonal Tiled) and adjust Opacity while checking the Live Preview.',
+      'Click Apply Watermark to Video and download your branded video.',
+    ],
+    features: [
+      'Supports both styled text watermarks and transparent PNG/WebP brand logos',
+      'Live video frame preview updates immediately as you tune placement and opacity',
+      '8 placement presets including all corners, center, and Diagonal Tiled protection',
+      'Optional original audio preservation with zero server uploads',
+    ],
+    useCases: [
+      'Adding subtle brand handles or logos to social media reels and tutorials',
+      'Stamping diagonal "DRAFT" watermarks on client preview cuts',
+      'Branding product demos and course videos locally without heavy editors',
+    ],
+    supportedAndLimitations: [
+      'Supports browser-playable MP4, WebM, MOV, and OGG clips up to 150 MB.',
+      'Transparent PNG or WebP logos deliver the cleanest overlay edges.',
+    ],
+    faqs: [
+      {
+        question: 'Can I upload my transparent PNG company logo?',
+        answer:
+          'Yes. Switch to Logo Image mode, pick your PNG/WebP file, and adjust scale and opacity with live preview.',
+      },
+      {
+        question: 'Will my video keep its sound after watermarking?',
+        answer:
+          'Yes. Leave "Keep original audio track" checked to preserve sound in the exported clip.',
+      },
+      {
+        question: 'Are my videos uploaded anywhere?',
+        answer:
+          'No. Rendering runs locally on your own device via HTML5 Canvas and MediaRecorder.',
+      },
+    ],
+    relatedSlugs: ['video-converter', 'video-compressor', 'image-watermark-tool'],
+  },
+  {
+    slug: 'change-video-speed',
+    name: 'Change Video Speed',
+    path: '/change-video-speed/',
+    category: 'video-tools',
+    shortDescription: 'Speed up videos up to 4x or create 0.25x slow-motion clips with live playback preview and browser export.',
+    intro:
+      'Adjust video pacing from silky 0.25x slow motion up to snappy 4x time-lapse right inside your browser. Test any speed live in the player, see the exact new duration instantly, and export your speed-adjusted clip with zero uploads.',
+    seoTitle: 'Change Video Speed Online Free — Slow Motion & Speed Up | Toolixoo',
+    seoDescription:
+      'Speed up videos up to 4x or slow down to 0.25x online for free in your browser. Instant live speed preview, duration calculator, and clean export on Toolixoo.',
+    iconName: 'Gauge',
+    keywords: ['change video speed', 'speed up video', 'slow motion video maker', 'video speed controller', 'timelapse maker'],
+    recentlyAdded: true,
+    howItWorks:
+      'Plays your video internally at your chosen playback rate (0.25x–4.0x) with pitch preservation where supported, captures frames onto HTML5 Canvas, and exports the newly paced video locally via MediaRecorder.',
+    instructions: [
+      'Upload an MP4, WebM, or MOV video file (up to 150 MB).',
+      'Click a speed preset (0.25x, 0.5x, 0.75x, 1.25x, 1.5x, 2x, 3x, 4x) or drag the Playback Speed slider.',
+      'Watch the Live Preview player to confirm the new pacing and updated duration.',
+      'Click Export Video at selected speed and download your finished clip.',
+    ],
+    features: [
+      'Full 0.25x slow-motion to 4.0x fast-forward speed range with 8 quick presets',
+      'Live speed preview directly inside the video player before rendering',
+      'Real-time Original → New Duration calculator',
+      'Optional pitch-adjusted audio (0.5x–4x) and clean browser-local export',
+    ],
+    useCases: [
+      'Speeding up screen tutorials, coding walkthroughs, or cooking clips to 1.5x–2x',
+      'Creating 3x–4x time-lapses from drawing, craft, or travel footage',
+      'Slowing down sports action or product transitions to 0.5x slow motion',
+    ],
+    supportedAndLimitations: [
+      'Supports browser-playable MP4, WebM, MOV, and OGG clips up to 150 MB.',
+      'Audio is automatically muted below 0.5x extreme slow motion to prevent distortion.',
+    ],
+    faqs: [
+      {
+        question: 'Can I preview how 2x or 0.5x looks before exporting?',
+        answer:
+          'Yes. The player updates its playback rate immediately whenever you change the slider or click a preset.',
+      },
+      {
+        question: 'How fast does exporting a 2x sped-up clip finish?',
+        answer:
+          'Encoding runs at the target playback speed, so a 40-second video sped up to 2x exports in about 20 seconds.',
+      },
+      {
+        question: 'Does Change Video Speed add any watermark?',
+        answer:
+          'No. Exported videos are 100% clean and watermark-free.',
+      },
+    ],
+    relatedSlugs: ['video-to-gif', 'video-compressor', 'mute-video'],
   },
 ];
 

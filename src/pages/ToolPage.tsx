@@ -8,6 +8,14 @@ const TOOL_COMPONENTS: Record<ToolSlug, React.LazyExoticComponent<React.Componen
   'image-compressor': lazy(() =>
     import('../tools/image/ImageCompressorTool').then((m) => ({ default: m.ImageCompressorTool }))
   ),
+  'image-editor': lazy(() =>
+    import('../tools/image/ImageEditorTool').then((m) => ({ default: m.ImageEditorTool }))
+  ),
+  'image-background-remover': lazy(() =>
+    import('../tools/image/ImageBackgroundRemoverTool').then((m) => ({
+      default: m.ImageBackgroundRemoverTool,
+    }))
+  ),
   'image-resizer': lazy(() =>
     import('../tools/image/ImageResizerTool').then((m) => ({ default: m.ImageResizerTool }))
   ),
@@ -71,7 +79,45 @@ const TOOL_COMPONENTS: Record<ToolSlug, React.LazyExoticComponent<React.Componen
     import('../tools/pdf/PdfExtraToolsB').then((m) => ({ default: m.PdfTextExtractorTool }))
   ),
 
+  // Video Tools
+  'video-upscaler': lazy(() =>
+    import('../tools/video/VideoQualityUpscalerTool').then((m) => ({
+      default: m.VideoQualityUpscalerTool,
+    }))
+  ),
+  'video-subtitle-remover': lazy(() =>
+    import('../tools/video/VideoSubtitleRemoverTool').then((m) => ({
+      default: m.VideoSubtitleRemoverTool,
+    }))
+  ),
+  'video-converter': lazy(() =>
+    import('../tools/video/VideoToolsA').then((m) => ({ default: m.VideoConverterTool }))
+  ),
+  'video-to-gif': lazy(() =>
+    import('../tools/video/VideoToolsA').then((m) => ({ default: m.VideoToGifTool }))
+  ),
+  'extract-audio-from-video': lazy(() =>
+    import('../tools/video/VideoToolsA').then((m) => ({ default: m.ExtractAudioTool }))
+  ),
+  'video-compressor': lazy(() =>
+    import('../tools/other/VideoCompressorTool').then((m) => ({ default: m.VideoCompressorTool }))
+  ),
+  'mute-video': lazy(() =>
+    import('../tools/video/VideoToolsB').then((m) => ({ default: m.MuteVideoTool }))
+  ),
+  'video-watermark': lazy(() =>
+    import('../tools/video/VideoToolsB').then((m) => ({ default: m.VideoWatermarkTool }))
+  ),
+  'change-video-speed': lazy(() =>
+    import('../tools/video/VideoToolsB').then((m) => ({ default: m.ChangeVideoSpeedTool }))
+  ),
+
   // Calculators
+  'negative-marking-calculator': lazy(() =>
+    import('../tools/calculators/NegativeMarkingCalculatorTool').then((m) => ({
+      default: m.NegativeMarkingCalculatorTool,
+    }))
+  ),
   'percentage-calculator': lazy(() =>
     import('../tools/calculators/PercentageCalculatorTool').then((m) => ({ default: m.PercentageCalculatorTool }))
   ),
@@ -224,9 +270,6 @@ const TOOL_COMPONENTS: Record<ToolSlug, React.LazyExoticComponent<React.Componen
   ),
   'url-encoder-decoder': lazy(() =>
     import('../tools/other/UrlEncoderDecoderTool').then((m) => ({ default: m.UrlEncoderDecoderTool }))
-  ),
-  'video-compressor': lazy(() =>
-    import('../tools/other/VideoCompressorTool').then((m) => ({ default: m.VideoCompressorTool }))
   ),
   'color-palette-generator': lazy(() =>
     import('../tools/other/OtherExtraToolsA').then((m) => ({ default: m.ColorPaletteGeneratorTool }))

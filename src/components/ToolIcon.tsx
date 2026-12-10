@@ -83,6 +83,9 @@ import {
   Bookmark,
   Tv,
   Headphones,
+  VolumeX,
+  Wand2,
+  SlidersHorizontal,
   type LucideProps,
 } from 'lucide-react';
 
@@ -171,6 +174,9 @@ const ICON_MAP: Record<string, React.ComponentType<LucideProps>> = {
   Bookmark,
   Tv,
   Headphones,
+  VolumeX,
+  Wand2,
+  SlidersHorizontal,
 };
 
 export function ToolIcon({

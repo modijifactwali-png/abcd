@@ -2,7 +2,9 @@ import type { ToolSeoProfile } from './types';
 
 export type ImageToolSlug =
   | 'image-compressor'
+  | 'image-editor'
   | 'image-resizer'
+  | 'image-background-remover'
   | 'image-converter'
   | 'image-cropper'
   | 'image-metadata-viewer'
@@ -74,6 +76,38 @@ export const IMAGE_SEO: Record<ImageToolSlug, ToolSeoProfile> = {
         question: 'Can I resize transparent PNG logos without losing the alpha channel?',
         answer:
           'Yes. Keep the output format set to PNG or WebP when resizing logos, icons, or UI screenshots so transparent backgrounds stay intact.',
+      },
+    ],
+  },
+
+  'image-background-remover': {
+    seoTitle: 'Image Background Remover Online Free — Studio Transparent PNG | Toolixoo',
+    seoDescription:
+      'Remove image backgrounds online for free directly in your browser with studio subject segmentation, before/after compare slider, edge refinement, custom backdrops, and transparent PNG export.',
+    whatIs:
+      'Image Background Remover uses local browser neural segmentation plus edge-aware refinement, Magic Wand, and Erase/Restore touch-up brushes to separate portraits, hair, products, and logos cleanly from complex backgrounds—exporting crisp transparent PNG or WebP cutouts.',
+    whyUse:
+      'E-commerce product shots, transparent brand logos, profile headshots, and ID photos need clean transparent, solid, or gradient backdrops. Running 100% locally inside your browser keeps personal portraits and product catalogs completely private with zero paywalls or low-res preview locks.',
+    faqs: [
+      {
+        question: 'Does it work on complex photo backgrounds and hair?',
+        answer:
+          'Yes. Studio Subject mode runs a local neural cutout model right inside your browser to cleanly isolate people, hair, pets, and products—and you can switch to Ultra Precision HD mode or refine edges with Trim/Expand and Smoothness sliders.',
+      },
+      {
+        question: 'Can I fix small areas that were erased or left behind?',
+        answer:
+          'Yes. Use the Magic Wand to clear remaining pockets, or switch to the Erase Brush and Restore Brush with adjustable brush size and Undo support directly on the canvas.',
+      },
+      {
+        question: 'Can I replace the removed background with pure white, a gradient, or another photo?',
+        answer:
+          'Yes. Under Backdrop Replacement, keep Transparent (for PNG/WebP) or pick White, Studio Gray, Dark, Blue, Sunset/Indigo gradients, any custom HEX color, or upload your own background photo.',
+      },
+      {
+        question: 'Are my photos uploaded to external servers to remove the background?',
+        answer:
+          'No. All background segmentation and canvas rendering runs 100% locally inside your web browser, so your photos never leave your device.',
       },
     ],
   },
@@ -202,6 +236,38 @@ export const IMAGE_SEO: Record<ImageToolSlug, ToolSeoProfile> = {
         question: 'Can I watermark sensitive document scans like IDs or contracts?',
         answer:
           'Yes. Because all rendering happens inside your local browser memory without uploading files anywhere, it is safe for adding "For Verification Only" marks to personal copies.',
+      },
+    ],
+  },
+
+  'image-editor': {
+    seoTitle: 'Online Image Editor Free — Filter, Crop, Resize, Draw, Text & Merge | Toolixoo',
+    seoDescription:
+      'Edit images free online in your browser with 10 studio tools: Filter, Resize, Crop, Draw, Text, Shapes, Stickers, Frame, Rounded Corners, and Merge. Zero uploads or watermarks.',
+    whatIs:
+      'Image Editor is a complete browser-local photo studio that brings together 10 essential editing tools in one fast workspace: Filter, Resize, Crop & Rotate, Freehand Draw, Text Overlays, Vector Shapes, Promo Stickers, Photo Frames, Rounded Corners, and Image Merge.',
+    whyUse:
+      'Instead of jumping across separate websites or installing heavy desktop software, you can color-grade photos, crop to social aspect ratios, add arrows and callout text, frame portraits, round corners for avatars, and combine two photos side-by-side or picture-in-picture—all privately on your device.',
+    faqs: [
+      {
+        question: 'Does editing in Toolixoo Image Editor reduce my photo resolution?',
+        answer:
+          'No. The studio canvas scales smoothly for responsive live editing while final downloads render at your image’s full pixel resolution unless you intentionally resize or crop it.',
+      },
+      {
+        question: 'Can I drag text, shapes, stickers, and merged images directly on the photo?',
+        answer:
+          'Yes. Click and drag any text layer, shape, sticker, or Picture-in-Picture overlay right on the canvas to position it precisely, and use Undo or Redo anytime.',
+      },
+      {
+        question: 'How do I keep transparent rounded corners when downloading?',
+        answer:
+          'Adjust the radius in the Corners tool with Outer Corner Fill set to Transparent, then select PNG or WebP in the export bar before downloading.',
+      },
+      {
+        question: 'Are my photos uploaded to external servers?',
+        answer:
+          'Never. All 10 editing tools run 100% locally inside your web browser via HTML5 Canvas with zero server uploads and zero watermarks.',
       },
     ],
   },

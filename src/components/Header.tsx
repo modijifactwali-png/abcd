@@ -11,11 +11,11 @@ interface HeaderProps {
 
 const NAV_LINKS = [
   { label: 'Home', path: '/' },
+  { label: 'All Tools', path: '/all-tools/' },
   { label: 'Image Tools', path: '/image-tools/' },
   { label: 'PDF Tools', path: '/pdf-tools/' },
+  { label: 'Video Tools', path: '/video-tools/' },
   { label: 'Calculators', path: '/calculators/' },
-  { label: 'Developer Tools', path: '/developer-tools/' },
-  { label: 'All Tools', path: '/all-tools/' },
 ];
 
 export function Header({ onOpenSearch }: HeaderProps) {
@@ -152,6 +152,12 @@ export function Header({ onOpenSearch }: HeaderProps) {
                 className="block rounded-lg px-3 py-2 text-sm text-[#475569] hover:bg-slate-50"
               >
                 Text Tools
+              </Link>
+              <Link
+                to="/developer-tools/"
+                className="block rounded-lg px-3 py-2 text-sm text-[#475569] hover:bg-slate-50"
+              >
+                Developer Tools
               </Link>
               <Link
                 to="/about/"

@@ -121,7 +121,7 @@ export const EXTRA_TOOLS: RawToolMeta[] = [
       'Marking draft graphics or confidential document scans',
     ],
     supportedAndLimitations: ['Supports JPG, PNG, and WebP files up to 25 MB.'],
-    relatedSlugs: ['image-metadata-viewer', 'image-cropper', 'image-compressor'],
+    relatedSlugs: ['image-editor', 'image-cropper', 'image-compressor'],
   }),
 
   // ===================== EXTRA PDF TOOLS (11) =====================

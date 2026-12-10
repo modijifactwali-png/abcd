@@ -1,8 +1,9 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 
 interface RouterContextValue {
   pathname: string;
   navigate: (to: string, options?: { replace?: boolean }) => void;
+  goBack: (fallbackPath?: string) => void;
 }
 
 const RouterContext = createContext<RouterContextValue | null>(null);
@@ -22,9 +23,11 @@ export function RouterProvider({ children }: { children: React.ReactNode }) {
   const [pathname, setPathname] = useState<string>(() =>
     normalizePath(window.location.pathname)
   );
+  const historyDepthRef = useRef<number>(0);
 
   useEffect(() => {
     const handlePopState = () => {
+      historyDepthRef.current = Math.max(0, historyDepthRef.current - 1);
       setPathname(normalizePath(window.location.pathname));
       window.scrollTo({ top: 0, behavior: 'auto' });
     };
@@ -38,13 +41,25 @@ export function RouterProvider({ children }: { children: React.ReactNode }) {
       window.history.replaceState({}, '', target);
     } else if (normalizePath(window.location.pathname) !== target) {
       window.history.pushState({}, '', target);
+      historyDepthRef.current += 1;
     }
     setPathname(target);
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
+  const goBack = useCallback(
+    (fallbackPath = '/') => {
+      if (historyDepthRef.current > 0) {
+        window.history.back();
+        return;
+      }
+      navigate(fallbackPath);
+    },
+    [navigate]
+  );
+
   return (
-    <RouterContext.Provider value={{ pathname, navigate }}>
+    <RouterContext.Provider value={{ pathname, navigate, goBack }}>
       {children}
     </RouterContext.Provider>
   );
@@ -62,7 +77,7 @@ interface LinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   to: string;
 }
 
-export function Link({ to, onClick, children, ...rest }: LinkProps) {
+export function Link({ to, onClick, children, target, rel, ...rest }: LinkProps) {
   const { navigate } = useRouter();
   const normalized = normalizePath(to);
 
@@ -75,7 +90,7 @@ export function Link({ to, onClick, children, ...rest }: LinkProps) {
       e.altKey ||
       e.ctrlKey ||
       e.shiftKey ||
-      rest.target === '_blank'
+      target === '_blank'
     ) {
       return;
     }
@@ -84,7 +99,7 @@ export function Link({ to, onClick, children, ...rest }: LinkProps) {
   };
 
   return (
-    <a href={normalized} onClick={handleClick} {...rest}>
+    <a href={normalized} target={target} rel={rel} onClick={handleClick} {...rest}>
       {children}
     </a>
   );

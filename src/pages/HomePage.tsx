@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { motion } from 'motion/react';
 import {
   Search,
   ArrowRight,
@@ -26,14 +27,6 @@ import { useRecentToolSlugs, useShortcutHint } from '../lib/platform';
 import { ToolIcon } from '../components/ToolIcon';
 import { AdSlot } from '../components/AdSlot';
 
-const HERO_QUICK_LINKS: Array<{ label: string; path: string }> = [
-  { label: 'Compress image to 100KB', path: '/image-compressor/' },
-  { label: 'Image to PDF', path: '/image-to-pdf/' },
-  { label: 'Merge PDF files', path: '/pdf-merger/' },
-  { label: 'Loan EMI calculator', path: '/loan-emi-calculator/' },
-  { label: 'Format JSON', path: '/json-formatter/' },
-];
-
 interface PriorityGroup {
   categoryId: CategoryId;
   headline: string;
@@ -45,20 +38,50 @@ const ALL_CATEGORY_CARDS: PriorityGroup[] = [
   {
     categoryId: 'image-tools',
     headline: 'Image Tools',
-    summary: 'Compress images to 100KB, resize without losing quality, and convert between JPG, PNG, and WebP locally.',
-    featuredSlugs: ['image-compressor', 'image-resizer', 'image-converter', 'image-cropper', 'image-watermark-tool'],
+    summary: 'Compress images to 100KB, edit photos with 10 studio tools, remove backgrounds cleanly, resize, crop, watermark, and inspect EXIF locally.',
+    featuredSlugs: [
+      'image-compressor',
+      'image-editor',
+      'image-background-remover',
+      'image-resizer',
+      'image-cropper',
+      'image-watermark-tool',
+      'image-metadata-viewer',
+    ],
   },
   {
     categoryId: 'pdf-tools',
     headline: 'PDF Tools',
-    summary: 'Convert up to 999 images to PDF, merge or split documents, compress large PDFs, and export crisp PDF pages to JPG.',
-    featuredSlugs: ['image-to-pdf', 'pdf-merger', 'pdf-splitter', 'pdf-compressor', 'pdf-to-jpg'],
+    summary: 'Convert up to 999 images to PDF, merge or split documents, compress large PDFs, rotate, watermark, and export crisp PDF pages to JPG.',
+    featuredSlugs: [
+      'image-to-pdf',
+      'pdf-merger',
+      'pdf-splitter',
+      'pdf-compressor',
+      'pdf-to-jpg',
+      'pdf-page-rotator',
+      'pdf-watermark-tool',
+    ],
+  },
+  {
+    categoryId: 'video-tools',
+    headline: 'Video Tools',
+    summary: 'Upscale video quality to 4K, remove subtitles manually or with AI detection, extract MP3/WAV audio, compress, convert, watermark, and create GIFs.',
+    featuredSlugs: [
+      'video-upscaler',
+      'video-subtitle-remover',
+      'extract-audio-from-video',
+      'video-compressor',
+      'video-converter',
+      'video-watermark',
+      'video-to-gif',
+    ],
   },
   {
     categoryId: 'calculators',
     headline: 'Calculators',
-    summary: 'Verify monthly loan EMIs, percentages, GST totals, discounts, and exact ages with multi-currency support and visible formulas.',
-    featuredSlugs: ['loan-emi-calculator', 'percentage-calculator', 'gst-calculator', 'age-calculator', 'discount-calculator'],
+    summary: 'Calculate exam negative marking scores and percentages, monthly loan EMIs, GST totals, and exact ages with visible formulas.',
+    featuredSlugs: ['negative-marking-calculator', 'loan-emi-calculator', 'percentage-calculator', 'gst-calculator', 'age-calculator'],
   },
   {
     categoryId: 'social-media-tools',
@@ -75,8 +98,8 @@ const ALL_CATEGORY_CARDS: PriorityGroup[] = [
   {
     categoryId: 'other-tools',
     headline: 'Utility Tools',
-    summary: 'Generate QR codes and strong Web Crypto passwords, compress videos locally, convert units, and pick exact colors.',
-    featuredSlugs: ['qr-code-generator', 'password-generator', 'video-compressor', 'unit-converter', 'color-picker'],
+    summary: 'Generate QR codes and strong Web Crypto passwords, convert units, pick exact colors, and build crisp website favicons.',
+    featuredSlugs: ['qr-code-generator', 'password-generator', 'unit-converter', 'color-picker', 'favicon-generator'],
   },
   {
     categoryId: 'text-tools',
@@ -94,7 +117,6 @@ const ALL_CATEGORY_CARDS: PriorityGroup[] = [
       'uuid-generator',
       'json-validator',
       'hash-generator',
-      'url-encoder-decoder',
     ],
   },
 ];
@@ -152,12 +174,12 @@ const HIGH_INTENT_TASKS: Array<{
 ];
 
 const RECENTLY_ADDED_SLUGS: ToolSlug[] = [
-  'image-to-pdf',
-  'video-compressor',
-  'image-metadata-viewer',
-  'image-watermark-tool',
-  'pdf-password-protection',
-  'favicon-generator',
+  'negative-marking-calculator',
+  'video-upscaler',
+  'video-subtitle-remover',
+  'image-editor',
+  'image-background-remover',
+  'video-converter',
 ];
 
 const HOW_IT_WORKS_STEPS = [
@@ -165,13 +187,13 @@ const HOW_IT_WORKS_STEPS = [
     step: '01',
     title: 'Find Your Tool Instantly',
     description:
-      'Browse all 7 productivity categories or search any task by name, format, or keyword with zero sign-up barriers.',
+      `Browse all ${CATEGORIES.length} productivity categories or search any task by name, format, or keyword with zero sign-up barriers.`,
   },
   {
     step: '02',
     title: 'Process Locally in Browser',
     description:
-      'Drop files, paste data, or enter figures. HTML5 Canvas, pdf-lib, PDF.js, and Web Crypto execute everything on your own device.',
+      'Drop files, paste data, or enter figures. HTML5 Canvas, MediaRecorder, Web Audio, pdf-lib, PDF.js, and Web Crypto execute everything on your own device.',
   },
   {
     step: '03',
@@ -183,14 +205,14 @@ const HOW_IT_WORKS_STEPS = [
 
 const HOME_FAQS = [
   {
-    question: 'Are my photos, PDFs, and text uploaded to Toolixoo servers?',
+    question: 'Are my photos, videos, PDFs, and text uploaded to Toolixoo servers?',
     answer:
-      'No. Every image, PDF, calculator, developer, and text tool on Toolixoo runs locally inside your web browser using standard browser APIs (HTML5 Canvas, pdf-lib, PDF.js, and Web Crypto). Your files never leave your device.',
+      'No. Every image, video, PDF, calculator, developer, and text tool on Toolixoo runs locally inside your web browser using standard browser APIs (HTML5 Canvas, MediaRecorder, Web Audio, pdf-lib, PDF.js, and Web Crypto). Your files never leave your device.',
   },
   {
     question: 'Is Toolixoo free to use without creating an account?',
     answer:
-      'Yes. All 90 tools on Toolixoo are completely free to use with no sign-up walls, credit cards, trial watermarks, or forced software downloads.',
+      `Yes. All ${TOOLS.length} tools on Toolixoo are completely free to use with no sign-up walls, credit cards, trial watermarks, or forced software downloads.`,
   },
   {
     question: 'How can I compress an image to 100KB without ruining sharpness?',
@@ -210,8 +232,11 @@ export function HomePage() {
   const { recentSlugs, clearRecent } = useRecentToolSlugs();
   const [heroQuery, setHeroQuery] = useState('');
   const [activeResultIndex, setActiveResultIndex] = useState(0);
+  const [activeCapsule, setActiveCapsule] = useState<'all' | CategoryId>('all');
+  const [spotlightCategory, setSpotlightCategory] = useState<CategoryId | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const spotlightTimerRef = useRef<number | null>(null);
 
   const filteredHeroTools = useMemo(
     () => (heroQuery.trim() ? searchTools(heroQuery).slice(0, 8) : []),
@@ -223,14 +248,64 @@ export function HomePage() {
     [recentSlugs]
   );
 
+  const categoryCapsuleItems = useMemo(
+    () => [
+      { id: 'all' as const, label: 'All Tools', count: TOOLS.length },
+      ...ALL_CATEGORY_CARDS.map((group) => ({
+        id: group.categoryId,
+        label: group.headline,
+        count: getToolsByCategory(group.categoryId).length,
+      })),
+    ],
+    []
+  );
+
+  useEffect(() => {
+    return () => {
+      if (spotlightTimerRef.current) {
+        window.clearTimeout(spotlightTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleCategoryCapsuleClick = (target: 'all' | CategoryId) => {
+    setActiveCapsule(target);
+
+    if (spotlightTimerRef.current) {
+      window.clearTimeout(spotlightTimerRef.current);
+    }
+
+    const elId = target === 'all' ? 'all-categories-section' : `category-box-${target}`;
+    const targetEl = document.getElementById(elId);
+
+    if (targetEl) {
+      const headerOffset = 88;
+      const top = targetEl.getBoundingClientRect().top + window.scrollY - headerOffset;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+
+    if (target !== 'all') {
+      // Retrigger spotlight animation cleanly even when clicking the same capsule twice
+      setSpotlightCategory(null);
+      window.requestAnimationFrame(() => {
+        setSpotlightCategory(target);
+      });
+      spotlightTimerRef.current = window.setTimeout(() => {
+        setSpotlightCategory(null);
+      }, 2000);
+    } else {
+      setSpotlightCategory(null);
+    }
+  };
+
   useEffect(() => {
     setActiveResultIndex(0);
   }, [heroQuery]);
 
   useSEO({
-    title: 'Toolixoo — Free Online PDF, Image & Office Tools Suite',
+    title: 'Toolixoo — Free Online PDF, Image, Video & Office Tools Suite',
     description:
-      'Use 90 free browser-local tools on Toolixoo to compress images to 100KB, build and merge PDFs, calculate EMIs, format JSON, and clean text with zero uploads.',
+      `Use ${TOOLS.length} free browser-local tools on Toolixoo to compress images to 100KB, remove backgrounds, edit videos, build and merge PDFs, calculate EMIs, and format JSON with zero uploads.`,
     path: '/',
     faqs: HOME_FAQS,
   });
@@ -369,23 +444,48 @@ export function HomePage() {
                 )}
               </div>
             )}
-
-            {/* Quick high-intent links */}
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs text-[#64748B]">
-              <span className="font-medium text-[#475569]">Most used:</span>
-              {HERO_QUICK_LINKS.map((item, idx) => (
-                <React.Fragment key={item.path}>
-                  {idx > 0 && <span aria-hidden="true" className="text-slate-300">·</span>}
-                  <Link
-                    to={item.path}
-                    className="font-medium text-[#2563EB] hover:text-[#1D4ED8] hover:underline"
-                  >
-                    {item.label}
-                  </Link>
-                </React.Fragment>
-              ))}
-            </div>
           </div>
+
+          {/* Animated Category Capsules Navigation (smooth scroll + spotlight below) */}
+          <nav
+            aria-label="Jump to tool category"
+            className="mx-auto mt-6 flex max-w-4xl flex-wrap items-center justify-center gap-2.5"
+          >
+            {categoryCapsuleItems.map((item, idx) => {
+              const isActive = activeCapsule === item.id;
+              return (
+                <motion.button
+                  key={item.id}
+                  type="button"
+                  data-active={isActive}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.24,
+                    delay: idx * 0.025,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  whileHover={{ y: -2, scale: 1.02 }}
+                  whileTap={{ scale: 0.96 }}
+                  onClick={() => handleCategoryCapsuleClick(item.id)}
+                  className="category-capsule-btn relative inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs sm:text-[13px] font-semibold whitespace-nowrap shrink-0 cursor-pointer overflow-hidden"
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="hero-category-capsule-bg"
+                      transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+                      className="absolute inset-0 rounded-full bg-[#2563EB]"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="relative z-10">{item.label}</span>
+                  <span className="category-capsule-count relative z-10 inline-flex min-w-[1.35rem] items-center justify-center rounded-md px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums">
+                    {item.count}
+                  </span>
+                </motion.button>
+              );
+            })}
+          </nav>
 
           {/* Calm, authoritative trust guarantees */}
           <div className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-4 border-t border-slate-100 pt-7 text-left sm:grid-cols-4">
@@ -480,7 +580,11 @@ export function HomePage() {
         )}
 
         {/* ALL TOOL CATEGORIES IN UNIFIED BOXED LAYOUT */}
-        <section aria-labelledby="core-categories-heading" className="py-16">
+        <section
+          id="all-categories-section"
+          aria-labelledby="core-categories-heading"
+          className="scroll-mt-20 py-16"
+        >
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-xs font-semibold text-[#2563EB]">
@@ -493,7 +597,7 @@ export function HomePage() {
                 Explore All {CATEGORIES.length} Tool Categories
               </h2>
               <p className="mt-1.5 max-w-2xl text-sm text-[#64748B]">
-                Launch our top image, PDF, calculator, social media, utility, text, and developer tools directly—organized by category and running 100% locally in your browser.
+                Launch our top image, PDF, video, calculator, social media, utility, text, and developer tools directly—organized by category and running 100% locally in your browser.
               </p>
             </div>
             <Link
@@ -505,91 +609,20 @@ export function HomePage() {
             </Link>
           </div>
 
+          {/* First 6 Categories: Clean 3x2 Desktop Grid */}
           <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {ALL_CATEGORY_CARDS.map((group, groupIndex) => {
+            {ALL_CATEGORY_CARDS.slice(0, 6).map((group) => {
               const cat = CATEGORY_MAP[group.categoryId];
               const totalCount = getToolsByCategory(group.categoryId).length;
-              const isWideBanner = groupIndex === ALL_CATEGORY_CARDS.length - 1;
-
-              if (isWideBanner) {
-                return (
-                  <div
-                    key={group.categoryId}
-                    className="surface-card rounded-xl p-6 md:col-span-2 lg:col-span-3"
-                  >
-                    <div className="grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-8">
-                      {/* Left column: icon, count, title, description, explore link */}
-                      <div className="flex flex-col lg:col-span-5">
-                        <div className="flex items-start justify-between gap-3">
-                          <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-blue-50 text-[#2563EB]">
-                            <ToolIcon name={cat.iconName} className="h-5 w-5" />
-                          </span>
-                          <span className="text-xs font-medium text-[#64748B] tabular-nums">
-                            {totalCount} tools
-                          </span>
-                        </div>
-
-                        <h3 className="mt-4 text-xl font-bold text-[#0F172A]">
-                          <Link to={cat.path} className="hover:text-[#2563EB] transition-colors">
-                            {group.headline}
-                          </Link>
-                        </h3>
-                        <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
-                          {group.summary}
-                        </p>
-
-                        <Link
-                          to={cat.path}
-                          className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8]"
-                        >
-                          Explore all {cat.name}
-                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                        </Link>
-                      </div>
-
-                      {/* Right column: clean 2-column grid of tool links */}
-                      <ul className="grid grid-cols-1 gap-x-6 border-t border-slate-100 pt-2 sm:grid-cols-2 lg:col-span-7 lg:border-t-0 lg:border-l lg:border-slate-100 lg:pt-0 lg:pl-8">
-                        {group.featuredSlugs.map((slug, idx) => {
-                          const tool = TOOL_MAP[slug];
-                          if (!tool) return null;
-                          const isLastSingle = idx === group.featuredSlugs.length - 1;
-                          const isLastPair = idx >= group.featuredSlugs.length - 2;
-                          return (
-                            <li
-                              key={slug}
-                              className={`border-slate-100 ${
-                                isLastSingle ? 'border-b-0' : 'border-b'
-                              } ${isLastPair ? 'sm:border-b-0' : 'sm:border-b'}`}
-                            >
-                              <Link
-                                to={tool.path}
-                                className="group flex items-center justify-between gap-2 py-2.5 text-sm font-medium text-[#0F172A] hover:text-[#2563EB] transition-colors"
-                              >
-                                <span className="flex items-center gap-2.5 min-w-0">
-                                  <ToolIcon
-                                    name={tool.iconName}
-                                    className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-[#2563EB] transition-colors"
-                                  />
-                                  <span className="truncate">{tool.name}</span>
-                                </span>
-                                <ArrowRight
-                                  className="h-3.5 w-3.5 shrink-0 text-slate-300 group-hover:translate-x-0.5 group-hover:text-[#2563EB] transition-all"
-                                  aria-hidden="true"
-                                />
-                              </Link>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    </div>
-                  </div>
-                );
-              }
+              const isHighlighted = spotlightCategory === group.categoryId;
 
               return (
                 <div
                   key={group.categoryId}
-                  className="surface-card flex flex-col rounded-xl p-6"
+                  id={`category-box-${group.categoryId}`}
+                  className={`surface-card scroll-mt-24 flex flex-col rounded-xl p-6 transition-all duration-300 ${
+                    isHighlighted ? 'category-card-spotlight' : ''
+                  }`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-blue-50 text-[#2563EB]">
@@ -610,6 +643,78 @@ export function HomePage() {
                   </p>
 
                   {/* Direct flagship tool shortcuts */}
+                  <ul className="mt-5 flex-1 divide-y divide-slate-100 border-t border-slate-100">
+                    {group.featuredSlugs.map((slug) => {
+                      const tool = TOOL_MAP[slug];
+                      if (!tool) return null;
+                      return (
+                        <li key={slug}>
+                          <Link
+                            to={tool.path}
+                            className="group flex items-center justify-between gap-2 py-2.5 text-sm font-medium text-[#0F172A] hover:text-[#2563EB] transition-colors"
+                          >
+                            <span className="flex items-center gap-2.5 min-w-0">
+                              <ToolIcon
+                                name={tool.iconName}
+                                className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-[#2563EB] transition-colors"
+                              />
+                              <span className="truncate">{tool.name}</span>
+                            </span>
+                            <ArrowRight
+                              className="h-3.5 w-3.5 shrink-0 text-slate-300 group-hover:translate-x-0.5 group-hover:text-[#2563EB] transition-all"
+                              aria-hidden="true"
+                            />
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+
+                  <Link
+                    to={cat.path}
+                    className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8]"
+                  >
+                    Explore all {cat.name}
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Bottom 2 Categories (Text Tools & Developer Tools): Balanced 2-Column Row */}
+          <div className="mt-6 grid gap-6 md:grid-cols-2">
+            {ALL_CATEGORY_CARDS.slice(6).map((group) => {
+              const cat = CATEGORY_MAP[group.categoryId];
+              const totalCount = getToolsByCategory(group.categoryId).length;
+              const isHighlighted = spotlightCategory === group.categoryId;
+
+              return (
+                <div
+                  key={group.categoryId}
+                  id={`category-box-${group.categoryId}`}
+                  className={`surface-card scroll-mt-24 flex flex-col rounded-xl p-6 transition-all duration-300 ${
+                    isHighlighted ? 'category-card-spotlight' : ''
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-blue-50 text-[#2563EB]">
+                      <ToolIcon name={cat.iconName} className="h-5 w-5" />
+                    </span>
+                    <span className="text-xs font-medium text-[#64748B] tabular-nums">
+                      {totalCount} tools
+                    </span>
+                  </div>
+
+                  <h3 className="mt-4 text-xl font-bold text-[#0F172A]">
+                    <Link to={cat.path} className="hover:text-[#2563EB] transition-colors">
+                      {group.headline}
+                    </Link>
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
+                    {group.summary}
+                  </p>
+
                   <ul className="mt-5 flex-1 divide-y divide-slate-100 border-t border-slate-100">
                     {group.featuredSlugs.map((slug) => {
                       const tool = TOOL_MAP[slug];
