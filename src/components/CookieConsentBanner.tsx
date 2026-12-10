@@ -21,7 +21,6 @@ export function CookieConsentBanner() {
         setSavedChoice(existing);
         setVisible(false);
       } else {
-        // Show politely after initial render so it never blocks first paint
         const timer = window.setTimeout(() => setVisible(true), 600);
         return () => window.clearTimeout(timer);
       }
@@ -51,8 +50,8 @@ export function CookieConsentBanner() {
   return (
     <aside
       role="dialog"
-      aria-label="Cookie and privacy notice"
-      className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-2xl"
+      aria-label="Privacy and cookie notice"
+      className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-2xl rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-2xl"
     >
       <div className="flex items-start gap-3">
         <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[#2563EB]">
@@ -62,7 +61,7 @@ export function CookieConsentBanner() {
         <div className="min-w-0 flex-1 space-y-2">
           <div className="flex items-start justify-between gap-2">
             <h2 className="text-sm font-bold text-[#0F172A]">
-              Privacy &amp; Cookie Notice
+              Cookies &amp; Saved Preferences
             </h2>
             {savedChoice && (
               <button
@@ -77,24 +76,14 @@ export function CookieConsentBanner() {
           </div>
 
           <p className="text-xs leading-relaxed text-[#475569]">
-            Toolixoo processes your images, PDFs, videos, and text locally inside your browser—files never leave your device. We use local browser storage for your theme preference and third-party services such as{' '}
-            <strong className="text-[#0F172A]">Google AdSense</strong> may use cookies to display relevant ads and keep all tools 100% free. Read our{' '}
+            We use cookies and local browser storage so your work, recently used tools, theme mode, and custom settings stay saved smoothly on your device. Your files are always processed privately in your browser. Read our{' '}
             <Link
               to="/privacy-policy/"
               onClick={() => setVisible(false)}
               className="font-semibold text-[#2563EB] hover:underline"
             >
               Privacy Policy
-            </Link>{' '}
-            or manage ad choices anytime in{' '}
-            <a
-              href="https://adssettings.google.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-[#2563EB] hover:underline"
-            >
-              Google Ads Settings
-            </a>
+            </Link>
             .
           </p>
 
@@ -105,7 +94,7 @@ export function CookieConsentBanner() {
               className="btn-primary py-2 px-4 text-xs"
             >
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-              Accept All Cookies
+              Accept &amp; Save
             </button>
             <button
               type="button"
@@ -116,7 +105,10 @@ export function CookieConsentBanner() {
             </button>
             {savedChoice && (
               <span className="text-[11px] text-[#64748B]">
-                Current choice: <strong className="text-[#0F172A]">{savedChoice === 'all' ? 'All Cookies' : 'Essential Only'}</strong>
+                Current choice:{' '}
+                <strong className="text-[#0F172A]">
+                  {savedChoice === 'all' ? 'All Saved' : 'Essential Only'}
+                </strong>
               </span>
             )}
           </div>
