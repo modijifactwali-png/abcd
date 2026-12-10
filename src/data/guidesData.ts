@@ -51,9 +51,9 @@ export const GUIDES: GuideArticle[] = [
     slug: 'ssc-negative-marking-calculation-guide',
     path: '/guides/ssc-negative-marking-calculation-guide/',
     title: 'Complete Guide to SSC & Competitive Exam Negative Marking (CGL, CHSL, GD, RRB & UPSC)',
-    seoTitle: 'SSC & Competitive Exam Negative Marking Guide (Formulas & Examples) | Toolixoo',
+    seoTitle: 'SSC Negative Marking Guide — Formulas & Examples | Toolixoo',
     seoDescription:
-      'Learn exact negative marking formulas for SSC CGL, CHSL, MTS, GD Constable, RRB NTPC, IBPS, JEE, and NEET with worked score examples and safe attempt strategy.',
+      'Learn exact negative marking formulas for SSC CGL, CHSL, MTS, GD, RRB, IBPS, JEE, and NEET with worked examples and safe attempt tips—free guide.',
     excerpt:
       'Master how 1/3, 1/4, and 1/8 negative marking deductions change your net score, percentage, and accuracy across major Indian competitive examinations.',
     category: 'Exams & Career',
@@ -131,9 +131,9 @@ export const GUIDES: GuideArticle[] = [
     slug: 'compress-image-to-100kb-for-government-forms',
     path: '/guides/compress-image-to-100kb-for-government-forms/',
     title: 'How to Compress Passport Photos & Signatures to 20KB, 50KB, or 100KB for Online Forms',
-    seoTitle: 'Compress Photo & Signature to 20KB, 50KB or 100KB Without Blur | Toolixoo',
+    seoTitle: 'Compress Photo & Signature to 20KB, 50KB, 100KB | Toolixoo',
     seoDescription:
-      'Step-by-step guide to hitting exact 20KB, 50KB, and 100KB file size limits for SSC, UPSC, passport, and scholarship portals while keeping facial details sharp.',
+      'Step-by-step guide to compressing passport photos and signatures to 20KB, 50KB, or 100KB for SSC, UPSC, and exam portals without losing sharpness.',
     excerpt:
       'Avoid rejected exam applications and blurry photo uploads by matching exact pixel dimensions before applying precision JPEG compression.',
     category: 'Images & Forms',
@@ -202,9 +202,9 @@ export const GUIDES: GuideArticle[] = [
     slug: 'merge-and-compress-pdf-documents-securely',
     path: '/guides/merge-and-compress-pdf-documents-securely/',
     title: 'How to Merge, Split & Compress PDF Documents Safely Without Cloud Uploads',
-    seoTitle: 'Merge, Split & Compress PDFs Safely in Your Browser | Toolixoo',
+    seoTitle: 'Merge, Split & Compress PDFs Safely in Browser | Toolixoo',
     seoDescription:
-      'Learn how to combine multiple PDF files, reorder pages, and shrink oversized scanned PDFs under portal size limits while keeping bank statements and IDs private.',
+      'Learn how to merge PDFs, reorder pages, and shrink scanned documents under portal limits locally in your browser—keeping IDs and bank files private.',
     excerpt:
       'Discover why uploading sensitive financial PDFs to random cloud servers is risky and how local browser PDF tools shrink files without losing legibility.',
     category: 'PDF & Documents',
@@ -264,9 +264,9 @@ export const GUIDES: GuideArticle[] = [
     slug: 'how-browser-local-file-processing-protects-privacy',
     path: '/guides/how-browser-local-file-processing-protects-privacy/',
     title: 'Why Browser-Local File Processing Is Safer Than Cloud Converters',
-    seoTitle: 'Browser-Local vs Cloud File Converters: Privacy & Speed Guide | Toolixoo',
+    seoTitle: 'Browser-Local vs Cloud Converters: Privacy Guide | Toolixoo',
     seoDescription:
-      'Understand how HTML5 Canvas, WebGL, Web Audio, pdf-lib, and Web Crypto process files directly on your device—and how to verify any website’s privacy claims yourself.',
+      'See how HTML5 Canvas, WebGL, pdf-lib, and Web Crypto process files directly on your device—and how to verify any online tool’s privacy claims fast.',
     excerpt:
       'A plain-English look under the hood of client-side web applications—and a 10-second browser test anyone can run to verify zero file uploads.',
     category: 'Privacy & Dev',
@@ -322,9 +322,9 @@ export const GUIDES: GuideArticle[] = [
     slug: 'home-loan-emi-calculation-and-prepayment-guide',
     path: '/guides/home-loan-emi-calculation-and-prepayment-guide/',
     title: 'Home Loan & Personal Loan EMI Formula Explained: How Prepayments Save Lakhs',
-    seoTitle: 'Loan EMI Formula & Prepayment Savings Guide (With Example) | Toolixoo',
+    seoTitle: 'Loan EMI Formula & Prepayment Savings Guide | Toolixoo',
     seoDescription:
-      'Learn the exact reducing-balance EMI formula used by banks, why early EMIs go mostly to interest, and how making one extra EMI per year cuts years off your loan.',
+      'Learn the bank reducing-balance EMI formula, why early payments go mostly to interest, and how one extra EMI per year cuts years off your home loan.',
     excerpt:
       'Decode bank amortization schedules, compare 15-year vs 20-year tenures, and see how small early part-prepayments slash total interest outflow.',
     category: 'Finance & Math',
@@ -383,9 +383,9 @@ export const GUIDES: GuideArticle[] = [
     slug: 'video-formats-explained-mp4-webm-mov-mkv',
     path: '/guides/video-formats-explained-mp4-webm-mov-mkv/',
     title: 'MP4 vs WebM vs MOV vs MKV: Which Video Format Should You Export?',
-    seoTitle: 'MP4 vs WebM vs MOV vs MKV — Video Format Comparison Guide | Toolixoo',
+    seoTitle: 'MP4 vs WebM vs MOV vs MKV — Video Format Guide | Toolixoo',
     seoDescription:
-      'Compare MP4, WebM, MOV, MKV, AVI, and animated GIF formats—plus MP3 vs WAV audio extraction—so you always export the smallest, most compatible video file.',
+      'Compare MP4, WebM, MOV, MKV, and GIF formats—plus WAV audio extraction—so you always export the smallest, sharpest, most compatible video file.',
     excerpt:
       'Stop guessing video container formats. Learn which container works best for WhatsApp, YouTube, Apple devices, web embeds, and high-quality archiving.',
     category: 'Video & Media',
@@ -442,9 +442,9 @@ export const GUIDES: GuideArticle[] = [
     slug: 'clean-subtitles-and-upscale-video-quality-guide',
     path: '/guides/clean-subtitles-and-upscale-video-quality-guide/',
     title: 'How to Clean Burned-In Captions and Enhance Low-Resolution Video Clips',
-    seoTitle: 'Clean Hardcoded Video Subtitles & Upscale Video Quality Guide | Toolixoo',
+    seoTitle: 'Remove Video Subtitles & Upscale Quality Guide | Toolixoo',
     seoDescription:
-      'Practical workflow for cleaning old hardcoded subtitles or date stamps from your own video recordings and sharpening soft 480p/720p clips to crisp 1080p or 4K.',
+      'Practical guide to cleaning hardcoded subtitles or date stamps from your own videos and sharpening 480p/720p clips to crisp 1080p or 4K—locally.',
     excerpt:
       'Get cleaner, sharper re-exports of your archived screen recordings, tutorials, and camera footage with GPU sharpening and smooth edge-blended inpainting.',
     category: 'Video & Media',
@@ -500,9 +500,9 @@ export const GUIDES: GuideArticle[] = [
     slug: 'json-formatting-validation-and-debugging-guide',
     path: '/guides/json-formatting-validation-and-debugging-guide/',
     title: 'JSON Syntax Rules & Debugging Guide for Developers (Common Errors Fixed)',
-    seoTitle: 'JSON Syntax Rules, Validation & Common Debugging Fixes | Toolixoo',
+    seoTitle: 'JSON Syntax Rules & Common Debugging Fixes | Toolixoo',
     seoDescription:
-      'Fix the 6 most common JSON parsing errors (trailing commas, single quotes, unescaped newlines, comments) and understand when to pretty-print vs minify payloads.',
+      'Fix the 6 most common JSON parsing errors—trailing commas, single quotes, and bad escapes—and learn when to pretty-print vs minify API payloads.',
     excerpt:
       'Stop hunting for broken brackets in 1,000-line API responses. Master strict RFC 8259 JSON syntax rules and fast browser-local debugging habits.',
     category: 'Privacy & Dev',
@@ -559,9 +559,9 @@ export const GUIDES: GuideArticle[] = [
     slug: 'create-strong-passwords-and-safe-qr-codes',
     path: '/guides/create-strong-passwords-and-safe-qr-codes/',
     title: 'Password Entropy & Static QR Codes: Practical Digital Security Habits',
-    seoTitle: 'Password Entropy & Static vs Dynamic QR Codes Security Guide | Toolixoo',
+    seoTitle: 'Password Entropy & Safe Static QR Codes Guide | Toolixoo',
     seoDescription:
-      'Learn why password length beats tricky substitutions, how Web Crypto eliminates predictability, and why static QR codes never expire or redirect through trackers.',
+      'Learn why password length beats complex substitutions, how Web Crypto prevents predictability, and why static QR codes never expire or track clicks.',
     excerpt:
       'Upgrade your everyday account security and print marketing materials with mathematically strong passwords and permanent, tracker-free static QR codes.',
     category: 'Privacy & Dev',
@@ -612,9 +612,9 @@ export const GUIDES: GuideArticle[] = [
     slug: 'gst-and-percentage-calculations-for-small-business',
     path: '/guides/gst-and-percentage-calculations-for-small-business/',
     title: 'GST Inclusive vs Exclusive Calculation & Profit Margin Formulas for Small Businesses',
-    seoTitle: 'GST Inclusive/Exclusive & Profit Margin Formula Guide | Toolixoo',
+    seoTitle: 'GST Inclusive/Exclusive & Profit Margin Guide | Toolixoo',
     seoDescription:
-      'Avoid costly invoicing errors by mastering GST inclusive vs exclusive reverse formulas, CGST/SGST splits, markup vs profit margin differences, and stacked discounts.',
+      'Avoid invoicing mistakes by mastering GST inclusive vs exclusive formulas, CGST/SGST splits, markup vs profit margin math, and stacked discounts.',
     excerpt:
       'A clear desk reference for shop owners, freelancers, and e-commerce sellers to price products accurately without miscalculating tax or profit margins.',
     category: 'Finance & Math',

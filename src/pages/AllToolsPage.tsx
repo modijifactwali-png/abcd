@@ -23,8 +23,8 @@ export function AllToolsPage() {
   ];
 
   useSEO({
-    title: `All ${TOOLS.length} Free Online Tools — Complete Directory | Toolixoo`,
-    description: `Browse all ${TOOLS.length} free browser-based online tools on Toolixoo across Image Tools, PDF Tools, Calculators, Text Tools, Developer Tools, and Other Utilities.`,
+    title: `All ${TOOLS.length} Free Online Tools — Fast & No Login | Toolixoo`,
+    description: `Explore all ${TOOLS.length} free online tools on Toolixoo—Image, PDF, Video, Calculator, Text, Social, and Developer tools. Fast, private, and instant with no login.`,
     path: '/all-tools/',
     breadcrumbs,
   });

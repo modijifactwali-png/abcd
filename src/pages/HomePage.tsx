@@ -304,9 +304,8 @@ export function HomePage() {
   }, [heroQuery]);
 
   useSEO({
-    title: 'Toolixoo — Free Online PDF, Image, Video & Office Tools Suite',
-    description:
-      `Use ${TOOLS.length} free browser-local tools on Toolixoo to compress images to 100KB, remove backgrounds, edit videos, build and merge PDFs, calculate EMIs, and format JSON with zero uploads.`,
+    title: 'Free Online PDF, Image, Video & Utility Tools | Toolixoo',
+    description: `Use ${TOOLS.length} free, fast online tools on Toolixoo—compress images to 100KB, merge or shrink PDFs, edit videos, and calculate scores instantly with no sign-up.`,
     path: '/',
     faqs: HOME_FAQS,
   });

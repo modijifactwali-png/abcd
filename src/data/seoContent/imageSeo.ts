@@ -81,9 +81,9 @@ export const IMAGE_SEO: Record<ImageToolSlug, ToolSeoProfile> = {
   },
 
   'image-background-remover': {
-    seoTitle: 'Image Background Remover Online Free — Studio Transparent PNG | Toolixoo',
+    seoTitle: 'Image Background Remover Free — Transparent PNG | Toolixoo',
     seoDescription:
-      'Remove image backgrounds online for free directly in your browser with studio subject segmentation, before/after compare slider, edge refinement, custom backdrops, and transparent PNG export.',
+      'Remove image backgrounds online free in your browser. Refine edges, compare before/after, add custom backdrops, and export transparent PNG—no login.',
     whatIs:
       'Image Background Remover uses local browser neural segmentation plus edge-aware refinement, Magic Wand, and Erase/Restore touch-up brushes to separate portraits, hair, products, and logos cleanly from complex backgrounds—exporting crisp transparent PNG or WebP cutouts.',
     whyUse:
@@ -115,7 +115,7 @@ export const IMAGE_SEO: Record<ImageToolSlug, ToolSeoProfile> = {
   'image-converter': {
     seoTitle: 'Online Image Converter — JPG, PNG & WebP | Toolixoo',
     seoDescription:
-      'Convert images between JPG, PNG, and WebP right in your browser. Preserve PNG transparency, control output quality, and download instantly with zero uploads.',
+      'Convert JPG, PNG, and WebP images free in your browser. Keep PNG transparency, adjust output quality, and download instantly with zero file uploads.',
     whatIs:
       'Image Converter translates raster graphics smoothly between JPG, PNG, and WebP inside your web browser. It inspects your source file, lets you tune output quality for lossy formats, and handles transparent backdrops cleanly when moving between alpha and non-alpha formats.',
     whyUse:
@@ -241,9 +241,9 @@ export const IMAGE_SEO: Record<ImageToolSlug, ToolSeoProfile> = {
   },
 
   'image-editor': {
-    seoTitle: 'Online Image Editor Free — Filter, Crop, Resize, Draw, Text & Merge | Toolixoo',
+    seoTitle: 'Free Online Image Editor — Crop, Filter & Draw | Toolixoo',
     seoDescription:
-      'Edit images free online in your browser with 10 studio tools: Filter, Resize, Crop, Draw, Text, Shapes, Stickers, Frame, Rounded Corners, and Merge. Zero uploads or watermarks.',
+      'Edit photos online free in your browser with 10 tools: Filter, Crop, Resize, Draw, Text, Shapes, Stickers, Frames, and Merge. Instant, no watermark.',
     whatIs:
       'Image Editor is a complete browser-local photo studio that brings together 10 essential editing tools in one fast workspace: Filter, Resize, Crop & Rotate, Freehand Draw, Text Overlays, Vector Shapes, Promo Stickers, Photo Frames, Rounded Corners, and Image Merge.',
     whyUse:

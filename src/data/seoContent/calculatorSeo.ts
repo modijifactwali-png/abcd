@@ -20,9 +20,9 @@ export type CalculatorToolSlug =
 
 export const CALCULATOR_SEO: Record<CalculatorToolSlug, ToolSeoProfile> = {
   'negative-marking-calculator': {
-    seoTitle: 'Negative Marking Calculator — Exam Marks & Percentage | Toolixoo',
+    seoTitle: 'Negative Marking Calculator — SSC & Exam Marks | Toolixoo',
     seoDescription:
-      'Calculate final exam score, negative marking deductions (1/4, 1/3, 1/2, or custom), percentage, accuracy, and Pass/Fail status with visual breakdown charts.',
+      'Calculate exam score, negative marking deductions (1/4, 1/3, 1/2, or custom), percentage, and accuracy with charts and PDF/PNG sheet—free, instant.',
     whatIs:
       'Negative Marking Calculator is a student-focused exam score calculator that computes exact net marks, negative penalty deductions, percentage, accuracy rate, and Pass/Fail status from Total Questions, Maximum Marks, Attempted Questions, and Wrong Answers.',
     whyUse:
@@ -54,7 +54,7 @@ export const CALCULATOR_SEO: Record<CalculatorToolSlug, ToolSeoProfile> = {
   'percentage-calculator': {
     seoTitle: 'Calculate Percentage Online Free — Formulas | Toolixoo',
     seoDescription:
-      'Solve X% of Y, percentage increase, percentage decrease, and percentage difference online with clear visible formulas. Fast browser math for work and study.',
+      'Solve X% of Y, percentage increase, decrease, and difference online with visible formulas. Free, fast browser calculator—instant with no login.',
     whatIs:
       'Percentage Calculator is a multi-mode math utility that solves everyday percentage problems—including finding X% of Y, determining what percent one value is of another, and computing percentage increase, decrease, and symmetric difference—while showing the exact arithmetic formula used.',
     whyUse:
@@ -86,7 +86,7 @@ export const CALCULATOR_SEO: Record<CalculatorToolSlug, ToolSeoProfile> = {
   'age-calculator': {
     seoTitle: 'Exact Age Calculator — Years, Months & Days | Toolixoo',
     seoDescription:
-      'Calculate exact chronological age in years, months, days, weeks, and total days lived—plus your next birthday countdown. Accurate calendar and leap-year math.',
+      'Calculate exact age in years, months, days, weeks, and total days lived—plus your next birthday countdown. Accurate leap-year math, free online.',
     whatIs:
       'Age Calculator computes exact chronological age between a birth date and today—or any target reference date—broken down into years, months, days, total weeks, total days lived, and the exact countdown until the next birthday.',
     whyUse:
@@ -118,7 +118,7 @@ export const CALCULATOR_SEO: Record<CalculatorToolSlug, ToolSeoProfile> = {
   'discount-calculator': {
     seoTitle: 'Discount Calculator — Sale Price & Stacked % | Toolixoo',
     seoDescription:
-      'Calculate final sale price, total savings, stacked extra coupon discounts, and optional sales tax with multi-currency support. Instant shopping & pricing math.',
+      'Calculate final sale price, total savings, stacked extra coupon discounts, and optional sales tax across currencies. Free, instant shopping math.',
     whatIs:
       'Discount Calculator determines the exact final price and total amount saved after applying a percentage discount, an optional stacked second coupon discount, and optional sales tax—with multi-currency formatting for global shoppers and retailers.',
     whyUse:
@@ -180,9 +180,9 @@ export const CALCULATOR_SEO: Record<CalculatorToolSlug, ToolSeoProfile> = {
   },
 
   'loan-emi-calculator': {
-    seoTitle: 'Monthly Loan EMI Calculator & Schedule | Toolixoo',
+    seoTitle: 'Loan EMI Calculator Free — Interest & Schedule | Toolixoo',
     seoDescription:
-      'Calculate monthly loan EMI, total interest payable, total repayment, and a full yearly amortization schedule with multi-currency support. Verify loans locally.',
+      'Calculate monthly loan EMI, total interest, total repayment, and yearly amortization schedule across currencies. Free, instant, transparent math.',
     whatIs:
       'Loan EMI Calculator computes fixed monthly Equated Monthly Installments (EMI) for home mortgages, auto loans, student loans, and personal loans—complete with principal-versus-interest totals, a visible amortization formula, and a year-by-year payoff schedule.',
     whyUse:
@@ -214,7 +214,7 @@ export const CALCULATOR_SEO: Record<CalculatorToolSlug, ToolSeoProfile> = {
   'sip-calculator': {
     seoTitle: 'SIP Calculator — Mutual Fund Return Estimator | Toolixoo',
     seoDescription:
-      'Estimate Systematic Investment Plan (SIP) future value, total invested capital, and wealth gained over time with multi-currency support and yearly growth breakdown.',
+      'Estimate mutual fund SIP future value, total invested capital, and wealth gained over time with yearly growth charts. Free, fast, no login needed.',
     whatIs:
       'SIP Calculator projects the future corpus of disciplined monthly mutual fund or index fund investments based on your monthly contribution, expected annual return rate, and investment horizon, separating total money invested from compounded wealth gained.',
     whyUse:
@@ -246,7 +246,7 @@ export const CALCULATOR_SEO: Record<CalculatorToolSlug, ToolSeoProfile> = {
   'compound-interest-calculator': {
     seoTitle: 'Compound Interest Calculator — APY & Growth | Toolixoo',
     seoDescription:
-      'Calculate future value, total compound interest earned, and effective APY across daily, monthly, quarterly, or annual compounding with optional contributions.',
+      'Calculate future value, compound interest earned, and effective APY for daily, monthly, quarterly, or annual compounding. Free and instant online.',
     whatIs:
       'Compound Interest Calculator models how an initial principal and optional recurring deposits grow over time under daily, monthly, quarterly, semi-annual, or annual compounding frequencies, displaying total interest earned and effective Annual Percentage Yield (APY).',
     whyUse:
@@ -342,7 +342,7 @@ export const CALCULATOR_SEO: Record<CalculatorToolSlug, ToolSeoProfile> = {
   'tax-calculator': {
     seoTitle: 'Income Tax Calculator — Marginal & Effective Rate | Toolixoo',
     seoDescription:
-      'Estimate progressive income tax, standard deduction impact, marginal tax bracket, effective tax rate, and after-tax income with a transparent bracket table.',
+      'Estimate progressive income tax, standard deduction, marginal bracket, effective rate, and take-home pay with a clear bracket table—free, instant.',
     whatIs:
       'Tax Calculator estimates progressive income tax liability from gross annual income and deductions, breaking down tax owed slab-by-slab so you can see both your top marginal bracket and your true blended effective tax rate.',
     whyUse:

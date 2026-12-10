@@ -33,9 +33,9 @@ export function GuidesIndexPage() {
   ];
 
   useSEO({
-    title: 'Practical Guides & Tutorials — Exams, PDFs, Images, Video & Finance | Toolixoo',
+    title: 'Free Practical Guides — PDFs, Images & Exams | Toolixoo',
     description:
-      'Read original, plain-English guides on SSC negative marking, compressing photos to 100KB, secure browser-local PDF handling, loan EMI math, video formats, and JSON debugging.',
+      'Read clear, step-by-step guides on SSC negative marking, compressing photos to 100KB, shrinking PDFs, loan EMIs, video formats, and JSON—free on Toolixoo.',
     path: '/guides/',
     breadcrumbs,
   });

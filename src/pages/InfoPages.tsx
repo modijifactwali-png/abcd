@@ -75,8 +75,8 @@ export function AboutPage() {
       title="About Toolixoo"
       subtitle={`An independent, privacy-first suite of ${TOOLS.length} free browser-based utilities and practical digital guides built to help students, professionals, and creators finish everyday work safely without uploads or sign-up walls.`}
       path="/about/"
-      seoTitle="About Toolixoo — Independent Privacy-First Online Tools & Guides"
-      seoDescription="Learn about Toolixoo, our browser-local engineering philosophy, editorial standards for guides and calculators, and commitment to free, private productivity tools."
+      seoTitle="About Toolixoo — Free Browser-Local Tools & Mission"
+      seoDescription="Discover how Toolixoo builds 100 free, browser-local tools and practical guides that process files privately on your device—fast, accurate, and no login."
     >
       <section className="space-y-3">
         <h2 className="text-xl font-bold text-[#0F172A]">Our Mission</h2>
@@ -188,7 +188,7 @@ export function ContactPage() {
       subtitle="Have a bug report, exam preset update, privacy inquiry, or suggestion for a new tool or guide? Reach out directly to the Toolixoo team."
       path="/contact/"
       seoTitle="Contact Toolixoo — Feedback, Corrections & Support"
-      seoDescription="Contact the Toolixoo team with tool requests, bug reports, editorial corrections, privacy inquiries, or general feedback."
+      seoDescription="Contact Toolixoo for new tool ideas, bug reports, guide corrections, or privacy questions. Reach our team directly for fast, helpful support."
       framed={false}
     >
       <div className="grid gap-8 md:grid-cols-12">
@@ -344,8 +344,8 @@ export function PrivacyPolicyPage() {
       title="Privacy Policy"
       subtitle="Transparent, plain-language explanation of how Toolixoo handles local file processing, browser storage, cookies, Google AdSense advertising, and your privacy rights."
       path="/privacy-policy/"
-      seoTitle="Privacy Policy — Toolixoo"
-      seoDescription="Read the Toolixoo Privacy Policy detailing 100% browser-local file processing, cookies, Google AdSense advertising disclosures, opt-out links, and GDPR/CCPA rights."
+      seoTitle="Privacy Policy — Local Browser Processing | Toolixoo"
+      seoDescription="Read Toolixoo's Privacy Policy covering 100% browser-local file processing, cookies, Google AdSense disclosures, opt-out controls, and privacy rights."
     >
       <p className="text-xs text-[#64748B]">
         Effective &amp; Last Updated: {new Date().getFullYear()} · Applies to{' '}
@@ -482,8 +482,8 @@ export function TermsPage() {
       title="Terms of Service"
       subtitle="Clear terms governing your access to and use of the Toolixoo website, browser-based online tools, and published guides."
       path="/terms/"
-      seoTitle="Terms of Service — Toolixoo"
-      seoDescription="Review the Toolixoo Terms of Service covering acceptable use, authorized media processing, intellectual property, and service availability."
+      seoTitle="Terms of Service — Free Online Tools | Toolixoo"
+      seoDescription="Review Toolixoo's Terms of Service covering free tool usage, authorized file processing, intellectual property, and browser-based availability."
     >
       <p className="text-xs text-[#64748B]">Last updated: {new Date().getFullYear()}</p>
 
@@ -538,7 +538,7 @@ export function DisclaimerPage() {
       title="Disclaimer"
       subtitle="Important notices regarding informational accuracy, calculator outputs, browser processing, and third-party advertising on Toolixoo."
       path="/disclaimer/"
-      seoTitle="Disclaimer — Toolixoo"
+      seoTitle="Disclaimer — Calculators & Online Tools | Toolixoo"
       seoDescription="Read the Toolixoo Disclaimer covering calculator accuracy, exam marking scheme verification, browser file processing, and third-party notices."
     >
       <section className="space-y-2.5">
@@ -612,8 +612,8 @@ export function FaqPage() {
       title="Frequently Asked Questions"
       subtitle="Clear answers to common questions about Toolixoo privacy, local browser processing, supported formats, and free access."
       path="/faq/"
-      seoTitle="Frequently Asked Questions — Toolixoo"
-      seoDescription="Find answers to common questions about Toolixoo free online tools, privacy-first browser processing, supported file formats, and security."
+      seoTitle="Toolixoo FAQ — Privacy, Speed & Free Online Tools"
+      seoDescription="Get quick answers about Toolixoo's 100 free browser-local tools, zero file uploads, supported PDF, image, and video formats, and instant no-login access."
       faqs={GENERAL_FAQS}
       framed={false}
     >

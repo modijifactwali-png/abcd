@@ -67,11 +67,13 @@ export function useSEO(options: SEOOptions) {
     setMeta('property', 'og:title', options.title);
     setMeta('property', 'og:description', options.description);
     setMeta('property', 'og:url', canonicalUrl);
+    setMeta('property', 'og:image', `${origin}/favicon-192x192.png`);
 
     // Twitter Card metadata
-    setMeta('name', 'twitter:card', 'summary_large_image');
+    setMeta('name', 'twitter:card', 'summary');
     setMeta('name', 'twitter:title', options.title);
     setMeta('name', 'twitter:description', options.description);
+    setMeta('name', 'twitter:image', `${origin}/favicon-192x192.png`);
 
     // Structured Data (JSON-LD) — strictly accurate, zero fake ratings or reviews
     const graph: Record<string, unknown>[] = [

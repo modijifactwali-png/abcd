@@ -163,9 +163,9 @@ export const CATEGORIES: CategoryMeta[] = [
     shortDescription: 'Compress images to 100KB, resize without losing quality, convert formats, and crop privately in your browser.',
     longDescription:
       'Prepare website graphics, product photography, form uploads, and email attachments without sending files to a remote server. Every image utility runs locally in your browser using the HTML5 Canvas API.',
-    seoTitle: 'Online Image Tools — Compress, Resize & Convert | Toolixoo',
+    seoTitle: 'Free Online Image Tools — Compress & Edit Photos | Toolixoo',
     seoDescription:
-      'Compress images to 100KB online, resize photos without losing quality, convert JPG/PNG/WebP, crop, and watermark privately in your browser.',
+      'Compress images to 100KB, remove backgrounds, edit, resize, crop, convert JPG/PNG/WebP, and add watermarks free in your browser—fast, no login.',
     iconName: 'Image',
   },
   {
@@ -175,9 +175,9 @@ export const CATEGORIES: CategoryMeta[] = [
     shortDescription: 'Convert images to PDF (up to 999 pages), merge PDFs, split page ranges, compress large PDFs, and convert PDF to JPG locally.',
     longDescription:
       'Organize reports, scanned photos, invoices, contracts, and study packets directly inside your browser. Convert up to 999 images to PDF or merge, split, compress, and render pages locally for complete document privacy.',
-    seoTitle: 'Online PDF Tools — Image to PDF, Merge & Split | Toolixoo',
+    seoTitle: 'Free Online PDF Tools — Merge, Split & Compress | Toolixoo',
     seoDescription:
-      'Convert up to 999 images to PDF, merge or split PDFs, compress large documents, add watermarks, and convert PDF to JPG locally on Toolixoo.',
+      'Convert up to 999 images to PDF, merge, split, compress, rotate, watermark, or convert PDF to JPG free in your browser—instant access, zero uploads.',
     iconName: 'FileText',
   },
   {
@@ -187,9 +187,9 @@ export const CATEGORIES: CategoryMeta[] = [
     shortDescription: 'Convert videos, make animated GIFs, extract audio, compress clips, mute sound, add watermarks, and change playback speed locally.',
     longDescription:
       'Edit and optimize MP4, WebM, and MOV videos right inside your browser with zero file uploads. Convert formats, export looping GIFs, extract lossless WAV audio, shrink video size, strip audio, burn text or logo watermarks, and adjust speed from 0.25x to 4x.',
-    seoTitle: 'Online Video Tools — Convert, Compress, GIF & Speed | Toolixoo',
+    seoTitle: 'Free Online Video Tools — Upscale, Convert & GIF | Toolixoo',
     seoDescription:
-      'Convert videos, create animated GIFs, extract audio, compress MP4/WebM, mute video, add watermarks, and change video speed privately in your browser on Toolixoo.',
+      'Upscale video to 4K, remove hardcoded subtitles, compress, convert MP4/WebM, make GIFs, extract WAV audio, or change speed free in your browser—no login.',
     iconName: 'Video',
   },
   {
@@ -199,9 +199,9 @@ export const CATEGORIES: CategoryMeta[] = [
     shortDescription: 'Calculate monthly loan EMI, percentages, GST, exact age, compound interest, and discounts clearly.',
     longDescription:
       'Fast, transparent calculators designed for everyday finance, loans, tax breakdowns, shopping comparisons, and date planning—complete with visible formulas so you can verify every figure.',
-    seoTitle: 'Online Calculators — EMI, Percentage, GST & Age | Toolixoo',
+    seoTitle: 'Free Online Calculators — Negative Marking & EMI | Toolixoo',
     seoDescription:
-      'Calculate monthly loan EMI, percentages, GST splits, exact age, SIP returns, salary conversions, and discounts with clear formulas on Toolixoo.',
+      'Calculate SSC exam negative marking, monthly loan EMI, SIP returns, GST, percentages, salary, age, and discounts with clear formulas—free, instant, fast.',
     iconName: 'Calculator',
   },
   {
@@ -211,9 +211,9 @@ export const CATEGORIES: CategoryMeta[] = [
     shortDescription: 'Build YouTube descriptions, hashtags, Instagram bios, captions, character checks, and creator analytics.',
     longDescription:
       'Creator-ready utilities for YouTube, Instagram, TikTok, LinkedIn, and X—including description formatters, bio and caption builders, multi-platform character counters, RPM estimators, and engagement calculators.',
-    seoTitle: 'Social Media Tools — Creator & Growth Utilities | Toolixoo',
+    seoTitle: 'Free Social Media Tools — YouTube & IG Utilities | Toolixoo',
     seoDescription:
-      'Use free browser utilities for YouTube descriptions, hashtags, Instagram bios and captions, character limits, RPM, and engagement rates.',
+      'Generate YouTube descriptions, hashtags, Instagram bios, and captions, check character limits, and estimate RPM or engagement free—instant, no sign-up.',
     iconName: 'Share2',
   },
   {
@@ -223,9 +223,9 @@ export const CATEGORIES: CategoryMeta[] = [
     shortDescription: 'Generate QR codes and strong passwords, convert units, pick colors, build palettes, and time tasks.',
     longDescription:
       'Everyday digital utilities built for reliability—including Web Crypto API password generation, multi-category unit conversions, color palettes, favicons, world clocks, and custom QR codes.',
-    seoTitle: 'Online Utility Tools — QR, Password & Units | Toolixoo',
+    seoTitle: 'Free Online Utility Tools — QR, Password & Units | Toolixoo',
     seoDescription:
-      'Generate static PNG QR codes, strong Web Crypto passwords, convert units, pick colors, and run timers free on Toolixoo.',
+      'Generate static PNG QR codes, strong Web Crypto passwords, color palettes, favicons, convert units, and run timers free in your browser—no login.',
     iconName: 'Wrench',
   },
   {
@@ -235,9 +235,9 @@ export const CATEGORIES: CategoryMeta[] = [
     shortDescription: 'Count words and characters, convert letter cases, remove duplicate lines, sort, and compare text.',
     longDescription:
       'Clean, inspect, and transform drafts for essays, articles, marketing copy, and spreadsheets without installing desktop software.',
-    seoTitle: 'Online Text Tools — Word Counter & Case Tools | Toolixoo',
+    seoTitle: 'Free Online Text Tools — Word Counter & Cleaner | Toolixoo',
     seoDescription:
-      'Count words and characters live, convert letter cases, remove duplicate lines, strip extra spaces, sort lists, and compare text diffs locally.',
+      'Count words and characters live, convert letter cases, remove duplicate lines or extra spaces, sort lists, and compare text diffs free—instant, local.',
     iconName: 'Type',
   },
   {
@@ -247,9 +247,9 @@ export const CATEGORIES: CategoryMeta[] = [
     shortDescription: 'Format and validate JSON, convert Base64 to text, generate UUIDs, test regex, and decode JWTs.',
     longDescription:
       'Inspect API responses, pinpoint JSON syntax errors by line and column, decode UTF-8 Base64 strings, generate RFC 4122 UUIDs, and test regular expressions locally without sending payloads to third-party servers.',
-    seoTitle: 'Online Developer Tools — JSON, Base64 & Regex | Toolixoo',
+    seoTitle: 'Free Developer Tools — JSON, Base64, JWT & Regex | Toolixoo',
     seoDescription:
-      'Format and validate JSON, convert Base64 to UTF-8 text, generate UUID v4 IDs, test regular expressions, and decode JWT payloads locally.',
+      'Format and validate JSON, encode Base64, minify HTML/CSS/JS, generate UUIDs and hashes, test regex, and decode JWTs free in your browser—no sign-up.',
     iconName: 'Code2',
   },
 ];

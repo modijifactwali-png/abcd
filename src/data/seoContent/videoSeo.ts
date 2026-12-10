@@ -13,9 +13,9 @@ export type VideoToolSlug =
 
 export const VIDEO_SEO: Record<VideoToolSlug, ToolSeoProfile> = {
   'video-upscaler': {
-    seoTitle: 'Video Quality Upscaler Online Free — Enhance Video to 1080p, 2K & 4K | Toolixoo',
+    seoTitle: 'Video Upscaler Online Free — 1080p, 2K & 4K | Toolixoo',
     seoDescription:
-      'Upscale and enhance video quality online for free in your browser. Boost resolution to 1080p, 2K, or 4K with GPU Contrast-Adaptive Sharpening, smart denoise, and live split compare.',
+      'Upscale and sharpen videos to 1080p, 2K, or 4K free in your browser. GPU sharpening, smart denoise, and live split compare with zero uploads or login.',
     whatIs:
       'Video Quality Upscaler enhances low-resolution or softly compressed videos directly on your device GPU using a real-time WebGL fragment shader—combining bilateral edge-preserving denoising, Contrast-Adaptive Sharpening (CAS), micro-contrast clarity, color vibrance, and high-bitrate resolution upscaling up to 4K UHD.',
     whyUse:
@@ -45,9 +45,9 @@ export const VIDEO_SEO: Record<VideoToolSlug, ToolSeoProfile> = {
   },
 
   'video-subtitle-remover': {
-    seoTitle: 'Video Subtitle Remover Online Free — Manual & AI Auto Detect | Toolixoo',
+    seoTitle: 'Video Subtitle Remover Free — Manual & Auto | Toolixoo',
     seoDescription:
-      'Remove hardcoded subtitles, captions, and text overlays from videos online for free. Use Manual Box/Brush masking or AI Auto Subtitle Detection with smart inpainting and zero uploads.',
+      'Remove hardcoded subtitles and text overlays from videos free in your browser. Use Manual Box/Brush or Auto Detection with smooth inpainting—no login.',
     whatIs:
       'Video Subtitle Remover cleans burned-in subtitles, hardcoded captions, date stamps, and text overlays from your own MP4, WebM, and MOV videos right inside your browser—offering both Manual Mode (draggable boxes, freehand paint brush, eraser, and undo) and AI Multi-Frame Auto Subtitle Detection paired with Multi-Grid Seamless inpainting.',
     whyUse:
@@ -77,7 +77,7 @@ export const VIDEO_SEO: Record<VideoToolSlug, ToolSeoProfile> = {
   },
 
   'video-converter': {
-    seoTitle: 'Online Video Converter — Convert MP4, WebM & MOV Free | Toolixoo',
+    seoTitle: 'Video Converter Online Free — MP4, WebM & MOV | Toolixoo',
     seoDescription:
       'Convert MP4, WebM, MOV, and OGG videos directly in your browser with resolution, quality, FPS, and audio controls. Zero uploads, zero watermarks.',
     whatIs:
@@ -109,7 +109,7 @@ export const VIDEO_SEO: Record<VideoToolSlug, ToolSeoProfile> = {
   },
 
   'video-to-gif': {
-    seoTitle: 'Video to GIF Converter Online Free — MP4 to Animated GIF | Toolixoo',
+    seoTitle: 'Video to GIF Converter Free — MP4 to GIF Maker | Toolixoo',
     seoDescription:
       'Convert MP4, WebM, and MOV clips into smooth looping animated GIFs in your browser. Choose start/end times, width, FPS, and dithering with zero uploads.',
     whatIs:
@@ -141,9 +141,9 @@ export const VIDEO_SEO: Record<VideoToolSlug, ToolSeoProfile> = {
   },
 
   'extract-audio-from-video': {
-    seoTitle: 'Extract Audio from Video Online Free — Video to WAV | Toolixoo',
+    seoTitle: 'Extract Audio from Video Free — Video to WAV | Toolixoo',
     seoDescription:
-      'Extract clean lossless WAV audio tracks from MP4, WebM, and MOV videos right in your browser. Trim start/end times, preview waveform, and download instantly.',
+      'Extract clean lossless WAV audio from MP4, WebM, and MOV videos free in your browser. Trim start/end times, preview waveform, and save—no sign-up.',
     whatIs:
       'Extract Audio from Video decodes the audio track directly from your MP4, WebM, or MOV file in browser memory via the Web Audio API, renders a live waveform preview, lets you trim exact start and end timestamps, and exports a clean 16-bit PCM WAV file.',
     whyUse:
@@ -207,7 +207,7 @@ export const VIDEO_SEO: Record<VideoToolSlug, ToolSeoProfile> = {
   'mute-video': {
     seoTitle: 'Mute Video Online Free — Remove Audio from Video | Toolixoo',
     seoDescription:
-      'Permanently remove sound and background noise from MP4, WebM, and MOV videos directly in your browser. Compare before/after and download clean silent clips.',
+      'Remove sound and background noise from MP4, WebM, and MOV videos free in your browser. Compare before/after and export clean silent clips—fast.',
     whatIs:
       'Mute Video permanently strips the audio track from any MP4, WebM, or MOV video locally inside your browser—exporting a crisp, silent video-only stream with configurable resolution and bitrate.',
     whyUse:
@@ -237,9 +237,9 @@ export const VIDEO_SEO: Record<VideoToolSlug, ToolSeoProfile> = {
   },
 
   'video-watermark': {
-    seoTitle: 'Add Watermark to Video Online Free — Text & Logo Stamp | Toolixoo',
+    seoTitle: 'Add Watermark to Video Free — Text & Logo Stamp | Toolixoo',
     seoDescription:
-      'Stamp custom text or transparent PNG logo watermarks onto videos right in your browser. Choose corner, center, or diagonal tiled placement with live preview.',
+      'Stamp custom text or transparent PNG logo watermarks on videos free in your browser. Pick corner, center, or tiled layout with live preview—local.',
     whatIs:
       'Video Watermark lets you overlay sharp custom text or a transparent PNG brand logo directly onto MP4, WebM, or MOV clips—offering instant frame preview, corner/center/tiled placement, opacity sliders, and audio preservation inside your browser.',
     whyUse:
@@ -269,7 +269,7 @@ export const VIDEO_SEO: Record<VideoToolSlug, ToolSeoProfile> = {
   },
 
   'change-video-speed': {
-    seoTitle: 'Change Video Speed Online Free — Slow Motion & Time-Lapse | Toolixoo',
+    seoTitle: 'Change Video Speed Free — Slow Motion & Fast | Toolixoo',
     seoDescription:
       'Speed up videos up to 4x or create 0.25x slow-motion clips right in your browser. Preview speed changes live and export locally with zero uploads.',
     whatIs:

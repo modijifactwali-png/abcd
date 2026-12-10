@@ -122,7 +122,7 @@ export const PDF_SEO: Record<PdfToolSlug, ToolSeoProfile> = {
   'pdf-to-jpg': {
     seoTitle: 'PDF to JPG Converter Online Free — High Res | Toolixoo',
     seoDescription:
-      'Convert PDF pages to crisp high-resolution JPG images inside your browser. Preview every page, pick render DPI quality, and download individually or as ZIP.',
+      'Convert PDF pages to sharp high-res JPG images free in your browser. Preview every page, choose DPI quality, and download as JPG or ZIP—no sign-up.',
     whatIs:
       'PDF to JPG renders pages from any PDF file into sharp JPEG images using Mozilla PDF.js locally inside your browser. You can inspect live page thumbnails, control output scale and JPEG quality, and save individual pages or a complete ZIP archive.',
     whyUse:
@@ -154,7 +154,7 @@ export const PDF_SEO: Record<PdfToolSlug, ToolSeoProfile> = {
   'pdf-compressor': {
     seoTitle: 'Compress PDF to Smaller Size Online Free | Toolixoo',
     seoDescription:
-      'Shrink large PDF files online with Light lossless optimization or Balanced and Strong compression. See exact before/after size savings locally in your browser.',
+      'Shrink large PDF files online free with Light lossless, Balanced, or Strong compression. See exact before/after size savings—instant, zero uploads.',
     whatIs:
       'PDF Compressor reduces bulky PDF file sizes directly inside your browser using three transparent tiers: Light lossless structural optimization, Balanced image recompression, and Strong maximum size reduction with clear before-and-after byte metrics.',
     whyUse:
@@ -250,7 +250,7 @@ export const PDF_SEO: Record<PdfToolSlug, ToolSeoProfile> = {
   'pdf-page-reorder': {
     seoTitle: 'Reorder & Organize PDF Pages Online Free | Toolixoo',
     seoDescription:
-      'Rearrange PDF page order, reverse entire document sequences, or delete blank scanned pages right in your browser. Clean lossless PDF export with zero uploads.',
+      'Rearrange PDF pages, reverse page order, or delete blank pages free in your browser. Instant lossless PDF export with zero uploads and no sign-up.',
     whatIs:
       'PDF Page Reorder gives you full control over your document’s page sequence without rebuilding the original source file. Move pages up or down, reverse back-to-front scanner stacks, delete unwanted blank divider sheets, and export the reorganized PDF locally.',
     whyUse:
@@ -282,7 +282,7 @@ export const PDF_SEO: Record<PdfToolSlug, ToolSeoProfile> = {
   'pdf-metadata-viewer': {
     seoTitle: 'PDF Metadata Viewer & Editor Online Free | Toolixoo',
     seoDescription:
-      'Inspect, edit, or wipe hidden PDF Title, Author, Subject, Keywords, and Creator properties directly in your browser. Protect document privacy before sharing.',
+      'View, edit, or strip hidden PDF Title, Author, Subject, Keywords, and Creator metadata free in your browser. Protect document privacy—no uploads.',
     whatIs:
       'PDF Metadata Viewer reads the internal Info dictionary of any PDF file—displaying Title, Author, Subject, Keywords, Creator, Producer, and creation dates—and lets you update fields for SEO or clear all metadata completely before distributing the file.',
     whyUse:
@@ -314,7 +314,7 @@ export const PDF_SEO: Record<PdfToolSlug, ToolSeoProfile> = {
   'pdf-password-protection': {
     seoTitle: 'Password Protect PDF Online Free — Encrypt PDF | Toolixoo',
     seoDescription:
-      'Lock and password-protect PDF documents locally inside your browser with RC4-128 encryption. Secure sensitive invoices, HR files, and statements with zero uploads.',
+      'Lock and password-protect PDF files free in your browser with RC4-128 encryption. Secure invoices, IDs, and statements privately with zero uploads.',
     whatIs:
       'PDF Password Protection encrypts unencrypted PDF documents directly in browser memory using RC4-128 PDF security, requiring a user-defined password before anyone can open and view the file.',
     whyUse:
@@ -346,7 +346,7 @@ export const PDF_SEO: Record<PdfToolSlug, ToolSeoProfile> = {
   'pdf-unlocker': {
     seoTitle: 'Unlock PDF Online Free — Authorized Files Only | Toolixoo',
     seoDescription:
-      'Remove password prompts from PDF files you own or are authorized to edit by entering the known password. Runs locally inside your browser with zero uploads.',
+      'Remove password prompts from PDF files you own or are authorized to edit by entering your password. Fast, free, and 100% browser-local—no uploads.',
     whatIs:
       'PDF Unlocker strips password prompts from encrypted PDF documents when you provide the authorized password. Once decrypted locally in browser memory, it exports a clean unlocked copy that can be merged, printed, or archived without repeated password entry.',
     whyUse:
@@ -378,7 +378,7 @@ export const PDF_SEO: Record<PdfToolSlug, ToolSeoProfile> = {
   'pdf-watermark-tool': {
     seoTitle: 'Add Watermark to PDF Online Free — Stamp Pages | Toolixoo',
     seoDescription:
-      'Add diagonal or centered text watermarks across every page of a PDF locally in your browser. Customize wording, font size, opacity, angle, and color cleanly.',
+      'Stamp diagonal or centered text watermarks on every PDF page free in your browser. Customize text, size, opacity, angle, and color—zero uploads.',
     whatIs:
       'PDF Watermark Tool draws crisp vector text stamps—such as CONFIDENTIAL, DRAFT, SAMPLE, or your company name—across every page of a PDF document directly inside your browser using pdf-lib.',
     whyUse:

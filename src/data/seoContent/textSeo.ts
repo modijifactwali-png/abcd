@@ -309,7 +309,7 @@ export const TEXT_SEO: Record<TextToolSlug, ToolSeoProfile> = {
   'text-to-slug-converter': {
     seoTitle: 'Text to URL Slug Converter — Batch SEO Slugs | Toolixoo',
     seoDescription:
-      'Convert article titles and product names into clean, lowercase, ASCII-safe SEO URL slugs in single or batch mode. Strip accents and punctuation automatically.',
+      'Convert titles and product names into clean, lowercase, ASCII-safe SEO URL slugs in single or batch mode. Free, fast, and runs locally—no sign-up.',
     whatIs:
       'Text to Slug Converter turns raw article titles, category names, or multi-line product lists into clean, search-engine-friendly URL slugs—lowercasing words, transliterating accented characters to ASCII, removing special punctuation, and joining terms with hyphens or underscores.',
     whyUse:
