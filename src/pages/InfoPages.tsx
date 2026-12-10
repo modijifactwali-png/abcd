@@ -13,7 +13,6 @@ import { CATEGORIES, TOOLS } from '../data/toolsCatalog';
 import { Link } from '../lib/router';
 import { useSEO } from '../lib/seo';
 import { Breadcrumbs } from '../components/Breadcrumbs';
-import { openCookiePreferencesModal } from '../components/CookieConsentBanner';
 import { useToast } from '../lib/toast';
 
 function LegalShell({
@@ -378,18 +377,9 @@ export function PrivacyPolicyPage() {
         <ul className="list-disc pl-5 space-y-1">
           <li>Your chosen Light or Dark theme preference (<code className="font-mono text-xs">toolixoo_theme</code>).</li>
           <li>Your recently opened tools list on the current device (which you can clear with one click on the homepage).</li>
-          <li>Your Cookie &amp; Privacy Notice preference (<code className="font-mono text-xs">toolixoo_cookie_consent_v1</code>).</li>
         </ul>
         <p>
-          You can update your cookie choice at any time:{' '}
-          <button
-            type="button"
-            onClick={openCookiePreferencesModal}
-            className="font-semibold text-[#2563EB] hover:underline cursor-pointer"
-          >
-            Manage Cookie Preferences
-          </button>
-          .
+          You can clear or disable cookies and local browser storage at any time directly through your browser&rsquo;s privacy settings.
         </p>
       </section>
 
@@ -458,7 +448,7 @@ export function PrivacyPolicyPage() {
           6. EEA/UK (GDPR), California (CCPA/CPRA) &amp; Children&rsquo;s Privacy
         </h2>
         <p>
-          Visitors in the European Economic Area (EEA), the United Kingdom, and US states with privacy legislation (including California) have the right to request information about personal data collected, object to or opt out of personalized advertising cookies, and withdraw consent at any time via browser cookie controls, our Cookie Preferences banner, or Google Ads Settings.
+          Visitors in the European Economic Area (EEA), the United Kingdom, and US states with privacy legislation (including California) have the right to request information about personal data collected, object to or opt out of personalized advertising cookies, and withdraw consent at any time via browser cookie controls or Google Ads Settings.
         </p>
         <p>
           Toolixoo is a general-audience productivity website and does not knowingly collect personal information from children under 13 years of age.

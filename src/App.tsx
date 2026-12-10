@@ -6,8 +6,6 @@ import { ThemeProvider } from './lib/theme';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { SearchModal } from './components/SearchModal';
-import { CookieConsentBanner } from './components/CookieConsentBanner';
-import { NotificationPromptBanner } from './components/NotificationPromptBanner';
 import { HomePage } from './pages/HomePage';
 
 const AllToolsPage = lazy(() =>
@@ -209,8 +207,6 @@ function AppShell() {
       <Footer />
 
       <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
-      <NotificationPromptBanner />
-      <CookieConsentBanner />
     </div>
   );
 }
