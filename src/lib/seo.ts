@@ -80,6 +80,7 @@ export function useSEO(options: SEOOptions) {
         '@id': `${origin}/#organization`,
         name: SITE_CONFIG.brandName,
         url: `${origin}/`,
+        logo: `${origin}/favicon-192x192.png`,
         description: SITE_CONFIG.description,
       },
       {
