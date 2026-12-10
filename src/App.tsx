@@ -6,6 +6,7 @@ import { ThemeProvider } from './lib/theme';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { SearchModal } from './components/SearchModal';
+import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { HomePage } from './pages/HomePage';
 
 const AllToolsPage = lazy(() =>
@@ -37,6 +38,12 @@ const DisclaimerPage = lazy(() =>
 );
 const FaqPage = lazy(() =>
   import('./pages/InfoPages').then((m) => ({ default: m.FaqPage }))
+);
+const GuidesIndexPage = lazy(() =>
+  import('./pages/GuidesPage').then((m) => ({ default: m.GuidesIndexPage }))
+);
+const GuideDetailPage = lazy(() =>
+  import('./pages/GuidesPage').then((m) => ({ default: m.GuideDetailPage }))
 );
 const NotFoundPage = lazy(() =>
   import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
@@ -91,6 +98,7 @@ const RETIRED_ROUTE_REDIRECTS: Record<string, string> = {
   '/qr-generator/': '/qr-code-generator/',
   // Retired legacy routes
   '/youtube-title-generator/': '/social-media-tools/',
+  '/youtube-thumbnail-downloader/': '/social-media-tools/',
   '/internet-speed-test/': '/other-tools/',
   '/video-audio-downloaders/': '/all-tools/',
   '/youtube-video-downloader/': '/all-tools/',
@@ -148,6 +156,12 @@ function AppShell() {
     const toolSlug = TOOL_PATH_MAP.get(pathname);
     if (toolSlug) return <ToolPage slug={toolSlug} />;
 
+    if (pathname === '/guides/') return <GuidesIndexPage />;
+    if (pathname.startsWith('/guides/')) {
+      const slug = pathname.replace(/^\/guides\//, '').replace(/\/$/, '');
+      if (slug) return <GuideDetailPage slug={slug} />;
+    }
+
     switch (pathname) {
       case '/about/':
         return <AboutPage />;
@@ -194,6 +208,7 @@ function AppShell() {
       <Footer />
 
       <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
+      <CookieConsentBanner />
     </div>
   );
 }

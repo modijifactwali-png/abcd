@@ -309,9 +309,6 @@ const TOOL_COMPONENTS: Record<ToolSlug, React.LazyExoticComponent<React.Componen
   'youtube-hashtag-generator': lazy(() =>
     import('../tools/social/SocialMediaToolsA').then((m) => ({ default: m.YoutubeHashtagGeneratorTool }))
   ),
-  'youtube-thumbnail-downloader': lazy(() =>
-    import('../tools/social/SocialMediaToolsA').then((m) => ({ default: m.YoutubeThumbnailDownloaderTool }))
-  ),
   'instagram-bio-generator': lazy(() =>
     import('../tools/social/SocialMediaToolsA').then((m) => ({ default: m.InstagramBioGeneratorTool }))
   ),

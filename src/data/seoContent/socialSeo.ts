@@ -3,7 +3,6 @@ import type { ToolSeoProfile } from './types';
 export type SocialToolSlug =
   | 'youtube-description-generator'
   | 'youtube-hashtag-generator'
-  | 'youtube-thumbnail-downloader'
   | 'instagram-bio-generator'
   | 'instagram-caption-generator'
   | 'hashtag-generator'
@@ -72,38 +71,6 @@ export const SOCIAL_SEO: Record<SocialToolSlug, ToolSeoProfile> = {
         question: 'Can I pick only the specific hashtags I want before copying?',
         answer:
           'Yes. Click tags to select or deselect them and copy your final chosen set in one click.',
-      },
-    ],
-  },
-
-  'youtube-thumbnail-downloader': {
-    seoTitle: 'YouTube Thumbnail Downloader — HD 1280×720 | Toolixoo',
-    seoDescription:
-      'Preview and download public YouTube video thumbnails in MaxRes HD (1280×720), Standard (640×480), HQ, and MQ resolutions directly from any YouTube URL.',
-    whatIs:
-      'YouTube Thumbnail Downloader extracts the video ID from any standard YouTube watch link, `youtu.be` short link, or Shorts URL and previews every available thumbnail resolution—MaxRes HD (1280×720), SD (640×480), HQ (480×360), and MQ (320×180)—for quick reference or saving.',
-    whyUse:
-      'Creators archiving their own channel artwork, designers comparing thumbnail legibility at small mobile sizes, and bloggers embedding video previews can inspect and download clean thumbnails without taking blurry screenshots.',
-    faqs: [
-      {
-        question: 'Why is MaxRes HD (1280×720) unavailable on some older videos?',
-        answer:
-          'YouTube only generates `maxresdefault.jpg` when the uploader uploaded a 720p/1080p HD video or custom HD thumbnail. Older or lower-resolution uploads fall back cleanly to SD (640×480) or HQ (480×360).',
-      },
-      {
-        question: 'Which YouTube URL formats are supported?',
-        answer:
-          'Paste standard `youtube.com/watch?v=...` links, `youtu.be/...` short links, `youtube.com/shorts/...` URLs, or even a bare 11-character video ID.',
-      },
-      {
-        question: 'Is it okay to reuse someone else’s downloaded YouTube thumbnail?',
-        answer:
-          'Thumbnails are protected by the creator’s copyright. Use downloaded thumbnails for your own channel backups, authorized editorial coverage, or private design inspiration—never re-upload another creator’s artwork as your own.',
-      },
-      {
-        question: 'Does this tool download the YouTube video file itself?',
-        answer:
-          'No. It strictly previews and downloads publicly served thumbnail image files directly from YouTube’s standard `img.youtube.com` endpoints.',
       },
     ],
   },

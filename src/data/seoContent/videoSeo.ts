@@ -49,17 +49,17 @@ export const VIDEO_SEO: Record<VideoToolSlug, ToolSeoProfile> = {
     seoDescription:
       'Remove hardcoded subtitles, captions, and text overlays from videos online for free. Use Manual Box/Brush masking or AI Auto Subtitle Detection with smart inpainting and zero uploads.',
     whatIs:
-      'Video Subtitle Remover erases burned-in subtitles, captions, text tickers, and watermarks from MP4, WebM, and MOV videos right inside your browser—offering both Manual Mode (draggable boxes, freehand paint brush, eraser, and undo) and AI Multi-Frame Auto Subtitle Detection paired with Basic and Pro Smooth inpainting.',
+      'Video Subtitle Remover cleans burned-in subtitles, hardcoded captions, date stamps, and text overlays from your own MP4, WebM, and MOV videos right inside your browser—offering both Manual Mode (draggable boxes, freehand paint brush, eraser, and undo) and AI Multi-Frame Auto Subtitle Detection paired with Multi-Grid Seamless inpainting.',
     whyUse:
-      'Cropping out subtitles ruins your framing, while online watermark removers often force paid credits or upload private clips to third-party servers. Toolixoo detects subtitle bands and inpaints clean surrounding background pixels locally on your device with live preview and audio preservation.',
+      'Cropping out old subtitles ruins your video framing, while cloud editors often force paid credits or upload private clips to remote servers. Toolixoo detects subtitle bands in your recordings and inpaints clean surrounding background pixels locally on your device with live preview and audio preservation.',
     faqs: [
       {
         question: 'How does AI Auto Detect locate subtitles in a video?',
         answer:
-          'When you click Auto Detect Subtitles Now, Toolixoo scans keyframes across your video timeline locally, detects high-contrast text-stroke energy in your chosen zone (Bottom, Top + Bottom, or Full Frame), and places tight editable boxes over detected caption regions.',
+          'When you click Detect Subtitles Now, Toolixoo scans keyframes across your video timeline locally, detects high-contrast text-stroke energy in your chosen zone (Bottom, Top + Bottom, or Full Frame), and places tight editable boxes over detected caption regions.',
       },
       {
-        question: 'Can I manually paint or draw boxes over custom text or logos?',
+        question: 'Can I manually paint or draw boxes over custom captions or timestamps?',
         answer:
           'Yes. Switch to Manual Mode to draw multiple resizable boxes, paint irregular shapes with the Brush tool, refine with the Mask Eraser, or press Delete/Backspace to remove any selected box.',
       },

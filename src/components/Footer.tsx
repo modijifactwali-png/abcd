@@ -2,6 +2,7 @@ import { Link } from '../lib/router';
 import { CATEGORIES, TOOL_MAP, TOOLS, type ToolSlug } from '../data/toolsCatalog';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { BrandLogo } from './BrandLogo';
+import { openCookiePreferencesModal } from './CookieConsentBanner';
 
 const FOOTER_PRIORITY_SLUGS: ToolSlug[] = [
   'image-compressor',
@@ -86,6 +87,11 @@ export function Footer() {
             <h2 className="text-sm font-bold text-[#0F172A]">Company &amp; Legal</h2>
             <ul className="mt-3.5 space-y-2.5 text-sm text-[#64748B]">
               <li>
+                <Link to="/guides/" className="font-medium text-[#2563EB] hover:text-[#1D4ED8] transition-colors">
+                  Guides &amp; Tutorials
+                </Link>
+              </li>
+              <li>
                 <Link to="/about/" className="hover:text-[#2563EB] transition-colors">
                   About Us
                 </Link>
@@ -114,6 +120,15 @@ export function Footer() {
                 <Link to="/disclaimer/" className="hover:text-[#2563EB] transition-colors">
                   Disclaimer
                 </Link>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={openCookiePreferencesModal}
+                  className="hover:text-[#2563EB] transition-colors cursor-pointer text-left"
+                >
+                  Cookie Preferences
+                </button>
               </li>
             </ul>
           </div>

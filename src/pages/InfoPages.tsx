@@ -1,9 +1,19 @@
 import React, { useState } from 'react';
-import { CheckCircle2, AlertCircle, ChevronDown, ArrowRight } from 'lucide-react';
+import {
+  CheckCircle2,
+  AlertCircle,
+  ChevronDown,
+  ArrowRight,
+  ExternalLink,
+  ShieldCheck,
+  BookOpen,
+} from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
+import { CATEGORIES, TOOLS } from '../data/toolsCatalog';
 import { Link } from '../lib/router';
 import { useSEO } from '../lib/seo';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { openCookiePreferencesModal } from '../components/CookieConsentBanner';
 import { useToast } from '../lib/toast';
 
 function LegalShell({
@@ -64,43 +74,69 @@ export function AboutPage() {
   return (
     <LegalShell
       title="About Toolixoo"
-      subtitle="A dependable collection of 90 free browser-based utilities designed to simplify everyday digital work without registration or clutter."
+      subtitle={`An independent, privacy-first suite of ${TOOLS.length} free browser-based utilities and practical digital guides built to help students, professionals, and creators finish everyday work safely without uploads or sign-up walls.`}
       path="/about/"
-      seoTitle="About Toolixoo — Free Privacy-Conscious Online Tools"
-      seoDescription="Learn about Toolixoo, our commitment to fast browser-based tools, privacy-conscious local file processing, and free access worldwide."
+      seoTitle="About Toolixoo — Independent Privacy-First Online Tools & Guides"
+      seoDescription="Learn about Toolixoo, our browser-local engineering philosophy, editorial standards for guides and calculators, and commitment to free, private productivity tools."
     >
       <section className="space-y-3">
         <h2 className="text-xl font-bold text-[#0F172A]">Our Mission</h2>
         <p>
-          Everyday digital tasks—compressing a photo for a web form, merging two PDF receipts, calculating an exact stacked discount, formatting an API JSON response, or creating a scannable Wi-Fi QR code—should not require downloading bloated desktop utilities or creating throwaway accounts.
+          Routine digital tasks—compressing a passport photo to 100KB for an exam portal, merging PDF documents, checking SSC or UPSC negative marking scores, calculating a home loan EMI, or formatting a JSON payload—should never require installing heavy desktop apps, paying surprise fees, or uploading private documents to unknown servers.
         </p>
         <p>
-          Toolixoo brings 90 carefully engineered tools into one clean, consistent workspace. Every utility is free to open, responsive on mobile and desktop screens, and built around clear validation and predictable output.
+          Toolixoo brings {TOOLS.length} carefully engineered tools across {CATEGORIES.length} categories alongside original, plain-English how-to guides into one fast, accessible workspace. Every utility is free to open on desktop and mobile browsers, with transparent formulas and predictable output.
         </p>
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-bold text-[#0F172A]">Built for Local Browser Processing</h2>
+        <h2 className="text-xl font-bold text-[#0F172A]">Built for 100% Local Browser Processing</h2>
         <p>
-          Rather than uploading your documents and images to remote servers for conversion, Toolixoo executes core operations inside your own browser session:
+          Unlike traditional cloud converter websites that transmit your photos, PDFs, or videos to remote servers, Toolixoo executes file processing inside your own browser tab using open web standards:
         </p>
         <ul className="list-disc pl-5 space-y-1.5">
-          <li>Image compression, resizing, format conversion, and cropping run on the HTML5 Canvas API.</li>
-          <li>PDF merging and splitting use client-side <code className="font-mono text-xs">pdf-lib</code>, and PDF-to-JPG rendering uses Mozilla PDF.js locally.</li>
-          <li>Password generation uses the operating-system-backed Web Crypto API (<code className="font-mono text-xs">crypto.getRandomValues</code>).</li>
-          <li>Text counters, case converters, JSON validation, Base64, URL encoding, and unit calculators execute instantaneously in memory.</li>
+          <li>
+            <strong>Images &amp; Graphics:</strong> Compression, resizing, cropping, editing, and background removal run locally via the HTML5 Canvas API.
+          </li>
+          <li>
+            <strong>PDF Documents:</strong> Merging, splitting, compression, rotation, watermarking, and PDF-to-JPG conversion execute locally with <code className="font-mono text-xs">pdf-lib</code> and Mozilla PDF.js.
+          </li>
+          <li>
+            <strong>Video &amp; Audio:</strong> Video conversion, resolution enhancement, audio extraction, and burned-in caption cleaning run locally via WebGL, HTML5 Canvas, Web Audio API, and MediaRecorder.
+          </li>
+          <li>
+            <strong>Security &amp; Calculators:</strong> Passwords use the hardware-backed Web Crypto API (<code className="font-mono text-xs">crypto.getRandomValues</code>), and exam/financial calculators compute results transparently in browser memory.
+          </li>
         </ul>
       </section>
 
-      <section className="rounded-xl border border-slate-200 bg-white p-6">
-        <h2 className="text-lg font-bold text-[#0F172A]">Start Using Toolixoo</h2>
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold text-[#0F172A]">Editorial &amp; Accuracy Standards</h2>
+        <p>
+          Every calculator formula, exam negative-marking preset, and practical tutorial published on Toolixoo is written and reviewed for clarity and factual accuracy. When exam rules, tax slabs, or browser format standards change, we update both our tools and our accompanying{' '}
+          <Link to="/guides/" className="font-semibold text-[#2563EB] hover:underline">
+            Guides &amp; Tutorials
+          </Link>{' '}
+          promptly.
+        </p>
+        <p>
+          Toolixoo is independently operated and supported by non-intrusive advertising so all {TOOLS.length} tools remain 100% free and unlimited without paywalls or watermarks.
+        </p>
+      </section>
+
+      <section className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-6">
+        <h2 className="text-lg font-bold text-[#0F172A]">Explore Toolixoo</h2>
         <p className="mt-2 text-[#64748B]">
-          Explore all seven categories or reach out with feedback and tool suggestions.
+          Browse all {CATEGORIES.length} tool categories, read our in-depth guides, or contact our team with suggestions and bug reports.
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
           <Link to="/all-tools/" className="btn-primary">
-            Explore All 90 Tools
+            Explore All {TOOLS.length} Tools
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          <Link to="/guides/" className="btn-secondary">
+            <BookOpen className="h-4 w-4" aria-hidden="true" />
+            Read Practical Guides
           </Link>
           <Link to="/contact/" className="btn-secondary">
             Contact Us
@@ -150,10 +186,10 @@ export function ContactPage() {
   return (
     <LegalShell
       title="Contact Us"
-      subtitle="Have a bug report, accessibility suggestion, or idea for a new online tool? Reach out to the Toolixoo team."
+      subtitle="Have a bug report, exam preset update, privacy inquiry, or suggestion for a new tool or guide? Reach out directly to the Toolixoo team."
       path="/contact/"
-      seoTitle="Contact Toolixoo — Feedback & Support"
-      seoDescription="Contact the Toolixoo team with tool requests, bug reports, privacy inquiries, or general feedback."
+      seoTitle="Contact Toolixoo — Feedback, Corrections & Support"
+      seoDescription="Contact the Toolixoo team with tool requests, bug reports, editorial corrections, privacy inquiries, or general feedback."
       framed={false}
     >
       <div className="grid gap-8 md:grid-cols-12">
@@ -167,7 +203,7 @@ export function ContactPage() {
                     Message Validated &amp; Ready to Send
                   </h2>
                   <p className="mt-1 text-sm text-[#475569]">
-                    Because Toolixoo is a static privacy-first platform without backend form tracking, click below to open your email client pre-filled with your message, or email us directly at{' '}
+                    Because Toolixoo is a privacy-first browser platform without third-party form trackers, click below to open your email client pre-filled with your message, or email us directly at{' '}
                     <strong className="text-[#0F172A]">{SITE_CONFIG.contactEmail}</strong>.
                   </p>
                 </div>
@@ -248,8 +284,8 @@ export function ContactPage() {
                 >
                   <option value="Tool Feedback">Tool Feedback</option>
                   <option value="Bug Report">Bug Report</option>
-                  <option value="New Tool Request">New Tool Request</option>
-                  <option value="Privacy or Legal Inquiry">Privacy or Legal Inquiry</option>
+                  <option value="New Tool or Guide Request">New Tool or Guide Request</option>
+                  <option value="Privacy, Copyright or Legal Inquiry">Privacy, Copyright or Legal Inquiry</option>
                 </select>
               </div>
 
@@ -263,7 +299,7 @@ export function ContactPage() {
                   required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Tell us which tool you were using and how we can help..."
+                  placeholder="Tell us which tool or guide you were using and how we can help..."
                   className="input-field mt-1.5"
                 />
               </div>
@@ -279,16 +315,22 @@ export function ContactPage() {
           <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-2">
             <h2 className="text-base font-bold text-[#0F172A]">Direct Support Email</h2>
             <p className="text-xs text-[#64748B]">
-              For general support, bug reports, or legal notices:
+              For general support, bug reports, editorial feedback, or privacy/legal notices:
             </p>
-            <p className="font-mono text-sm font-semibold text-[#2563EB]">
+            <a
+              href={`mailto:${SITE_CONFIG.contactEmail}`}
+              className="inline-block font-mono text-sm font-semibold text-[#2563EB] hover:underline"
+            >
               {SITE_CONFIG.contactEmail}
+            </a>
+            <p className="text-[11px] text-[#64748B]">
+              Typical response window: 1–2 business days.
             </p>
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-2">
             <h2 className="text-base font-bold text-[#0F172A]">Before Reporting a File Issue</h2>
             <p className="text-xs leading-relaxed text-[#64748B]">
-              Please do not attach confidential PDFs or private passwords to support emails. Instead, mention your browser version, file format, and the exact error message displayed.
+              Please do not attach confidential PDFs, ID photos, or private passwords to support emails. Instead, mention your browser version, file format, approximate size, and the exact message displayed.
             </p>
           </div>
         </aside>
@@ -301,52 +343,143 @@ export function PrivacyPolicyPage() {
   return (
     <LegalShell
       title="Privacy Policy"
-      subtitle="Clear, plain-language explanation of how Toolixoo handles files, inputs, cookies, and optional future advertising or analytics."
+      subtitle="Transparent, plain-language explanation of how Toolixoo handles local file processing, browser storage, cookies, Google AdSense advertising, and your privacy rights."
       path="/privacy-policy/"
       seoTitle="Privacy Policy — Toolixoo"
-      seoDescription="Read the Toolixoo Privacy Policy explaining our client-side file processing, zero document storage, and transparent handling of analytics and advertising."
+      seoDescription="Read the Toolixoo Privacy Policy detailing 100% browser-local file processing, cookies, Google AdSense advertising disclosures, opt-out links, and GDPR/CCPA rights."
     >
-      <p className="text-xs text-[#64748B]">Last updated: {new Date().getFullYear()}</p>
+      <p className="text-xs text-[#64748B]">
+        Effective &amp; Last Updated: {new Date().getFullYear()} · Applies to{' '}
+        <span className="font-mono">{SITE_CONFIG.productionUrl}</span>
+      </p>
 
       <section className="space-y-2.5">
         <h2 className="text-xl font-bold text-[#0F172A]">1. Local In-Browser File Processing</h2>
         <p>
-          All 90 tools on Toolixoo—including Image Compressor, Image Resizer, Image Converter, Image Cropper, PDF Merger, PDF Splitter, PDF to JPG, Word Counter, Case Converter, Text Repeater, JSON Formatter, Base64 Encoder/Decoder, QR Code Generator, Password Generator, Unit Converter, Color Picker, URL Encoder/Decoder, and Calculators—process your files and text inputs locally inside your web browser.
+          All {TOOLS.length} tools across our {CATEGORIES.length} categories—including Image Compressor, Image Editor, Background Remover, PDF Merger, PDF Splitter, PDF Compressor, Video Converter, Video Upscaler, Negative Marking Calculator, Loan EMI Calculator, JSON Formatter, Password Generator, and QR Code Generator—execute locally inside your web browser.
         </p>
         <p>
-          Toolixoo does not upload your uploaded images, PDF documents, text drafts, JSON payloads, or generated passwords to our servers, nor do we permanently store copies of your user files.
+          Toolixoo does <strong>not</strong> upload your selected images, videos, PDF documents, text drafts, exam scores, or generated passwords to our servers, nor do we inspect, copy, or permanently store any user files. When you close or refresh your browser tab, processed file data is cleared from browser memory.
         </p>
       </section>
 
       <section className="space-y-2.5">
         <h2 className="text-xl font-bold text-[#0F172A]">2. Information We Do Not Collect</h2>
         <p>
-          Because Toolixoo requires no user accounts or sign-ins, we do not collect account passwords, payment card details, or personal document archives.
+          Toolixoo requires no user registration, login, or payment subscription. Accordingly, we do not collect account passwords, government ID numbers, payment card details, or personal document archives. If you voluntarily contact us by email, we use your email address solely to respond to your inquiry.
         </p>
       </section>
 
       <section className="space-y-2.5">
-        <h2 className="text-xl font-bold text-[#0F172A]">3. Standard Hosting Logs &amp; Optional Analytics</h2>
+        <h2 className="text-xl font-bold text-[#0F172A]">3. Cookies &amp; Local Browser Storage</h2>
         <p>
-          Like standard websites, our web hosting provider may record basic server access metadata (such as IP address, browser user-agent, requested URL, and timestamp) strictly to deliver pages reliably and defend against abuse. If optional analytics (such as Google Analytics 4) are enabled by the site operator in the future, this policy and applicable consent notices will be updated accordingly.
+          Toolixoo uses lightweight browser storage (<code className="font-mono text-xs">localStorage</code>) strictly on your device to remember:
+        </p>
+        <ul className="list-disc pl-5 space-y-1">
+          <li>Your chosen Light or Dark theme preference (<code className="font-mono text-xs">toolixoo_theme</code>).</li>
+          <li>Your recently opened tools list on the current device (which you can clear with one click on the homepage).</li>
+          <li>Your Cookie &amp; Privacy Notice preference (<code className="font-mono text-xs">toolixoo_cookie_consent_v1</code>).</li>
+        </ul>
+        <p>
+          You can update your cookie choice at any time:{' '}
+          <button
+            type="button"
+            onClick={openCookiePreferencesModal}
+            className="font-semibold text-[#2563EB] hover:underline cursor-pointer"
+          >
+            Manage Cookie Preferences
+          </button>
+          .
         </p>
       </section>
 
       <section className="space-y-2.5">
-        <h2 className="text-xl font-bold text-[#0F172A]">4. Advertising &amp; Third-Party Services</h2>
+        <h2 className="text-xl font-bold text-[#0F172A]">
+          4. Google AdSense &amp; Third-Party Advertising Cookies
+        </h2>
         <p>
-          Toolixoo is designed to remain free to use and may display clearly labeled third-party advertisements (such as Google AdSense) if approved and configured by the site operator. Where applicable in jurisdictions such as the EEA, UK, or US states with privacy laws, users will be presented with appropriate consent choices before personalized advertising cookies are used.
+          To keep all {TOOLS.length} utilities and educational guides completely free for everyone, Toolixoo uses <strong>Google AdSense</strong> and may work with Google-certified third-party advertising vendors to display advertisements.
+        </p>
+        <ul className="list-disc pl-5 space-y-1.5">
+          <li>
+            <strong>Third-party vendors, including Google, use cookies</strong> to serve ads based on a visitor&rsquo;s prior visits to Toolixoo or other websites on the Internet.
+          </li>
+          <li>
+            Google&rsquo;s use of advertising cookies (including the Google AdSense / DoubleClick cookie) enables Google and its partners to serve ads to users based on their visit to Toolixoo and/or other sites across the web.
+          </li>
+          <li>
+            <strong>How to Opt Out of Personalized Advertising:</strong> You may opt out of personalized advertising at any time by visiting{' '}
+            <a
+              href="https://adssettings.google.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-0.5 font-semibold text-[#2563EB] hover:underline"
+            >
+              Google Ads Settings
+              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+            </a>
+            . Alternatively, you can opt out of a third-party vendor&rsquo;s use of cookies for personalized advertising by visiting{' '}
+            <a
+              href="https://optout.aboutads.info/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-0.5 font-semibold text-[#2563EB] hover:underline"
+            >
+              www.aboutads.info
+              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+            </a>
+            .
+          </li>
+          <li>
+            To learn more about how Google collects and processes data on partner websites, please review{' '}
+            <a
+              href="https://policies.google.com/technologies/partner-sites"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-0.5 font-semibold text-[#2563EB] hover:underline"
+            >
+              How Google uses data when you use our partners&rsquo; sites or apps
+              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+            </a>
+            .
+          </li>
+        </ul>
+      </section>
+
+      <section className="space-y-2.5">
+        <h2 className="text-xl font-bold text-[#0F172A]">5. Standard Web Server Logs</h2>
+        <p>
+          Like all websites, our web hosting infrastructure may automatically record basic non-file server access logs (such as IP address, browser type, referring URL, requested page path, and timestamp) strictly to deliver web pages reliably, diagnose technical errors, and prevent automated abuse.
         </p>
       </section>
 
       <section className="space-y-2.5">
-        <h2 className="text-xl font-bold text-[#0F172A]">5. Contact</h2>
+        <h2 className="text-xl font-bold text-[#0F172A]">
+          6. EEA/UK (GDPR), California (CCPA/CPRA) &amp; Children&rsquo;s Privacy
+        </h2>
         <p>
-          If you have any questions about this Privacy Policy, please contact us via our{' '}
+          Visitors in the European Economic Area (EEA), the United Kingdom, and US states with privacy legislation (including California) have the right to request information about personal data collected, object to or opt out of personalized advertising cookies, and withdraw consent at any time via browser cookie controls, our Cookie Preferences banner, or Google Ads Settings.
+        </p>
+        <p>
+          Toolixoo is a general-audience productivity website and does not knowingly collect personal information from children under 13 years of age.
+        </p>
+      </section>
+
+      <section className="space-y-2.5">
+        <h2 className="text-xl font-bold text-[#0F172A]">7. Contact Us About Privacy</h2>
+        <p>
+          If you have any questions or privacy requests regarding this policy, please contact us via our{' '}
           <Link to="/contact/" className="font-semibold text-[#2563EB] hover:underline">
             Contact page
           </Link>{' '}
-          or at <span className="font-mono text-xs">{SITE_CONFIG.contactEmail}</span>.
+          or by email at{' '}
+          <a
+            href={`mailto:${SITE_CONFIG.contactEmail}`}
+            className="font-mono text-xs font-semibold text-[#2563EB] hover:underline"
+          >
+            {SITE_CONFIG.contactEmail}
+          </a>
+          .
         </p>
       </section>
     </LegalShell>
@@ -357,45 +490,52 @@ export function TermsPage() {
   return (
     <LegalShell
       title="Terms of Service"
-      subtitle="Terms governing your access to and use of the Toolixoo website and browser-based online tools."
+      subtitle="Clear terms governing your access to and use of the Toolixoo website, browser-based online tools, and published guides."
       path="/terms/"
       seoTitle="Terms of Service — Toolixoo"
-      seoDescription="Review the Toolixoo Terms of Service covering acceptable use, intellectual property, and service availability."
+      seoDescription="Review the Toolixoo Terms of Service covering acceptable use, authorized media processing, intellectual property, and service availability."
     >
       <p className="text-xs text-[#64748B]">Last updated: {new Date().getFullYear()}</p>
 
       <section className="space-y-2.5">
         <h2 className="text-xl font-bold text-[#0F172A]">1. Acceptance of Terms</h2>
         <p>
-          By accessing or using Toolixoo, you agree to these Terms of Service and our Privacy Policy. If you do not agree, please discontinue use of the website.
+          By accessing or using Toolixoo (<span className="font-mono text-xs">{SITE_CONFIG.productionUrl}</span>), you agree to these Terms of Service and our{' '}
+          <Link to="/privacy-policy/" className="font-semibold text-[#2563EB] hover:underline">
+            Privacy Policy
+          </Link>
+          . If you do not agree with these terms, please discontinue use of the website.
         </p>
       </section>
 
       <section className="space-y-2.5">
         <h2 className="text-xl font-bold text-[#0F172A]">2. Free Use &amp; Acceptable Conduct</h2>
         <p>
-          Toolixoo provides free online utilities for personal, educational, and commercial productivity. You agree not to abuse, disrupt, scrape excessively, or attempt to compromise the security or availability of the platform.
+          Toolixoo provides free online utilities and educational articles for lawful personal, academic, and commercial productivity. You agree not to disrupt, overload, scrape excessively, or attempt to compromise the security or availability of the platform.
         </p>
       </section>
 
       <section className="space-y-2.5">
-        <h2 className="text-xl font-bold text-[#0F172A]">3. User Files &amp; Responsibility</h2>
+        <h2 className="text-xl font-bold text-[#0F172A]">3. Authorized User Files &amp; Intellectual Property</h2>
         <p>
-          You retain full ownership and responsibility for any images, PDFs, text, or data you process using Toolixoo tools. Always keep backup copies of important original files before modifying or converting them.
+          You retain full ownership and legal responsibility for any images, videos, PDFs, text, or data you process using Toolixoo tools. You agree to process only files and media that you own or have explicit legal permission to edit, convert, unlock, or modify. Always keep backup copies of important original files before converting or editing them.
+        </p>
+        <p>
+          All original Toolixoo website code, interface design, and editorial guides are the intellectual property of Toolixoo and may not be republished verbatim without permission.
         </p>
       </section>
 
       <section className="space-y-2.5">
         <h2 className="text-xl font-bold text-[#0F172A]">4. No Warranty</h2>
         <p>
-          Toolixoo is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo; without warranties of any kind, whether express or implied. While we engineer every calculator and converter for accuracy, you should independently verify outputs used for legal, medical, financial, or safety-critical decisions.
+          Toolixoo is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo; without warranties of any kind, whether express or implied. While we carefully test every calculator, converter, and guide for accuracy, you should independently verify outputs used for official exam applications, tax filings, legal filings, financial commitments, or medical decisions.
         </p>
       </section>
 
       <section className="space-y-2.5">
         <h2 className="text-xl font-bold text-[#0F172A]">5. Changes to Terms</h2>
         <p>
-          We may update these Terms periodically to reflect new tools or legal requirements. Continued use of Toolixoo after changes are posted constitutes acceptance of the revised Terms.
+          We may update these Terms periodically to reflect new utilities, policy requirements, or legal updates. Continued use of Toolixoo after updates are published constitutes acceptance of the revised Terms.
         </p>
       </section>
     </LegalShell>
@@ -406,22 +546,29 @@ export function DisclaimerPage() {
   return (
     <LegalShell
       title="Disclaimer"
-      subtitle="Important notices regarding informational accuracy, tool output verification, and external links on Toolixoo."
+      subtitle="Important notices regarding informational accuracy, calculator outputs, browser processing, and third-party advertising on Toolixoo."
       path="/disclaimer/"
       seoTitle="Disclaimer — Toolixoo"
-      seoDescription="Read the Toolixoo Disclaimer covering general utility accuracy, calculations, and third-party notices."
+      seoDescription="Read the Toolixoo Disclaimer covering calculator accuracy, exam marking scheme verification, browser file processing, and third-party notices."
     >
       <section className="space-y-2.5">
-        <h2 className="text-xl font-bold text-[#0F172A]">General Utility Notice</h2>
+        <h2 className="text-xl font-bold text-[#0F172A]">General Informational &amp; Calculator Notice</h2>
         <p>
-          All calculators, unit converters, file utilities, and explanatory guides on Toolixoo are provided for general informational and everyday productivity purposes. They do not constitute financial, tax, legal, accounting, or professional engineering advice.
+          All calculators (including Negative Marking, Loan EMI, SIP, GST, Salary, and Tax calculators), unit converters, file utilities, and editorial guides on Toolixoo are provided for general educational and everyday productivity purposes. They do not constitute official financial, tax, legal, accounting, or exam-authority advice. Always cross-check official exam notifications (SSC, UPSC, RRB, NTA, IBPS) or bank loan sanction documents before making final decisions.
         </p>
       </section>
 
       <section className="space-y-2.5">
-        <h2 className="text-xl font-bold text-[#0F172A]">Verification of Outputs</h2>
+        <h2 className="text-xl font-bold text-[#0F172A]">Verification of Processed Files</h2>
         <p>
-          Browser-based file processing depends on your device hardware, browser version, and input file structure. Please inspect downloaded images, merged or split PDFs, QR codes, and calculation figures before publishing, printing, or submitting them officially.
+          Browser-based file processing depends on your device hardware, browser codec support, and input file structure. Always inspect downloaded images, merged or compressed PDFs, exported videos, and generated QR codes before submitting them to official portals or printing them.
+        </p>
+      </section>
+
+      <section className="space-y-2.5">
+        <h2 className="text-xl font-bold text-[#0F172A]">Third-Party Advertisements &amp; External Links</h2>
+        <p>
+          Toolixoo may display advertisements served by Google AdSense and link to external reference documentation (such as Google Ads Settings). Toolixoo does not control or endorse the products, services, or privacy practices of external advertisers or third-party websites.
         </p>
       </section>
 
@@ -438,23 +585,22 @@ export function DisclaimerPage() {
 const GENERAL_FAQS = [
   {
     question: 'Do I need to create an account or pay to use Toolixoo?',
-    answer:
-      'No. All 90 tools on Toolixoo are free to access immediately with no registration, credit card, or software download.',
+    answer: `No. All ${TOOLS.length} tools and guides on Toolixoo are completely free to access immediately with no registration, credit card, trial limits, or software download.`,
   },
   {
-    question: 'Where are my uploaded images and PDFs processed?',
+    question: 'Where are my uploaded images, videos, and PDFs processed?',
     answer:
-      'Directly inside your web browser. Toolixoo uses HTML5 Canvas, pdf-lib, PDF.js, and client-side JavaScript so your files never leave your device.',
+      'Directly inside your web browser. Toolixoo uses HTML5 Canvas, WebGL, MediaRecorder, pdf-lib, PDF.js, and client-side JavaScript so your files never leave your device.',
   },
   {
-    question: 'Why are there file size limits on Image and PDF tools?',
+    question: 'Why are there file size recommendations on Image and PDF tools?',
     answer:
-      'Because processing runs inside your browser memory, reasonable per-file limits (25 MB for images, 50 MB for PDFs) help prevent slowdowns or tab crashes on mobile devices and laptops.',
+      'Because processing runs locally inside your browser memory, keeping individual images under 25 MB and PDFs under 50 MB ensures fast processing without slowing down mobile devices or laptops.',
   },
   {
-    question: 'Are QR codes generated on Toolixoo static or dynamic?',
+    question: 'How does Toolixoo stay 100% free without paywalls?',
     answer:
-      'They are 100% static QR codes encoding your exact text, URL, Wi-Fi details, or vCard directly into the pattern. They never expire and do not pass through tracking redirects.',
+      'Because files run locally on your own browser rather than expensive cloud conversion servers, our hosting costs stay low and are supported by non-intrusive Google AdSense advertising.',
   },
   {
     question: 'How secure is the Password Generator?',
@@ -474,7 +620,7 @@ export function FaqPage() {
   return (
     <LegalShell
       title="Frequently Asked Questions"
-      subtitle="Answers to common questions about Toolixoo privacy, browser processing, file limits, and free access."
+      subtitle="Clear answers to common questions about Toolixoo privacy, local browser processing, supported formats, and free access."
       path="/faq/"
       seoTitle="Frequently Asked Questions — Toolixoo"
       seoDescription="Find answers to common questions about Toolixoo free online tools, privacy-first browser processing, supported file formats, and security."
@@ -516,15 +662,23 @@ export function FaqPage() {
       </div>
 
       <div className="rounded-xl border border-slate-200 bg-white p-6 flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h2 className="text-base font-bold text-[#0F172A]">Still have a question?</h2>
-          <p className="mt-1 text-xs text-[#64748B]">
-            Send us a note on our contact page and we will be glad to help.
-          </p>
+        <div className="flex items-start gap-3">
+          <ShieldCheck className="mt-0.5 h-5 w-5 text-[#16A34A] shrink-0" aria-hidden="true" />
+          <div>
+            <h2 className="text-base font-bold text-[#0F172A]">Still have a question?</h2>
+            <p className="mt-1 text-xs text-[#64748B]">
+              Browse our in-depth Guides or send us a note on our contact page.
+            </p>
+          </div>
         </div>
-        <Link to="/contact/" className="btn-primary">
-          Contact Support
-        </Link>
+        <div className="flex flex-wrap gap-2.5">
+          <Link to="/guides/" className="btn-secondary">
+            Read Guides
+          </Link>
+          <Link to="/contact/" className="btn-primary">
+            Contact Support
+          </Link>
+        </div>
       </div>
     </LegalShell>
   );

@@ -105,7 +105,6 @@ export type ToolSlug =
   | 'roman-numeral-converter'
   | 'youtube-description-generator'
   | 'youtube-hashtag-generator'
-  | 'youtube-thumbnail-downloader'
   | 'instagram-bio-generator'
   | 'instagram-caption-generator'
   | 'hashtag-generator'
@@ -209,12 +208,12 @@ export const CATEGORIES: CategoryMeta[] = [
     id: 'social-media-tools',
     name: 'Social Media Tools',
     path: '/social-media-tools/',
-    shortDescription: 'Build YouTube descriptions, hashtags, thumbnails, Instagram bios, captions, and creator analytics.',
+    shortDescription: 'Build YouTube descriptions, hashtags, Instagram bios, captions, character checks, and creator analytics.',
     longDescription:
-      'Creator-ready utilities for YouTube, Instagram, TikTok, LinkedIn, and X—including thumbnail previews, bio and caption builders, multi-platform character counters, RPM estimators, and engagement calculators.',
+      'Creator-ready utilities for YouTube, Instagram, TikTok, LinkedIn, and X—including description formatters, bio and caption builders, multi-platform character counters, RPM estimators, and engagement calculators.',
     seoTitle: 'Social Media Tools — Creator & Growth Utilities | Toolixoo',
     seoDescription:
-      'Use free browser utilities for YouTube descriptions, HD thumbnails, Instagram bios and captions, character limits, RPM, and engagement rates.',
+      'Use free browser utilities for YouTube descriptions, hashtags, Instagram bios and captions, character limits, RPM, and engagement rates.',
     iconName: 'Share2',
   },
   {

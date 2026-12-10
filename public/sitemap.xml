@@ -73,7 +73,6 @@
   <!-- Social Media Tools -->
   <url><loc>https://toolixoo.com/youtube-description-generator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://toolixoo.com/youtube-hashtag-generator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://toolixoo.com/youtube-thumbnail-downloader/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://toolixoo.com/instagram-bio-generator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://toolixoo.com/instagram-caption-generator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://toolixoo.com/hashtag-generator/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
@@ -130,6 +129,19 @@
   <url><loc>https://toolixoo.com/regex-tester/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://toolixoo.com/jwt-decoder/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://toolixoo.com/html-preview-editor/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+
+  <!-- Editorial Guides & Tutorials -->
+  <url><loc>https://toolixoo.com/guides/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://toolixoo.com/guides/ssc-negative-marking-calculation-guide/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://toolixoo.com/guides/compress-image-to-100kb-for-government-forms/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://toolixoo.com/guides/merge-and-compress-pdf-documents-securely/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://toolixoo.com/guides/how-browser-local-file-processing-protects-privacy/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://toolixoo.com/guides/home-loan-emi-calculation-and-prepayment-guide/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://toolixoo.com/guides/video-formats-explained-mp4-webm-mov-mkv/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://toolixoo.com/guides/clean-subtitles-and-upscale-video-quality-guide/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://toolixoo.com/guides/json-formatting-validation-and-debugging-guide/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://toolixoo.com/guides/create-strong-passwords-and-safe-qr-codes/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://toolixoo.com/guides/gst-and-percentage-calculations-for-small-business/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 
   <!-- Company & Legal Pages -->
   <url><loc>https://toolixoo.com/about/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>

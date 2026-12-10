@@ -718,7 +718,7 @@ export function VideoSubtitleRemoverTool() {
       {!source ? (
         <FileDropzone
           accept="video/mp4,video/webm,video/quicktime,video/ogg,.mp4,.webm,.mov,.m4v,.ogg"
-          label="Drop a video to remove hardcoded subtitles, captions, or watermarks"
+          label="Drop a video to remove hardcoded subtitles, captions, or date stamps"
           hint="100% Free & Unlimited · Real-Time 30 FPS Live Preview · Manual Box/Brush + AI Auto Detect · Private Browser Processing"
           onFiles={handleFiles}
         />

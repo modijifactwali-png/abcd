@@ -1,4 +1,5 @@
 import { ArrowLeft, Search } from 'lucide-react';
+import { TOOLS } from '../data/toolsCatalog';
 import { Link } from '../lib/router';
 import { useSEO } from '../lib/seo';
 
@@ -17,7 +18,7 @@ export function NotFoundPage({ onOpenSearch }: { onOpenSearch: () => void }) {
         Page Not Found
       </h1>
       <p className="mt-3 text-sm leading-relaxed text-[#64748B]">
-        The tool or page URL you entered does not exist or may have moved. Browse all 90 tools or search directly below.
+        The tool or page URL you entered does not exist or may have moved. Browse all {TOOLS.length} tools or search directly below.
       </p>
       <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
         <Link to="/" className="btn-primary">

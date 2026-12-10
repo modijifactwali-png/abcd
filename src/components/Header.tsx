@@ -16,6 +16,7 @@ const NAV_LINKS = [
   { label: 'PDF Tools', path: '/pdf-tools/' },
   { label: 'Video Tools', path: '/video-tools/' },
   { label: 'Calculators', path: '/calculators/' },
+  { label: 'Guides', path: '/guides/' },
 ];
 
 export function Header({ onOpenSearch }: HeaderProps) {
@@ -56,7 +57,10 @@ export function Header({ onOpenSearch }: HeaderProps) {
           className="hidden lg:flex items-center gap-7"
         >
           {NAV_LINKS.map((item) => {
-            const isActive = pathname === item.path;
+            const isActive =
+              item.path === '/guides/'
+                ? pathname.startsWith('/guides/')
+                : pathname === item.path;
             return (
               <Link
                 key={item.path}
@@ -117,7 +121,10 @@ export function Header({ onOpenSearch }: HeaderProps) {
         >
           <ul className="space-y-1">
             {NAV_LINKS.map((item) => {
-              const isActive = pathname === item.path;
+              const isActive =
+                item.path === '/guides/'
+                  ? pathname.startsWith('/guides/')
+                  : pathname === item.path;
               return (
                 <li key={item.path}>
                   <Link

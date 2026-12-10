@@ -21,6 +21,7 @@ import {
   type CategoryId,
   type ToolSlug,
 } from '../data/toolsCatalog';
+import { GUIDES } from '../data/guidesData';
 import { Link, useRouter } from '../lib/router';
 import { useSEO } from '../lib/seo';
 import { useRecentToolSlugs, useShortcutHint } from '../lib/platform';
@@ -86,10 +87,10 @@ const ALL_CATEGORY_CARDS: PriorityGroup[] = [
   {
     categoryId: 'social-media-tools',
     headline: 'Social Media Tools',
-    summary: 'Download HD YouTube thumbnails, draft descriptions, polish Instagram bios and captions, and organize hashtags quickly.',
+    summary: 'Draft YouTube descriptions and hashtags, estimate creator RPM, polish Instagram bios and captions, and check platform character limits.',
     featuredSlugs: [
-      'youtube-thumbnail-downloader',
       'youtube-description-generator',
+      'youtube-rpm-calculator',
       'instagram-bio-generator',
       'instagram-caption-generator',
       'hashtag-generator',
@@ -904,6 +905,63 @@ export function HomePage() {
               </li>
             ))}
           </ol>
+        </section>
+
+        {/* PRACTICAL GUIDES & TUTORIALS (ORIGINAL EDITORIAL LIBRARY) */}
+        <section aria-labelledby="featured-guides-heading" className="border-t border-slate-200 py-14">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-xs font-semibold text-[#2563EB]">
+                Editorial Guides &amp; Tutorials
+              </p>
+              <h2
+                id="featured-guides-heading"
+                className="mt-1 text-2xl font-bold tracking-tight text-[#0F172A]"
+              >
+                Practical How-To Guides
+              </h2>
+              <p className="mt-1.5 max-w-2xl text-sm text-[#64748B]">
+                Original, plain-English guides covering SSC &amp; competitive exam negative marking, 100KB form photo rules, private PDF workflows, loan EMI math, and video formats.
+              </p>
+            </div>
+            <Link
+              to="/guides/"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] whitespace-nowrap shrink-0"
+            >
+              Read all {GUIDES.length} guides
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {GUIDES.slice(0, 6).map((guide) => (
+              <article
+                key={guide.slug}
+                className="surface-card-interactive group flex flex-col rounded-xl p-5"
+              >
+                <div className="flex items-center justify-between gap-2 text-[11px] text-[#64748B]">
+                  <span className="font-semibold text-[#2563EB]">{guide.category}</span>
+                  <span className="font-mono tabular-nums">{guide.readMinutes} min read</span>
+                </div>
+                <h3 className="mt-2.5 text-sm font-bold leading-snug text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
+                  <Link to={guide.path}>{guide.title}</Link>
+                </h3>
+                <p className="mt-2 flex-1 text-xs leading-relaxed text-[#64748B]">
+                  {guide.excerpt}
+                </p>
+                <Link
+                  to={guide.path}
+                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB]"
+                >
+                  Read Guide
+                  <ArrowRight
+                    className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </article>
+            ))}
+          </div>
         </section>
 
         {/* Reserved safe AdSense slot inside homepage content area */}

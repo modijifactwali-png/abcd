@@ -18,6 +18,14 @@ export interface SEOOptions {
     category: string;
     features?: string[];
   };
+  articleSchema?: {
+    headline: string;
+    description: string;
+    datePublished: string;
+    dateModified: string;
+    authorName: string;
+    section: string;
+  };
   faqs?: Array<{ question: string; answer: string }>;
 }
 
@@ -53,7 +61,7 @@ export function useSEO(options: SEOOptions) {
     setCanonical(canonicalUrl);
 
     // OpenGraph metadata
-    setMeta('property', 'og:type', 'website');
+    setMeta('property', 'og:type', options.articleSchema ? 'article' : 'website');
     setMeta('property', 'og:locale', 'en_US');
     setMeta('property', 'og:site_name', SITE_CONFIG.brandName);
     setMeta('property', 'og:title', options.title);
@@ -127,6 +135,29 @@ export function useSEO(options: SEOOptions) {
       graph.push(appSchema);
     }
 
+    if (options.articleSchema) {
+      graph.push({
+        '@type': 'Article',
+        headline: options.articleSchema.headline,
+        description: options.articleSchema.description,
+        datePublished: options.articleSchema.datePublished,
+        dateModified: options.articleSchema.dateModified,
+        articleSection: options.articleSchema.section,
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': canonicalUrl,
+        },
+        author: {
+          '@type': 'Organization',
+          name: options.articleSchema.authorName,
+          url: `${origin}/about/`,
+        },
+        publisher: {
+          '@id': `${origin}/#organization`,
+        },
+      });
+    }
+
     if (options.faqs && options.faqs.length > 0) {
       graph.push({
         '@type': 'FAQPage',
@@ -160,6 +191,7 @@ export function useSEO(options: SEOOptions) {
     options.noindex,
     options.breadcrumbs,
     options.toolSchema,
+    options.articleSchema,
     options.faqs,
   ]);
 }
