@@ -1,6 +1,4 @@
 import { useEffect, useState } from 'react';
-import * as pdfjsLib from 'pdfjs-dist';
-import pdfjsWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import JSZip from 'jszip';
 import {
   FileImage,
@@ -13,9 +11,8 @@ import {
 } from 'lucide-react';
 import { FileDropzone } from '../../components/FileDropzone';
 import { MAX_PDF_BYTES, downloadBlob, formatBytes, sanitizeBaseName } from '../../lib/fileUtils';
+import { pdfjsLib } from '../../lib/pdfjsSetup';
 import { useToast } from '../../lib/toast';
-
-pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorkerUrl;
 
 interface RenderedPage {
   pageNumber: number;

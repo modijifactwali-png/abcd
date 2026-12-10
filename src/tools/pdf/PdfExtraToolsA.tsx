@@ -1,7 +1,5 @@
 import { useState } from 'react';
 import { PDFDocument, degrees } from 'pdf-lib';
-import * as pdfjsLib from 'pdfjs-dist';
-import pdfjsWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import {
   Download,
   RotateCcw,
@@ -10,6 +8,7 @@ import {
   Loader2,
   ArrowUp,
   ArrowDown,
+  ArrowRight,
   Trash2,
   Check,
   Minimize2,
@@ -17,9 +16,8 @@ import {
 } from 'lucide-react';
 import { FileDropzone } from '../../components/FileDropzone';
 import { MAX_PDF_BYTES, downloadBlob, formatBytes, sanitizeBaseName } from '../../lib/fileUtils';
+import { pdfjsLib } from '../../lib/pdfjsSetup';
 import { useToast } from '../../lib/toast';
-
-pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorkerUrl;
 
 /* ============================================================================
  * 1. PDF COMPRESSOR
@@ -35,6 +33,7 @@ export function PdfCompressorTool() {
   const [level, setLevel] = useState<CompressLevel>('balanced');
   const [processing, setProcessing] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [currentPage, setCurrentPage] = useState(0);
   const [resultBlob, setResultBlob] = useState<Blob | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -43,6 +42,8 @@ export function PdfCompressorTool() {
     if (!picked) return;
     setError(null);
     setResultBlob(null);
+    setProgress(0);
+    setCurrentPage(0);
     if (picked.type !== 'application/pdf' && !picked.name.toLowerCase().endsWith('.pdf')) {
       setError('Please select a valid PDF file.');
       return;
@@ -66,7 +67,8 @@ export function PdfCompressorTool() {
     if (!file || !bytes) return;
     setError(null);
     setProcessing(true);
-    setProgress(5);
+    setProgress(4);
+    setCurrentPage(0);
     setResultBlob(null);
 
     try {
@@ -76,28 +78,29 @@ export function PdfCompressorTool() {
         setProgress(100);
         const blob = new Blob([saved.buffer as ArrayBuffer], { type: 'application/pdf' });
         setResultBlob(blob);
-        showToast(`Optimized PDF (${formatBytes(blob.size)})`);
+        showToast(`Optimized PDF (${formatBytes(file.size)} → ${formatBytes(blob.size)})`);
       } else {
         if (pageCount > 999) {
           setError('Raster compression supports up to 999 pages per batch. Use Light (Lossless) for longer PDFs.');
           setProcessing(false);
           return;
         }
-        const scale = level === 'balanced' ? 1.3 : 1.0;
-        const quality = level === 'balanced' ? 0.68 : 0.45;
+        const scale = level === 'balanced' ? 1.25 : 0.95;
+        const quality = level === 'balanced' ? 0.65 : 0.42;
         const loadingTask = pdfjsLib.getDocument({ data: bytes.slice() });
         const pdfDoc = await loadingTask.promise;
         const outDoc = await PDFDocument.create();
 
         for (let p = 1; p <= pdfDoc.numPages; p++) {
-          setProgress(Math.round((p / pdfDoc.numPages) * 95));
+          setCurrentPage(p);
+          setProgress(Math.round((p / pdfDoc.numPages) * 94));
           const page = await pdfDoc.getPage(p);
           const origVp = page.getViewport({ scale: 1 });
           const renderVp = page.getViewport({ scale });
 
           const canvas = document.createElement('canvas');
-          canvas.width = Math.round(renderVp.width);
-          canvas.height = Math.round(renderVp.height);
+          canvas.width = Math.max(1, Math.round(renderVp.width));
+          canvas.height = Math.max(1, Math.round(renderVp.height));
           const ctx = canvas.getContext('2d');
           if (!ctx) throw new Error('Canvas unavailable.');
           ctx.fillStyle = '#FFFFFF';
@@ -124,10 +127,23 @@ export function PdfCompressorTool() {
 
         await loadingTask.destroy();
         const saved = await outDoc.save({ useObjectStreams: true });
+        let finalBlob = new Blob([saved.buffer as ArrayBuffer], { type: 'application/pdf' });
+
+        // If rasterized PDF ended up larger than original (e.g. pure text PDF), check lossless and pick smaller
+        if (finalBlob.size >= file.size) {
+          const losslessDoc = await PDFDocument.load(bytes);
+          const losslessSaved = await losslessDoc.save({ useObjectStreams: true });
+          const losslessBlob = new Blob([losslessSaved.buffer as ArrayBuffer], {
+            type: 'application/pdf',
+          });
+          if (losslessBlob.size < finalBlob.size) {
+            finalBlob = losslessBlob;
+          }
+        }
+
         setProgress(100);
-        const blob = new Blob([saved.buffer as ArrayBuffer], { type: 'application/pdf' });
-        setResultBlob(blob);
-        showToast(`Compressed PDF (${formatBytes(blob.size)})`);
+        setResultBlob(finalBlob);
+        showToast(`Compressed PDF (${formatBytes(file.size)} → ${formatBytes(finalBlob.size)})`);
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'PDF compression failed.');
@@ -136,8 +152,12 @@ export function PdfCompressorTool() {
     }
   };
 
-  const savingsPct =
-    file && resultBlob ? ((file.size - resultBlob.size) / file.size) * 100 : 0;
+  const savedBytes = file && resultBlob ? file.size - resultBlob.size : 0;
+  const savingsPct = file && resultBlob && file.size > 0 ? (savedBytes / file.size) * 100 : 0;
+  const afterBarWidth =
+    file && resultBlob && file.size > 0
+      ? Math.max(4, Math.min(100, (resultBlob.size / file.size) * 100))
+      : 0;
 
   return (
     <div className="space-y-6">
@@ -157,23 +177,144 @@ export function PdfCompressorTool() {
         />
       ) : (
         <div className="space-y-5">
+          {/* File Header */}
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-xs">
-            <span>
+            <span className="truncate">
               <strong className="text-[#0F172A]">{file.name}</strong> · {pageCount} pages ·{' '}
-              <span className="font-mono tabular-nums">{formatBytes(file.size)}</span>
+              <span className="font-mono font-semibold text-[#0F172A] tabular-nums">
+                {formatBytes(file.size)}
+              </span>
             </span>
             <button
               type="button"
+              disabled={processing}
               onClick={() => {
                 setFile(null);
                 setBytes(null);
                 setResultBlob(null);
+                setError(null);
+                setProgress(0);
+                setCurrentPage(0);
               }}
               className="btn-secondary py-1.5 px-3 text-xs"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               Change PDF
             </button>
+          </div>
+
+          {/* Always-Visible Before vs After PDF Size Bar */}
+          <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 space-y-3.5">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:items-center">
+              <div className="rounded-lg border border-slate-200 bg-[#F8FAFC] px-4 py-3">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-[#64748B]">
+                  Before Size (Original)
+                </p>
+                <p className="mt-1 font-mono text-lg font-extrabold text-[#0F172A] tabular-nums">
+                  {formatBytes(file.size)}
+                </p>
+              </div>
+
+              <div className="rounded-lg border border-slate-200 bg-[#F8FAFC] px-4 py-3">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-[#64748B]">
+                  After Size (Compressed)
+                </p>
+                {resultBlob ? (
+                  <p className="mt-1 font-mono text-lg font-extrabold text-[#2563EB] tabular-nums">
+                    {formatBytes(resultBlob.size)}
+                  </p>
+                ) : processing ? (
+                  <p className="mt-1 inline-flex items-center gap-1.5 font-mono text-sm font-bold text-[#2563EB] tabular-nums">
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                    {progress}% ({currentPage || 1}/{pageCount})
+                  </p>
+                ) : (
+                  <p className="mt-1 text-sm font-semibold text-[#64748B]">
+                    Click Compress PDF
+                  </p>
+                )}
+              </div>
+
+              <div
+                className={`rounded-lg border px-4 py-3 ${
+                  resultBlob
+                    ? savingsPct > 0
+                      ? 'border-emerald-200 bg-emerald-50/70'
+                      : 'border-amber-200 bg-amber-50/70'
+                    : 'border-slate-200 bg-[#F8FAFC]'
+                }`}
+              >
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-[#64748B]">
+                  Size Reduction
+                </p>
+                {resultBlob ? (
+                  <div className="mt-1 flex flex-wrap items-baseline gap-2">
+                    <span
+                      className={`font-mono text-lg font-extrabold tabular-nums ${
+                        savingsPct > 0 ? 'text-[#16A34A]' : 'text-[#D97706]'
+                      }`}
+                    >
+                      {savingsPct >= 0
+                        ? `-${savingsPct.toFixed(1)}%`
+                        : `+${Math.abs(savingsPct).toFixed(1)}%`}
+                    </span>
+                    {savedBytes > 0 && (
+                      <span className="font-mono text-xs font-semibold text-[#16A34A] tabular-nums">
+                        ({formatBytes(savedBytes)} saved)
+                      </span>
+                    )}
+                  </div>
+                ) : (
+                  <p className="mt-1 text-sm font-semibold text-[#64748B]">Pending</p>
+                )}
+              </div>
+            </div>
+
+            {/* Live Progress Bar while compressing */}
+            {processing && (
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between text-xs text-[#475569]">
+                  <span>
+                    {level === 'light'
+                      ? 'Optimizing PDF object streams...'
+                      : `Compressing page ${Math.max(1, currentPage)} of ${pageCount}...`}
+                  </span>
+                  <span className="font-mono font-bold text-[#2563EB] tabular-nums">
+                    {progress}%
+                  </span>
+                </div>
+                <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                  <div
+                    className="h-full rounded-full bg-[#2563EB] transition-all duration-150"
+                    style={{ width: `${progress}%` }}
+                  />
+                </div>
+              </div>
+            )}
+
+            {/* Visual Before vs After Comparison Bar */}
+            {resultBlob && (
+              <div className="space-y-2 border-t border-slate-100 pt-3">
+                <div className="flex items-center justify-between text-[11px] font-semibold text-[#475569]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span>{formatBytes(file.size)}</span>
+                    <ArrowRight className="h-3 w-3 text-[#2563EB]" aria-hidden="true" />
+                    <span className="text-[#2563EB]">{formatBytes(resultBlob.size)}</span>
+                  </span>
+                  <span className="font-mono tabular-nums">
+                    {afterBarWidth.toFixed(0)}% of original size
+                  </span>
+                </div>
+                <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+                  <div
+                    className={`h-full rounded-full transition-all duration-300 ${
+                      savingsPct > 0 ? 'bg-[#16A34A]' : 'bg-[#D97706]'
+                    }`}
+                    style={{ width: `${afterBarWidth}%` }}
+                  />
+                </div>
+              </div>
+            )}
           </div>
 
           <div className="grid gap-3 sm:grid-cols-3">
@@ -197,9 +338,11 @@ export function PdfCompressorTool() {
               <button
                 key={opt.id}
                 type="button"
+                disabled={processing}
                 onClick={() => {
                   setLevel(opt.id);
                   setResultBlob(null);
+                  setError(null);
                 }}
                 className={`rounded-lg border p-3.5 text-left transition-colors cursor-pointer ${
                   level === opt.id
@@ -227,53 +370,22 @@ export function PdfCompressorTool() {
                 ? 'Light mode re-packs PDF object streams losslessly via pdf-lib.'
                 : 'Balanced & Strong modes re-encode pages locally via PDF.js + Canvas for maximum byte reduction.'}
             </p>
-            <button
-              type="button"
-              onClick={handleCompress}
-              disabled={processing}
-              className="btn-primary px-5 py-2.5"
-            >
-              {processing ? (
-                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-              ) : (
-                <Minimize2 className="h-4 w-4" aria-hidden="true" />
-              )}
-              {processing ? `Compressing (${progress}%)...` : 'Compress PDF'}
-            </button>
-          </div>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={handleCompress}
+                disabled={processing}
+                className="btn-primary px-5 py-2.5"
+              >
+                {processing ? (
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                ) : (
+                  <Minimize2 className="h-4 w-4" aria-hidden="true" />
+                )}
+                {processing ? `Compressing (${progress}%)...` : resultBlob ? 'Re-Compress PDF' : 'Compress PDF'}
+              </button>
 
-          {resultBlob && (
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-5 space-y-4">
-              <div className="grid grid-cols-3 gap-4 text-xs">
-                <div>
-                  <p className="text-[#64748B]">Original</p>
-                  <p className="mt-1 font-mono text-base font-bold text-[#0F172A] tabular-nums">
-                    {formatBytes(file.size)}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[#64748B]">Compressed</p>
-                  <p className="mt-1 font-mono text-base font-bold text-[#0F172A] tabular-nums">
-                    {formatBytes(resultBlob.size)}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[#64748B]">Reduction</p>
-                  <p
-                    className={`mt-1 font-mono text-base font-bold tabular-nums ${
-                      savingsPct > 0 ? 'text-[#16A34A]' : 'text-[#D97706]'
-                    }`}
-                  >
-                    {savingsPct >= 0 ? `-${savingsPct.toFixed(1)}%` : `+${Math.abs(savingsPct).toFixed(1)}%`}
-                  </p>
-                </div>
-              </div>
-              {savingsPct <= 0 && (
-                <p className="text-xs text-amber-900">
-                  This PDF is already tightly optimized. Try Strong compression for image-heavy scans.
-                </p>
-              )}
-              <div className="flex justify-end">
+              {resultBlob && (
                 <button
                   type="button"
                   onClick={() => {
@@ -281,13 +393,19 @@ export function PdfCompressorTool() {
                     downloadBlob(resultBlob, outName);
                     showToast(`Downloaded ${outName}`);
                   }}
-                  className="btn-primary"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#16A34A] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#15803D] transition-colors cursor-pointer"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
-                  Download Compressed PDF
+                  Download Compressed PDF ({formatBytes(resultBlob.size)})
                 </button>
-              </div>
+              )}
             </div>
+          </div>
+
+          {resultBlob && savingsPct <= 0 && (
+            <p className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-900">
+              This PDF is already tightly optimized. Try Strong compression for image-heavy scans.
+            </p>
           )}
         </div>
       )}

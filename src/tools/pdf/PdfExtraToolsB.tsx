@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { PDFDocument, StandardFonts, degrees, rgb } from 'pdf-lib';
-import * as pdfjsLib from 'pdfjs-dist';
-import pdfjsWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import {
   Download,
   RotateCcw,
@@ -27,9 +25,8 @@ import {
   sanitizeBaseName,
 } from '../../lib/fileUtils';
 import { md5Bytes, bytesToHex, rc4 } from '../../lib/cryptoHash';
+import { pdfjsLib } from '../../lib/pdfjsSetup';
 import { useToast } from '../../lib/toast';
-
-pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorkerUrl;
 
 /* ============================================================================
  * Standard PDF 1.4 RC4-128 Encryption Writer (RFC / ISO 32000-1 R=3)

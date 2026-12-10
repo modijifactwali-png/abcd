@@ -27,6 +27,37 @@ export default defineConfig(() => {
           }
         },
       },
+      // Serve & bundle PDF.js worker with a standard `.js` extension (`/pdf.worker.min.js`)
+      // so shared Apache/Hostinger servers never serve `.mjs` with the wrong MIME type.
+      {
+        name: 'pdfjs-worker-as-js',
+        configureServer(server) {
+          const workerSrcPath = path.resolve(
+            __dirname,
+            'node_modules/pdfjs-dist/build/pdf.worker.min.mjs'
+          );
+          server.middlewares.use('/pdf.worker.min.js', (_req, res, next) => {
+            if (!fs.existsSync(workerSrcPath)) {
+              next();
+              return;
+            }
+            res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+            res.setHeader('Cache-Control', 'public, max-age=3600');
+            fs.createReadStream(workerSrcPath).pipe(res);
+          });
+        },
+        closeBundle(error?: Error): void {
+          if (error) return;
+          const workerSrcPath = path.resolve(
+            __dirname,
+            'node_modules/pdfjs-dist/build/pdf.worker.min.mjs'
+          );
+          const distWorkerPath = path.resolve(__dirname, 'dist/pdf.worker.min.js');
+          if (fs.existsSync(workerSrcPath) && fs.existsSync(path.resolve(__dirname, 'dist'))) {
+            fs.copyFileSync(workerSrcPath, distWorkerPath);
+          }
+        },
+      },
     ],
     resolve: {
       alias: {
