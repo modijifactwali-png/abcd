@@ -20,7 +20,7 @@ export type CalculatorToolSlug =
 
 export const CALCULATOR_SEO: Record<CalculatorToolSlug, ToolSeoProfile> = {
   'negative-marking-calculator': {
-    seoTitle: 'Negative Marking Calculator — SSC & Exam Marks | Toolixoo',
+    seoTitle: 'Negative Marking Calculator Free — SSC & Exams | Toolixoo',
     seoDescription:
       'Calculate exam score, negative marking deductions (1/4, 1/3, 1/2, or custom), percentage, and accuracy with charts and PDF/PNG sheet—free, instant.',
     whatIs:
@@ -84,7 +84,7 @@ export const CALCULATOR_SEO: Record<CalculatorToolSlug, ToolSeoProfile> = {
   },
 
   'age-calculator': {
-    seoTitle: 'Exact Age Calculator — Years, Months & Days | Toolixoo',
+    seoTitle: 'Exact Age Calculator Online Free — DOB to Age | Toolixoo',
     seoDescription:
       'Calculate exact age in years, months, days, weeks, and total days lived—plus your next birthday countdown. Accurate leap-year math, free online.',
     whatIs:
@@ -116,7 +116,7 @@ export const CALCULATOR_SEO: Record<CalculatorToolSlug, ToolSeoProfile> = {
   },
 
   'discount-calculator': {
-    seoTitle: 'Discount Calculator — Sale Price & Stacked % | Toolixoo',
+    seoTitle: 'Discount Calculator Online Free — Sale & Tax % | Toolixoo',
     seoDescription:
       'Calculate final sale price, total savings, stacked extra coupon discounts, and optional sales tax across currencies. Free, instant shopping math.',
     whatIs:
@@ -148,7 +148,7 @@ export const CALCULATOR_SEO: Record<CalculatorToolSlug, ToolSeoProfile> = {
   },
 
   'bmi-calculator': {
-    seoTitle: 'BMI Calculator — Metric & Imperial Healthy Range | Toolixoo',
+    seoTitle: 'BMI Calculator Online Free — Healthy Weight | Toolixoo',
     seoDescription:
       'Calculate your Body Mass Index (BMI) in kg/cm or lbs/ft-in instantly. View standard WHO BMI category and healthy weight range for your height.',
     whatIs:
@@ -212,7 +212,7 @@ export const CALCULATOR_SEO: Record<CalculatorToolSlug, ToolSeoProfile> = {
   },
 
   'sip-calculator': {
-    seoTitle: 'SIP Calculator — Mutual Fund Return Estimator | Toolixoo',
+    seoTitle: 'SIP Calculator Online Free — Mutual Fund Plan | Toolixoo',
     seoDescription:
       'Estimate mutual fund SIP future value, total invested capital, and wealth gained over time with yearly growth charts. Free, fast, no login needed.',
     whatIs:
@@ -244,7 +244,7 @@ export const CALCULATOR_SEO: Record<CalculatorToolSlug, ToolSeoProfile> = {
   },
 
   'compound-interest-calculator': {
-    seoTitle: 'Compound Interest Calculator — APY & Growth | Toolixoo',
+    seoTitle: 'Compound Interest Calculator Free — APY Growth | Toolixoo',
     seoDescription:
       'Calculate future value, compound interest earned, and effective APY for daily, monthly, quarterly, or annual compounding. Free and instant online.',
     whatIs:
@@ -308,7 +308,7 @@ export const CALCULATOR_SEO: Record<CalculatorToolSlug, ToolSeoProfile> = {
   },
 
   'salary-calculator': {
-    seoTitle: 'Salary Calculator — Hourly to Annual & Net Pay | Toolixoo',
+    seoTitle: 'Salary Calculator Online Free — Hourly to Pay | Toolixoo',
     seoDescription:
       'Convert hourly, daily, weekly, bi-weekly, monthly, and annual salary instantly. Estimate gross pay and after-tax take-home income with custom work hours.',
     whatIs:
@@ -340,7 +340,7 @@ export const CALCULATOR_SEO: Record<CalculatorToolSlug, ToolSeoProfile> = {
   },
 
   'tax-calculator': {
-    seoTitle: 'Income Tax Calculator — Marginal & Effective Rate | Toolixoo',
+    seoTitle: 'Income Tax Calculator Free — Brackets & Net | Toolixoo',
     seoDescription:
       'Estimate progressive income tax, standard deduction, marginal bracket, effective rate, and take-home pay with a clear bracket table—free, instant.',
     whatIs:
@@ -372,7 +372,7 @@ export const CALCULATOR_SEO: Record<CalculatorToolSlug, ToolSeoProfile> = {
   },
 
   'profit-margin-calculator': {
-    seoTitle: 'Profit Margin & Markup Calculator Online | Toolixoo',
+    seoTitle: 'Profit Margin & Markup Calculator Online Free | Toolixoo',
     seoDescription:
       'Calculate gross profit, profit margin %, markup %, and target selling price from cost and revenue. Essential pricing math for e-commerce and agencies.',
     whatIs:
@@ -404,7 +404,7 @@ export const CALCULATOR_SEO: Record<CalculatorToolSlug, ToolSeoProfile> = {
   },
 
   'sales-tax-calculator': {
-    seoTitle: 'Sales Tax Calculator — Forward & Reverse Receipt | Toolixoo',
+    seoTitle: 'Sales Tax Calculator Free — Add & Reverse Tax | Toolixoo',
     seoDescription:
       'Add local sales tax to any net price or reverse-calculate pre-tax price and tax paid from a final receipt total. Clean multi-currency retail math.',
     whatIs:
@@ -436,7 +436,7 @@ export const CALCULATOR_SEO: Record<CalculatorToolSlug, ToolSeoProfile> = {
   },
 
   'date-difference-calculator': {
-    seoTitle: 'Date Difference Calculator — Days & Workdays | Toolixoo',
+    seoTitle: 'Date Difference Calculator Free — Days Counter | Toolixoo',
     seoDescription:
       'Find exact years, months, days, total calendar days, weeks, business weekdays, and hours between two dates. Ideal for project timelines and deadlines.',
     whatIs:
@@ -468,7 +468,7 @@ export const CALCULATOR_SEO: Record<CalculatorToolSlug, ToolSeoProfile> = {
   },
 
   'time-calculator': {
-    seoTitle: 'Time Duration Calculator — Add & Subtract Hours | Toolixoo',
+    seoTitle: 'Time Duration Calculator Free — Add & Subtract | Toolixoo',
     seoDescription:
       'Add or subtract hours, minutes, and seconds, or calculate exact elapsed shift duration between two clock times. Built for timesheets and video editing.',
     whatIs:
@@ -500,7 +500,7 @@ export const CALCULATOR_SEO: Record<CalculatorToolSlug, ToolSeoProfile> = {
   },
 
   'average-calculator': {
-    seoTitle: 'Average Calculator — Mean, Median, Mode & SD | Toolixoo',
+    seoTitle: 'Average Calculator Online Free — Mean & Median | Toolixoo',
     seoDescription:
       'Compute arithmetic mean, median, mode, sum, min, max, range, and standard deviation from any comma- or line-separated list of numbers instantly.',
     whatIs:

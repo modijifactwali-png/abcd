@@ -51,7 +51,7 @@ export const UTILITY_SEO: Record<UtilityToolSlug, ToolSeoProfile> = {
   },
 
   'password-generator': {
-    seoTitle: 'Strong Random Password Generator — Web Crypto | Toolixoo',
+    seoTitle: 'Strong Password Generator Free — Secure Random | Toolixoo',
     seoDescription:
       'Generate cryptographically secure random passwords locally using the browser Web Crypto API. Customize length, symbols, and exclude look-alike characters.',
     whatIs:
@@ -147,7 +147,7 @@ export const UTILITY_SEO: Record<UtilityToolSlug, ToolSeoProfile> = {
   },
 
   'url-encoder-decoder': {
-    seoTitle: 'URL Encoder & Decoder — Percent Encoding | Toolixoo',
+    seoTitle: 'URL Encoder & Decoder Online Free — Fast Tool | Toolixoo',
     seoDescription:
       'Safely percent-encode query parameters, special symbols, and Unicode text or decode messy %20 URLs right inside your browser with clear modes.',
     whatIs:
@@ -179,7 +179,7 @@ export const UTILITY_SEO: Record<UtilityToolSlug, ToolSeoProfile> = {
   },
 
   'color-palette-generator': {
-    seoTitle: 'Color Palette Generator — Harmonious CSS Swatches | Toolixoo',
+    seoTitle: 'Color Palette Generator Free — CSS Swatches | Toolixoo',
     seoDescription:
       'Generate balanced 5-color palettes (Analogous, Complementary, Triadic, Monochromatic) from any seed color. Lock swatches and export ready CSS variables.',
     whatIs:
@@ -211,7 +211,7 @@ export const UTILITY_SEO: Record<UtilityToolSlug, ToolSeoProfile> = {
   },
 
   'favicon-generator': {
-    seoTitle: 'Favicon Generator — Multi-Size ICO & PNG Pack | Toolixoo',
+    seoTitle: 'Favicon Generator Online Free — ICO & PNG Pack | Toolixoo',
     seoDescription:
       'Create crisp favicon.ico and multi-size PNG app icons (16px to 512px) from any logo or custom monogram in your browser, complete with copy-ready HTML tags.',
     whatIs:
@@ -243,7 +243,7 @@ export const UTILITY_SEO: Record<UtilityToolSlug, ToolSeoProfile> = {
   },
 
   'random-number-generator': {
-    seoTitle: 'Random Number Generator — Web Crypto RNG | Toolixoo',
+    seoTitle: 'Random Number Generator Free — Secure Range | Toolixoo',
     seoDescription:
       'Generate cryptographically unbiased random integers or decimals between any min and max range. Supports bulk lists, no-duplicate draws, and sorting.',
     whatIs:
@@ -275,7 +275,7 @@ export const UTILITY_SEO: Record<UtilityToolSlug, ToolSeoProfile> = {
   },
 
   'random-name-generator': {
-    seoTitle: 'Random Name Generator — People, Brands & Handles | Toolixoo',
+    seoTitle: 'Random Name Generator Free — People & Brands | Toolixoo',
     seoDescription:
       'Generate diverse realistic full names, first names, startup project names, or clean usernames in bulk inside your browser for UX mockups and QA data.',
     whatIs:
@@ -307,9 +307,9 @@ export const UTILITY_SEO: Record<UtilityToolSlug, ToolSeoProfile> = {
   },
 
   'typing-speed-test': {
-    seoTitle: 'Typing Speed Test — Live WPM & Accuracy % | Toolixoo',
+    seoTitle: 'Free Typing Speed Test Online — Live WPM Check | Toolixoo',
     seoDescription:
-      'Measure your real typing speed in Words Per Minute (WPM), keystroke accuracy %, and error count across 30s, 60s, or 120s timed passages locally.',
+      'Test your typing speed online free with live WPM, accuracy %, and error tracking. Pick 30s, 60s, or 120s timed passages and start typing—no login.',
     whatIs:
       'Typing Speed Test measures your real-time typing velocity in net Words Per Minute (WPM), raw keystrokes, and character accuracy percentage across selectable 30-second, 60-second, and 120-second passages with instant color-coded character feedback.',
     whyUse:
@@ -435,7 +435,7 @@ export const UTILITY_SEO: Record<UtilityToolSlug, ToolSeoProfile> = {
   },
 
   'binary-converter': {
-    seoTitle: 'Binary Converter — Text, Hex, Octal & Decimal | Toolixoo',
+    seoTitle: 'Binary Converter Online Free — Text, Hex & Dec | Toolixoo',
     seoDescription:
       'Convert UTF-8 text to binary and back, or translate integers simultaneously across Binary (Base 2), Octal (Base 8), Decimal (Base 10), and Hex (Base 16).',
     whatIs:
@@ -467,7 +467,7 @@ export const UTILITY_SEO: Record<UtilityToolSlug, ToolSeoProfile> = {
   },
 
   'roman-numeral-converter': {
-    seoTitle: 'Roman Numeral Converter — Numbers 1 to 3999 | Toolixoo',
+    seoTitle: 'Roman Numeral Converter Free — 1 to 3999 | Toolixoo',
     seoDescription:
       'Convert standard integers (1–3999) into canonical Roman numerals or decode and validate Roman numerals like MCMXCIX live with rule explanations.',
     whatIs:

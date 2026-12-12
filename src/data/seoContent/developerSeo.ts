@@ -50,7 +50,7 @@ export const DEVELOPER_SEO: Record<DeveloperToolSlug, ToolSeoProfile> = {
   },
 
   'base64-encoder-decoder': {
-    seoTitle: 'Base64 Encoder & Decoder — UTF-8 & URL-Safe | Toolixoo',
+    seoTitle: 'Base64 Encoder & Decoder Online Free — UTF-8 | Toolixoo',
     seoDescription:
       'Convert Base64 to text or encode UTF-8 strings to Base64 locally in your browser. Supports Unicode emojis, URL-safe Base64, and instant error checks.',
     whatIs:
@@ -146,7 +146,7 @@ export const DEVELOPER_SEO: Record<DeveloperToolSlug, ToolSeoProfile> = {
   },
 
   'html-formatter': {
-    seoTitle: 'HTML Formatter & Minifier — Clean Markup | Toolixoo',
+    seoTitle: 'HTML Formatter & Minifier Online Free — Clean | Toolixoo',
     seoDescription:
       'Beautify messy HTML with neat 2- or 4-space indentation or minify markup into compact output right in your browser. Ideal for emails and templates.',
     whatIs:
@@ -178,9 +178,9 @@ export const DEVELOPER_SEO: Record<DeveloperToolSlug, ToolSeoProfile> = {
   },
 
   'css-formatter': {
-    seoTitle: 'CSS Formatter & Minifier Online Free | Toolixoo',
+    seoTitle: 'CSS Formatter & Minifier Online Free — Fast | Toolixoo',
     seoDescription:
-      'Beautify compressed CSS stylesheets with clean indentation or minify CSS rules to reduce stylesheet weight. Runs locally in your browser.',
+      'Format compressed CSS stylesheets with clean indentation or minify CSS online free to reduce file size. Runs fast in your browser with no signup.',
     whatIs:
       'CSS Formatter transforms single-line minified stylesheets into readable, properly indented selector blocks—or reverses the process by stripping comments and unnecessary whitespace to produce compact minified CSS.',
     whyUse:
@@ -242,7 +242,7 @@ export const DEVELOPER_SEO: Record<DeveloperToolSlug, ToolSeoProfile> = {
   },
 
   'html-entity-encoder': {
-    seoTitle: 'HTML Entity Encoder & Decoder Online | Toolixoo',
+    seoTitle: 'HTML Entity Encoder & Decoder Online Free | Toolixoo',
     seoDescription:
       'Encode special characters (<, >, &, quotes) into safe HTML entities or decode named and numeric entities back to plain text locally in your browser.',
     whatIs:
@@ -274,7 +274,7 @@ export const DEVELOPER_SEO: Record<DeveloperToolSlug, ToolSeoProfile> = {
   },
 
   'uuid-generator': {
-    seoTitle: 'UUID v4 Generator — Bulk RFC 4122 IDs | Toolixoo',
+    seoTitle: 'UUID v4 Generator Online Free — Bulk RFC 4122 | Toolixoo',
     seoDescription:
       'Generate cryptographically random RFC 4122 UUID v4 identifiers individually or in bulk (up to 100) using Web Crypto. Toggle uppercase and hyphens.',
     whatIs:
@@ -306,7 +306,7 @@ export const DEVELOPER_SEO: Record<DeveloperToolSlug, ToolSeoProfile> = {
   },
 
   'hash-generator': {
-    seoTitle: 'Hash Generator — MD5, SHA-256 & SHA-512 | Toolixoo',
+    seoTitle: 'Hash Generator Online Free — MD5, SHA-256 & 512 | Toolixoo',
     seoDescription:
       'Compute MD5, SHA-1, SHA-256, SHA-384, and SHA-512 cryptographic digests for text or local files right inside your browser using Web Crypto SubtleCrypto.',
     whatIs:
@@ -338,7 +338,7 @@ export const DEVELOPER_SEO: Record<DeveloperToolSlug, ToolSeoProfile> = {
   },
 
   'unix-timestamp-converter': {
-    seoTitle: 'Unix Timestamp Converter — Epoch to UTC & ISO | Toolixoo',
+    seoTitle: 'Unix Timestamp Converter Free — Epoch to Date | Toolixoo',
     seoDescription:
       'Convert Unix epoch timestamps (seconds or milliseconds) to UTC, ISO 8601, and local date/time—or convert human dates back to epoch with a live clock.',
     whatIs:

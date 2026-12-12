@@ -51,7 +51,7 @@ export const TEXT_SEO: Record<TextToolSlug, ToolSeoProfile> = {
   },
 
   'case-converter': {
-    seoTitle: 'Case Converter — UPPER, lower & Title Case | Toolixoo',
+    seoTitle: 'Case Converter Online Free — UPPER & Title Case | Toolixoo',
     seoDescription:
       'Convert text instantly between UPPERCASE, lowercase, Title Case, Sentence case, and Capitalized Case. Fix Caps Lock mistakes and format headings fast.',
     whatIs:
@@ -243,9 +243,9 @@ export const TEXT_SEO: Record<TextToolSlug, ToolSeoProfile> = {
   },
 
   'reverse-text-generator': {
-    seoTitle: 'Reverse Text Generator — Mirror Chars & Words | Toolixoo',
+    seoTitle: 'Reverse Text Generator Free — Flip Words Online | Toolixoo',
     seoDescription:
-      'Reverse text by characters, flip word order, reverse each individual word in place, or invert line sequence instantly inside your browser.',
+      'Reverse text by characters, flip word order, invert lines, or mirror words online free in your browser. Paste your text and copy cleanly—no signup.',
     whatIs:
       'Reverse Text Generator flips pasted text in four distinct modes: reversing the entire character sequence, reversing word order, reversing letters inside each individual word, or inverting multi-line order from bottom to top.',
     whyUse:
@@ -307,7 +307,7 @@ export const TEXT_SEO: Record<TextToolSlug, ToolSeoProfile> = {
   },
 
   'text-to-slug-converter': {
-    seoTitle: 'Text to URL Slug Converter — Batch SEO Slugs | Toolixoo',
+    seoTitle: 'Text to Slug Converter Free — Clean SEO URLs | Toolixoo',
     seoDescription:
       'Convert titles and product names into clean, lowercase, ASCII-safe SEO URL slugs in single or batch mode. Free, fast, and runs locally—no sign-up.',
     whatIs:
@@ -339,7 +339,7 @@ export const TEXT_SEO: Record<TextToolSlug, ToolSeoProfile> = {
   },
 
   'lorem-ipsum-generator': {
-    seoTitle: 'Lorem Ipsum Generator — Paragraphs & Words | Toolixoo',
+    seoTitle: 'Lorem Ipsum Generator Free — Words & Paragraphs | Toolixoo',
     seoDescription:
       'Generate clean Lorem Ipsum placeholder text by exact paragraph count, sentence count, or word count. Ready for wireframes, slide decks, and UI mockups.',
     whatIs:
@@ -371,7 +371,7 @@ export const TEXT_SEO: Record<TextToolSlug, ToolSeoProfile> = {
   },
 
   'random-text-generator': {
-    seoTitle: 'Random Text Generator — Sentences & Test Strings | Toolixoo',
+    seoTitle: 'Random Text Generator Free — Sample Sentences | Toolixoo',
     seoDescription:
       'Generate readable random English sentences, word lists, or 16-character alphanumeric test strings locally for QA testing, forms, and sample data.',
     whatIs:
@@ -467,7 +467,7 @@ export const TEXT_SEO: Record<TextToolSlug, ToolSeoProfile> = {
   },
 
   'reading-time-calculator': {
-    seoTitle: 'Reading Time & Speaking Time Calculator | Toolixoo',
+    seoTitle: 'Reading & Speaking Time Calculator Online Free | Toolixoo',
     seoDescription:
       'Estimate silent reading duration and presentation speaking time from any article or speech script with adjustable WPM speed sliders. Instant browser math.',
     whatIs:

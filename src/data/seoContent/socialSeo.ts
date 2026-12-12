@@ -12,7 +12,7 @@ export type SocialToolSlug =
 
 export const SOCIAL_SEO: Record<SocialToolSlug, ToolSeoProfile> = {
   'youtube-description-generator': {
-    seoTitle: 'YouTube Description Generator — SEO & Chapters | Toolixoo',
+    seoTitle: 'YouTube Description Generator Free — SEO Format | Toolixoo',
     seoDescription:
       'Build structured YouTube video descriptions with opening search hooks, timestamp chapters, resource links, calls to action, and clean hashtags locally.',
     whatIs:
@@ -44,7 +44,7 @@ export const SOCIAL_SEO: Record<SocialToolSlug, ToolSeoProfile> = {
   },
 
   'youtube-hashtag-generator': {
-    seoTitle: 'YouTube Hashtag Generator — Focused Video Tags | Toolixoo',
+    seoTitle: 'YouTube Hashtag Generator Free — Video Tags | Toolixoo',
     seoDescription:
       'Generate clean, topic-relevant YouTube hashtags from your video keyword and select the top 3 above-title tags following YouTube policy guidelines.',
     whatIs:
@@ -76,7 +76,7 @@ export const SOCIAL_SEO: Record<SocialToolSlug, ToolSeoProfile> = {
   },
 
   'instagram-bio-generator': {
-    seoTitle: 'Instagram Bio Generator — 150-Char Limit Check | Toolixoo',
+    seoTitle: 'Instagram Bio Generator Free — 150-Char Limit | Toolixoo',
     seoDescription:
       'Create clean, professional Instagram bios for creators, founders, and businesses—strictly verified against Instagram’s 150-character profile limit.',
     whatIs:
@@ -108,7 +108,7 @@ export const SOCIAL_SEO: Record<SocialToolSlug, ToolSeoProfile> = {
   },
 
   'instagram-caption-generator': {
-    seoTitle: 'Instagram Caption Generator — 4 Creator Tones | Toolixoo',
+    seoTitle: 'Instagram Caption Generator Free — 4 Tones | Toolixoo',
     seoDescription:
       'Draft structured Instagram captions in Engaging, Minimal, Educational, and Storytelling tones with hooks, line spacing, and CTAs ready to copy locally.',
     whatIs:
@@ -140,7 +140,7 @@ export const SOCIAL_SEO: Record<SocialToolSlug, ToolSeoProfile> = {
   },
 
   'hashtag-generator': {
-    seoTitle: 'Hashtag Generator — Instagram, TikTok & LinkedIn | Toolixoo',
+    seoTitle: 'Free Hashtag Generator — IG, TikTok & LinkedIn | Toolixoo',
     seoDescription:
       'Build balanced Core, Niche, and Community hashtag groups tailored for Instagram, TikTok, LinkedIn, or X. Pick tags selectively and copy cleanly.',
     whatIs:
@@ -172,7 +172,7 @@ export const SOCIAL_SEO: Record<SocialToolSlug, ToolSeoProfile> = {
   },
 
   'social-media-character-counter': {
-    seoTitle: 'Social Media Character Counter — X, IG & LinkedIn | Toolixoo',
+    seoTitle: 'Social Media Character Counter Free — X & IG | Toolixoo',
     seoDescription:
       'Check one draft simultaneously against character limits for X (280), Instagram (2,200), LinkedIn (3,000), YouTube, TikTok, Threads, and Pinterest.',
     whatIs:
@@ -204,7 +204,7 @@ export const SOCIAL_SEO: Record<SocialToolSlug, ToolSeoProfile> = {
   },
 
   'youtube-rpm-calculator': {
-    seoTitle: 'YouTube RPM & Ad Revenue Calculator | Toolixoo',
+    seoTitle: 'YouTube RPM & Earnings Calculator Online Free | Toolixoo',
     seoDescription:
       'Estimate daily, monthly, and yearly YouTube ad revenue from views and RPM—or convert gross playback CPM to creator net RPM after YouTube’s 45% share.',
     whatIs:
@@ -236,7 +236,7 @@ export const SOCIAL_SEO: Record<SocialToolSlug, ToolSeoProfile> = {
   },
 
   'instagram-engagement-rate-calculator': {
-    seoTitle: 'Instagram Engagement Rate Calculator | Toolixoo',
+    seoTitle: 'Instagram Engagement Rate Calculator Free | Toolixoo',
     seoDescription:
       'Calculate Instagram engagement rate %, total post interactions, like-to-comment ratio, and account size benchmark tier from followers, likes, and comments.',
     whatIs:

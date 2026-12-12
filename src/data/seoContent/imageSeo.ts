@@ -12,7 +12,7 @@ export type ImageToolSlug =
 
 export const IMAGE_SEO: Record<ImageToolSlug, ToolSeoProfile> = {
   'image-compressor': {
-    seoTitle: 'Compress Image to 100KB Online Free | Toolixoo',
+    seoTitle: 'Compress Image to 100KB Online Free — JPG & PNG | Toolixoo',
     seoDescription:
       'Compress JPG, PNG, and WebP images to 50KB, 100KB, or 200KB directly in your browser. Reduce file size cleanly with instant preview and zero uploads.',
     whatIs:
@@ -177,7 +177,7 @@ export const IMAGE_SEO: Record<ImageToolSlug, ToolSeoProfile> = {
   },
 
   'image-metadata-viewer': {
-    seoTitle: 'Image Metadata & EXIF Viewer + Stripper | Toolixoo',
+    seoTitle: 'Image EXIF & Metadata Viewer Free — Remove EXIF | Toolixoo',
     seoDescription:
       'View JPEG EXIF camera model, date, exposure, and image dimensions locally. Export an EXIF-stripped clean copy in one click to protect photo privacy.',
     whatIs:
@@ -209,7 +209,7 @@ export const IMAGE_SEO: Record<ImageToolSlug, ToolSeoProfile> = {
   },
 
   'image-watermark-tool': {
-    seoTitle: 'Add Watermark to Image Online Free | Toolixoo',
+    seoTitle: 'Add Watermark to Image Online Free — Text Stamp | Toolixoo',
     seoDescription:
       'Stamp customizable text watermarks or repeating diagonal tiled marks onto photos in your browser. Adjust opacity, angle, font size, and color live.',
     whatIs:

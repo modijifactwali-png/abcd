@@ -19,9 +19,9 @@ export type PdfToolSlug =
 
 export const PDF_SEO: Record<PdfToolSlug, ToolSeoProfile> = {
   'image-to-pdf': {
-    seoTitle: 'Image to PDF Converter — Up to 999 Pages | Toolixoo',
+    seoTitle: 'Image to PDF Converter Online Free — JPG to PDF | Toolixoo',
     seoDescription:
-      'Convert up to 999 JPG, PNG, or WebP photos into one ordered PDF in your browser. Pick A4, US Letter, or Auto Fit with margins and zero watermarks.',
+      'Convert JPG, PNG, and WebP images to PDF online free in seconds. Upload up to 999 photos, reorder pages, pick A4 or Letter, and download—no signup.',
     whatIs:
       'Image to PDF combines anywhere from a single receipt photo up to 999 JPG, PNG, or WebP images into a clean, multi-page PDF document. You can reorder images before exporting, choose A4, US Letter, or original image-fit pages, and adjust page margins and orientation locally.',
     whyUse:
@@ -184,7 +184,7 @@ export const PDF_SEO: Record<PdfToolSlug, ToolSeoProfile> = {
   },
 
   'pdf-page-extractor': {
-    seoTitle: 'Extract Pages from PDF Online Free | Toolixoo',
+    seoTitle: 'Extract PDF Pages Online Free — Fast & Private | Toolixoo',
     seoDescription:
       'Visually select exact PDF pages or use All, Odd, and Even presets to export a new clean PDF. Fast client-side PDF page extraction with zero uploads.',
     whatIs:
@@ -408,7 +408,7 @@ export const PDF_SEO: Record<PdfToolSlug, ToolSeoProfile> = {
   },
 
   'pdf-page-numbering': {
-    seoTitle: 'Add Page Numbers to PDF Online Free | Toolixoo',
+    seoTitle: 'Add Page Numbers to PDF Online Free — Custom | Toolixoo',
     seoDescription:
       'Insert clean header or footer page numbers (1, 1 / N, Page 1 of N) onto every PDF page in your browser. Choose left, center, or right alignment locally.',
     whatIs:

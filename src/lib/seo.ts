@@ -121,11 +121,6 @@ export function useSEO(options: SEOOptions) {
         browserRequirements: 'Requires JavaScript and a modern HTML5 browser',
         isAccessibleForFree: true,
         url: canonicalUrl,
-        offers: {
-          '@type': 'Offer',
-          price: '0',
-          priceCurrency: 'USD',
-        },
         publisher: {
           '@id': `${origin}/#organization`,
         },
@@ -161,27 +156,18 @@ export function useSEO(options: SEOOptions) {
       });
     }
 
-    if (options.faqs && options.faqs.length > 0) {
-      graph.push({
-        '@type': 'FAQPage',
-        mainEntity: options.faqs.map((faq) => ({
-          '@type': 'Question',
-          name: faq.question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: faq.answer,
-          },
-        })),
-      });
-    }
-
-    const scriptId = 'toolixoo-jsonld-dynamic';
+    // Reuse the single static JSON-LD script block so the DOM never contains duplicate schema graphs
+    const scriptId = 'toolixoo-jsonld-static';
     let script = document.getElementById(scriptId) as HTMLScriptElement | null;
     if (!script) {
       script = document.createElement('script');
       script.id = scriptId;
       script.type = 'application/ld+json';
       document.head.appendChild(script);
+    }
+    const legacyDynamic = document.getElementById('toolixoo-jsonld-dynamic');
+    if (legacyDynamic) {
+      legacyDynamic.remove();
     }
     script.textContent = JSON.stringify({
       '@context': 'https://schema.org',
@@ -195,6 +181,5 @@ export function useSEO(options: SEOOptions) {
     options.breadcrumbs,
     options.toolSchema,
     options.articleSchema,
-    options.faqs,
   ]);
 }
