@@ -8,7 +8,7 @@ import {
 import { Link } from '../lib/router';
 import { useSEO } from '../lib/seo';
 import { Breadcrumbs } from '../components/Breadcrumbs';
-import { ToolIcon } from '../components/ToolIcon';
+import { CategoryBadgeIcon, ToolBadgeIcon } from '../components/ToolIcon';
 import { AdSlot } from '../components/AdSlot';
 
 export function CategoryPage({ categoryId }: { categoryId: CategoryId }) {
@@ -34,9 +34,11 @@ export function CategoryPage({ categoryId }: { categoryId: CategoryId }) {
 
       <header className="max-w-3xl">
         <div className="mb-3 flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-[#2563EB]">
-            <ToolIcon name={category.iconName} className="h-5 w-5" />
-          </span>
+          <CategoryBadgeIcon
+            categoryId={category.id}
+            iconName={category.iconName}
+            size="md"
+          />
           <span className="text-xs font-semibold text-[#64748B] tabular-nums">
             {tools.length} {tools.length === 1 ? 'free tool' : 'free tools'} · Browser-based
           </span>
@@ -58,9 +60,12 @@ export function CategoryPage({ categoryId }: { categoryId: CategoryId }) {
             className="surface-card-interactive group flex flex-col rounded-xl p-6"
           >
             <div className="flex items-center gap-3.5">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[#2563EB] group-hover:bg-blue-50 transition-colors">
-                <ToolIcon name={tool.iconName} className="h-5 w-5" />
-              </span>
+              <ToolBadgeIcon
+                slug={tool.slug}
+                category={tool.category}
+                iconName={tool.iconName}
+                size="md"
+              />
               <h2 className="text-lg font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
                 {tool.name}
               </h2>
@@ -93,9 +98,11 @@ export function CategoryPage({ categoryId }: { categoryId: CategoryId }) {
               to={cat.path}
               className="surface-card-interactive group flex items-center gap-3.5 rounded-xl p-4"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[#2563EB]">
-                <ToolIcon name={cat.iconName} className="h-4 w-4" />
-              </span>
+              <CategoryBadgeIcon
+                categoryId={cat.id}
+                iconName={cat.iconName}
+                size="sm"
+              />
               <div className="min-w-0">
                 <h3 className="truncate text-sm font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
                   {cat.name}

@@ -21,7 +21,7 @@ import { CATEGORY_MAP, TOOL_MAP } from '../data/toolsCatalog';
 import { Link } from '../lib/router';
 import { useSEO } from '../lib/seo';
 import { Breadcrumbs } from '../components/Breadcrumbs';
-import { ToolIcon } from '../components/ToolIcon';
+import { ToolBadgeIcon } from '../components/ToolIcon';
 import { AdSlot } from '../components/AdSlot';
 
 export function GuidesIndexPage() {
@@ -288,9 +288,13 @@ export function GuideDetailPage({ slug }: { slug: string }) {
                 to={tool.path}
                 className="surface-card-interactive group flex items-start gap-3.5 rounded-xl p-4"
               >
-                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[#2563EB]">
-                  <ToolIcon name={tool.iconName} className="h-4.5 w-4.5" />
-                </span>
+                <ToolBadgeIcon
+                  slug={tool.slug}
+                  category={tool.category}
+                  iconName={tool.iconName}
+                  size="sm"
+                  className="mt-0.5"
+                />
                 <div className="min-w-0 flex-1">
                   <p className="text-[11px] font-medium text-[#64748B]">
                     {CATEGORY_MAP[tool.category].name}

@@ -87,6 +87,16 @@
   transform: translateY(-1px);
 }
 
+.tool-emblem-tile {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .tool-emblem-tile {
+  transform: scale(1.06);
+  filter: brightness(1.06);
+}
+
 .btn-primary {
   display: inline-flex;
   align-items: center;

@@ -25,7 +25,7 @@ import { GUIDES } from '../data/guidesData';
 import { Link, useRouter } from '../lib/router';
 import { useSEO } from '../lib/seo';
 import { useRecentToolSlugs, useShortcutHint } from '../lib/platform';
-import { ToolIcon } from '../components/ToolIcon';
+import { CategoryBadgeIcon, ToolBadgeIcon } from '../components/ToolIcon';
 import { AdSlot } from '../components/AdSlot';
 
 interface PriorityGroup {
@@ -419,9 +419,12 @@ export function HomePage() {
                               isActive ? 'bg-blue-50/75' : 'hover:bg-slate-50'
                             }`}
                           >
-                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-blue-50 text-[#2563EB]">
-                              <ToolIcon name={tool.iconName} className="h-4 w-4" />
-                            </span>
+                            <ToolBadgeIcon
+                              slug={tool.slug}
+                              category={tool.category}
+                              iconName={tool.iconName}
+                              size="sm"
+                            />
                             <div className="min-w-0 flex-1">
                               <p className="text-sm font-semibold text-[#0F172A] truncate">
                                 {tool.name}
@@ -558,9 +561,12 @@ export function HomePage() {
                   to={tool.path}
                   className="surface-card-interactive group flex items-center gap-3 rounded-xl px-4 py-3"
                 >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[#2563EB]">
-                    <ToolIcon name={tool.iconName} className="h-4 w-4" />
-                  </span>
+                  <ToolBadgeIcon
+                    slug={tool.slug}
+                    category={tool.category}
+                    iconName={tool.iconName}
+                    size="sm"
+                  />
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-semibold text-[#0F172A] group-hover:text-[#2563EB] truncate transition-colors">
                       {tool.name}
@@ -625,9 +631,11 @@ export function HomePage() {
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-blue-50 text-[#2563EB]">
-                      <ToolIcon name={cat.iconName} className="h-5 w-5" />
-                    </span>
+                    <CategoryBadgeIcon
+                      categoryId={group.categoryId}
+                      iconName={cat.iconName}
+                      size="md"
+                    />
                     <span className="text-xs font-medium text-[#64748B] tabular-nums">
                       {totalCount} tools
                     </span>
@@ -654,9 +662,11 @@ export function HomePage() {
                             className="group flex items-center justify-between gap-2 py-2.5 text-sm font-medium text-[#0F172A] hover:text-[#2563EB] transition-colors"
                           >
                             <span className="flex items-center gap-2.5 min-w-0">
-                              <ToolIcon
-                                name={tool.iconName}
-                                className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-[#2563EB] transition-colors"
+                              <ToolBadgeIcon
+                                slug={tool.slug}
+                                category={tool.category}
+                                iconName={tool.iconName}
+                                size="xs"
                               />
                               <span className="truncate">{tool.name}</span>
                             </span>
@@ -698,9 +708,11 @@ export function HomePage() {
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-blue-50 text-[#2563EB]">
-                      <ToolIcon name={cat.iconName} className="h-5 w-5" />
-                    </span>
+                    <CategoryBadgeIcon
+                      categoryId={group.categoryId}
+                      iconName={cat.iconName}
+                      size="md"
+                    />
                     <span className="text-xs font-medium text-[#64748B] tabular-nums">
                       {totalCount} tools
                     </span>
@@ -726,9 +738,11 @@ export function HomePage() {
                             className="group flex items-center justify-between gap-2 py-2.5 text-sm font-medium text-[#0F172A] hover:text-[#2563EB] transition-colors"
                           >
                             <span className="flex items-center gap-2.5 min-w-0">
-                              <ToolIcon
-                                name={tool.iconName}
-                                className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-[#2563EB] transition-colors"
+                              <ToolBadgeIcon
+                                slug={tool.slug}
+                                category={tool.category}
+                                iconName={tool.iconName}
+                                size="xs"
                               />
                               <span className="truncate">{tool.name}</span>
                             </span>
@@ -782,9 +796,12 @@ export function HomePage() {
                   className="surface-card-interactive group flex flex-col rounded-xl p-5"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[#2563EB] group-hover:bg-blue-50 transition-colors">
-                      <ToolIcon name={tool.iconName} className="h-4 w-4" />
-                    </span>
+                    <ToolBadgeIcon
+                      slug={tool.slug}
+                      category={tool.category}
+                      iconName={tool.iconName}
+                      size="sm"
+                    />
                     <div className="min-w-0">
                       <p className="text-xs font-medium text-[#2563EB]">
                         {CATEGORY_MAP[tool.category].name}
@@ -844,9 +861,12 @@ export function HomePage() {
                   className="surface-card-interactive group flex flex-col rounded-xl p-5"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[#2563EB]">
-                      <ToolIcon name={tool.iconName} className="h-4 w-4" />
-                    </span>
+                    <ToolBadgeIcon
+                      slug={tool.slug}
+                      category={tool.category}
+                      iconName={tool.iconName}
+                      size="sm"
+                    />
                     <div className="min-w-0">
                       <p className="text-xs font-medium text-[#64748B]">
                         {CATEGORY_MAP[tool.category].name}

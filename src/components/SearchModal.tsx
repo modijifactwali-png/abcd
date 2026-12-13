@@ -3,7 +3,7 @@ import { Search, X, ArrowRight, Clock } from 'lucide-react';
 import { CATEGORY_MAP, TOOL_MAP, TOOLS, searchTools } from '../data/toolsCatalog';
 import { Link, useRouter } from '../lib/router';
 import { useRecentToolSlugs, useShortcutHint } from '../lib/platform';
-import { ToolIcon } from './ToolIcon';
+import { ToolBadgeIcon } from './ToolIcon';
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -164,7 +164,12 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                     onClick={onClose}
                     className="flex items-center gap-2.5 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-left text-xs font-semibold text-[#0F172A] hover:border-[#2563EB] hover:text-[#2563EB] transition-colors cursor-pointer"
                   >
-                    <ToolIcon name={tool.iconName} className="h-3.5 w-3.5 shrink-0 text-[#2563EB]" />
+                    <ToolBadgeIcon
+                      slug={tool.slug}
+                      category={tool.category}
+                      iconName={tool.iconName}
+                      size="xs"
+                    />
                     <span className="truncate">{tool.name}</span>
                   </Link>
                 ))}
@@ -209,9 +214,12 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                         isActive ? 'bg-blue-50/70' : 'hover:bg-slate-50'
                       }`}
                     >
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-[#2563EB]">
-                        <ToolIcon name={tool.iconName} className="h-4 w-4" />
-                      </span>
+                      <ToolBadgeIcon
+                        slug={tool.slug}
+                        category={tool.category}
+                        iconName={tool.iconName}
+                        size="sm"
+                      />
                       <span className="min-w-0 flex-1">
                         <span className="flex items-center gap-2">
                           <span className="font-semibold text-sm text-[#0F172A] truncate">

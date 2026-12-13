@@ -10,7 +10,7 @@ import {
 import { Link } from '../lib/router';
 import { useSEO } from '../lib/seo';
 import { Breadcrumbs } from '../components/Breadcrumbs';
-import { ToolIcon } from '../components/ToolIcon';
+import { ToolBadgeIcon } from '../components/ToolIcon';
 import { AdSlot } from '../components/AdSlot';
 
 export function AllToolsPage() {
@@ -134,9 +134,12 @@ export function AllToolsPage() {
               className="surface-card-interactive group flex flex-col rounded-xl p-6"
             >
               <div className="flex items-center gap-3.5">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[#2563EB] group-hover:bg-blue-50 transition-colors">
-                  <ToolIcon name={tool.iconName} className="h-5 w-5" />
-                </span>
+                <ToolBadgeIcon
+                  slug={tool.slug}
+                  category={tool.category}
+                  iconName={tool.iconName}
+                  size="md"
+                />
                 <div className="min-w-0">
                   <p className="text-xs font-medium text-[#2563EB]">
                     {CATEGORY_MAP[tool.category].name}

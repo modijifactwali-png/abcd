@@ -6,7 +6,7 @@ import { Link } from '../lib/router';
 import { useSEO } from '../lib/seo';
 import { recordRecentTool } from '../lib/platform';
 import { Breadcrumbs } from './Breadcrumbs';
-import { ToolIcon } from './ToolIcon';
+import { ToolBadgeIcon } from './ToolIcon';
 import { AdSlot } from './AdSlot';
 
 interface ToolPageLayoutProps {
@@ -61,12 +61,13 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
       {/* B. Tool heading with relevant icon, category context, and clear intro */}
       <header className="mb-7">
         <div className="flex items-start gap-4">
-          <span
-            className="mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-blue-50/80 text-[#2563EB]"
-            aria-hidden="true"
-          >
-            <ToolIcon name={tool.iconName} className="h-6 w-6" />
-          </span>
+          <ToolBadgeIcon
+            slug={tool.slug}
+            category={tool.category}
+            iconName={tool.iconName}
+            size="lg"
+            className="mt-0.5"
+          />
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-[#64748B]">
               <Link to={category.path} className="text-[#2563EB] hover:underline">
@@ -285,9 +286,12 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
                   className="surface-card-interactive group flex flex-col rounded-xl p-5"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[#2563EB]">
-                      <ToolIcon name={rel.iconName} className="h-4 w-4" />
-                    </span>
+                    <ToolBadgeIcon
+                      slug={rel.slug}
+                      category={rel.category}
+                      iconName={rel.iconName}
+                      size="sm"
+                    />
                     <div className="min-w-0">
                       <h3 className="truncate text-sm font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
                         {rel.name}
