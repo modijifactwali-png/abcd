@@ -4,15 +4,15 @@ import { SITE_CONFIG } from '../config/siteConfig';
 import { BrandLogo } from './BrandLogo';
 
 const FOOTER_PRIORITY_SLUGS: ToolSlug[] = [
+  'chat-with-pdf',
+  'ai-resume-builder',
   'image-compressor',
-  'image-resizer',
   'image-to-pdf',
   'pdf-merger',
-  'pdf-compressor',
+  'pdf-ocr',
+  'invoice-generator',
   'loan-emi-calculator',
-  'percentage-calculator',
   'json-formatter',
-  'remove-duplicate-lines',
 ];
 
 export function Footer() {
@@ -129,7 +129,7 @@ export function Footer() {
             © {SITE_CONFIG.copyrightYear} {SITE_CONFIG.brandName}. All rights reserved.
           </p>
           <p>
-            Files uploaded to browser tools are processed locally on your device.
+            Browser tools process files locally on your device; AI Hub tools run statelessly with zero document storage.
           </p>
         </div>
       </div>

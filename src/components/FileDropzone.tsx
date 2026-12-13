@@ -4,9 +4,12 @@ import { Upload, Plus } from 'lucide-react';
 interface FileDropzoneProps {
   accept: string;
   multiple?: boolean;
-  label: string;
-  hint: string;
-  onFiles: (files: FileList | File[]) => void;
+  label?: string;
+  hint?: string;
+  title?: string;
+  subtitle?: string;
+  maxSizeBytes?: number;
+  onFiles: (files: File[]) => void;
   disabled?: boolean;
   compact?: boolean;
 }
@@ -16,12 +19,25 @@ export function FileDropzone({
   multiple = false,
   label,
   hint,
+  title,
+  subtitle,
+  maxSizeBytes,
   onFiles,
   disabled = false,
   compact = false,
 }: FileDropzoneProps) {
+  const displayLabel = label ?? title ?? 'Drop files here';
+  const displayHint = hint ?? subtitle ?? '';
   const inputRef = useRef<HTMLInputElement>(null);
   const [isDragging, setIsDragging] = useState(false);
+
+  const emitFiles = (list: FileList) => {
+    const arr = Array.from(list);
+    const filtered = maxSizeBytes ? arr.filter((f) => f.size <= maxSizeBytes) : arr;
+    if (filtered.length > 0) {
+      onFiles(filtered);
+    }
+  };
 
   const handleDragOver = (e: React.DragEvent) => {
     e.preventDefault();
@@ -38,13 +54,13 @@ export function FileDropzone({
     setIsDragging(false);
     if (disabled) return;
     if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-      onFiles(e.dataTransfer.files);
+      emitFiles(e.dataTransfer.files);
     }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
-      onFiles(e.target.files);
+      emitFiles(e.target.files);
       e.target.value = '';
     }
   };
@@ -65,7 +81,7 @@ export function FileDropzone({
       <div
         role="button"
         tabIndex={disabled ? -1 : 0}
-        aria-label={label}
+        aria-label={displayLabel}
         aria-disabled={disabled}
         onClick={handleTrigger}
         onKeyDown={handleKeyDown}
@@ -92,8 +108,8 @@ export function FileDropzone({
             <Plus className="h-4 w-4" aria-hidden="true" />
           </span>
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-[#0F172A]">{label}</p>
-            <p className="truncate text-xs text-[#64748B]">{hint}</p>
+            <p className="truncate text-sm font-semibold text-[#0F172A]">{displayLabel}</p>
+            <p className="truncate text-xs text-[#64748B]">{displayHint}</p>
           </div>
         </div>
         <span className="btn-secondary pointer-events-none py-1.5 px-3.5 text-xs">
@@ -107,7 +123,7 @@ export function FileDropzone({
     <div
       role="button"
       tabIndex={disabled ? -1 : 0}
-      aria-label={label}
+      aria-label={displayLabel}
       aria-disabled={disabled}
       onClick={handleTrigger}
       onKeyDown={handleKeyDown}
@@ -138,8 +154,8 @@ export function FileDropzone({
       >
         <Upload className="h-5 w-5" aria-hidden="true" />
       </span>
-      <p className="mt-4 text-sm sm:text-[15px] font-semibold text-[#0F172A]">{label}</p>
-      <p className="mt-1.5 max-w-lg text-xs leading-relaxed text-[#64748B]">{hint}</p>
+      <p className="mt-4 text-sm sm:text-[15px] font-semibold text-[#0F172A]">{displayLabel}</p>
+      <p className="mt-1.5 max-w-lg text-xs leading-relaxed text-[#64748B]">{displayHint}</p>
       <span className="btn-primary mt-5 pointer-events-none text-xs sm:text-sm py-2 px-4">
         Select {multiple ? 'Files' : 'File'}
       </span>

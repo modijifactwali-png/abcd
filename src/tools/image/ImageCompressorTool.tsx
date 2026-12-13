@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Download, RotateCcw, AlertCircle, AlertTriangle, CheckCircle2, Loader2 } from 'lucide-react';
 import { FileDropzone } from '../../components/FileDropzone';
+import { NextStepChain } from '../../components/NextStepChain';
 import {
   ACCEPTED_IMAGE_TYPES,
   MAX_IMAGE_BYTES,
@@ -9,6 +10,7 @@ import {
   loadImageElement,
   sanitizeBaseName,
 } from '../../lib/fileUtils';
+import { consumeToolHandoff } from '../../lib/toolHandoff';
 import { useToast } from '../../lib/toast';
 
 type OutputFormat = 'image/webp' | 'image/jpeg' | 'image/png';
@@ -38,7 +40,7 @@ const FORMAT_LABELS: Record<OutputFormat, { label: string; ext: string }> = {
   'image/png': { label: 'PNG (Lossless)', ext: 'png' },
 };
 
-const TARGET_KB_PRESETS = [50, 100, 200, 500];
+const TARGET_KB_PRESETS = [20, 50, 100, 200, 500];
 
 function encodeCanvas(
   img: HTMLImageElement,
@@ -71,16 +73,34 @@ function encodeCanvas(
   });
 }
 
-export function ImageCompressorTool() {
+export interface ImageCompressorToolProps {
+  initialMode?: CompressionMode;
+  initialTargetKb?: number;
+  initialFormat?: OutputFormat;
+  presetLabel?: string;
+}
+
+export function ImageCompressorTool({
+  initialMode,
+  initialTargetKb,
+  initialFormat,
+  presetLabel,
+}: ImageCompressorToolProps = {}) {
   const { showToast } = useToast();
   const [source, setSource] = useState<LoadedSource | null>(null);
-  const [mode, setMode] = useState<CompressionMode>('quality');
+  const [mode, setMode] = useState<CompressionMode>(initialMode ?? 'quality');
   const [quality, setQuality] = useState<number>(78);
-  const [targetKb, setTargetKb] = useState<number>(100);
-  const [format, setFormat] = useState<OutputFormat>('image/jpeg');
+  const [targetKb, setTargetKb] = useState<number>(initialTargetKb ?? 100);
+  const [format, setFormat] = useState<OutputFormat>(initialFormat ?? 'image/jpeg');
   const [result, setResult] = useState<CompressedResult | null>(null);
   const [processing, setProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (initialMode) setMode(initialMode);
+    if (initialTargetKb) setTargetKb(initialTargetKb);
+    if (initialFormat) setFormat(initialFormat);
+  }, [initialMode, initialTargetKb, initialFormat]);
 
   useEffect(() => {
     return () => {
@@ -93,6 +113,15 @@ export function ImageCompressorTool() {
       if (result?.url) URL.revokeObjectURL(result.url);
     };
   }, [result?.url]);
+
+  useEffect(() => {
+    const handoff = consumeToolHandoff('/image-compressor/');
+    if (handoff) {
+      void handleFiles([handoff.file]);
+      showToast(`Loaded image from ${handoff.fromTool}`);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const compressImage = useCallback(
     async (
@@ -249,7 +278,8 @@ export function ImageCompressorTool() {
         height: img.naturalHeight,
       };
       const defaultFormat: OutputFormat =
-        file.type === 'image/jpeg' || file.type === 'image/jpg' ? 'image/jpeg' : 'image/webp';
+        initialFormat ??
+        (file.type === 'image/jpeg' || file.type === 'image/jpg' ? 'image/jpeg' : 'image/webp');
       setSource(nextSource);
       setFormat(defaultFormat);
       await compressImage(nextSource, mode, quality, targetKb, defaultFormat);
@@ -279,9 +309,9 @@ export function ImageCompressorTool() {
     setSource(null);
     setResult(null);
     setQuality(78);
-    setTargetKb(100);
-    setMode('quality');
-    setFormat('image/jpeg');
+    setTargetKb(initialTargetKb ?? 100);
+    setMode(initialMode ?? 'quality');
+    setFormat(initialFormat ?? 'image/jpeg');
     setError(null);
   };
 
@@ -294,6 +324,15 @@ export function ImageCompressorTool() {
 
   return (
     <div className="space-y-6">
+      {presetLabel && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-200 bg-blue-50/70 px-4 py-2.5 text-xs text-[#1E3A8A]">
+          <span>
+            <strong className="font-bold">{presetLabel}</strong> — Target File Size mode is pre-configured to{' '}
+            <strong className="font-mono font-bold">{targetKb} KB</strong> (JPG). Just drop your photo below.
+          </span>
+        </div>
+      )}
+
       {/* Mode switcher available even before upload so 100KB visitors see it immediately */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-[#F8FAFC] p-3">
         <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Compression mode">
@@ -595,6 +634,26 @@ export function ImageCompressorTool() {
               Download Compressed Image
             </button>
           </div>
+
+          {result && !processing && (
+            <NextStepChain
+              fromTool="Image Compressor"
+              getFile={() => {
+                const ext = FORMAT_LABELS[result.format].ext;
+                const suffix = mode === 'target-kb' ? `-${targetKb}kb` : '-compressed';
+                return new File(
+                  [result.blob],
+                  `${sanitizeBaseName(source.file.name)}${suffix}.${ext}`,
+                  { type: result.format }
+                );
+              }}
+              targets={[
+                { label: 'Convert to PDF', path: '/image-to-pdf/' },
+                { label: 'Resize Dimensions', path: '/image-resizer/' },
+                { label: 'Add Watermark', path: '/image-watermark-tool/' },
+              ]}
+            />
+          )}
         </div>
       )}
     </div>

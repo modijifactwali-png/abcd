@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import JSZip from 'jszip';
-import { Copy, Download, Lock, Unlock, RefreshCw, Upload, RotateCcw } from 'lucide-react';
+import { Copy, Download, Lock, Unlock, RefreshCw, Upload, RotateCcw, Award, Share2, MessageCircle } from 'lucide-react';
 import { copyTextToClipboard, downloadBlob, loadImageElement } from '../../lib/fileUtils';
 import { useToast } from '../../lib/toast';
 
@@ -619,13 +619,175 @@ const TYPING_PASSAGES = [
   'Great tools feel quiet, predictable, and dependable from the very first click. When every button has a clear purpose and every layout respects your focus, routine digital chores finish in seconds.',
 ];
 
+function getTypingTier(wpm: number, accuracy: number): { label: string; color: string; bg: string } {
+  if (wpm >= 75 && accuracy >= 95) return { label: 'Elite Pro Typist', color: '#7C3AED', bg: '#F5F3FF' };
+  if (wpm >= 55 && accuracy >= 92) return { label: 'Fast & Exam Ready', color: '#16A34A', bg: '#F0FDF4' };
+  if (wpm >= 35 && accuracy >= 88) return { label: 'SSC / Office Qualified', color: '#2563EB', bg: '#EFF6FF' };
+  return { label: 'Building Speed', color: '#D97706', bg: '#FFFBEB' };
+}
+
+async function renderTypingScoreCardBlob(opts: {
+  wpm: number;
+  rawWpm: number;
+  accuracy: number;
+  correctChars: number;
+  totalChars: number;
+  durationSec: number;
+  candidateName: string;
+}): Promise<Blob> {
+  const W = 1200;
+  const H = 675;
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas unavailable');
+
+  const roundRect = (x: number, y: number, w: number, h: number, r: number) => {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  };
+
+  // Clean architectural light card background
+  const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+  bgGrad.addColorStop(0, '#F8FAFC');
+  bgGrad.addColorStop(1, '#EFF6FF');
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Outer frame
+  roundRect(36, 36, W - 72, H - 72, 28);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fill();
+  ctx.strokeStyle = '#DBEAFE';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // Top blue brand ribbon
+  ctx.save();
+  roundRect(36, 36, W - 72, 118, 28);
+  ctx.clip();
+  const topGrad = ctx.createLinearGradient(36, 36, W - 36, 154);
+  topGrad.addColorStop(0, '#1D4ED8');
+  topGrad.addColorStop(1, '#2563EB');
+  ctx.fillStyle = topGrad;
+  ctx.fillRect(36, 36, W - 72, 118);
+  ctx.restore();
+
+  // Header brand + badge
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '800 32px Manrope, Plus Jakarta Sans, sans-serif';
+  ctx.fillText('Toolixoo Typing Speed Result', 76, 98);
+  ctx.fillStyle = '#BFDBFE';
+  ctx.font = '600 18px Plus Jakarta Sans, sans-serif';
+  const dateLabel = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+  ctx.fillText(
+    opts.candidateName.trim()
+      ? `${opts.candidateName.trim()}  •  ${opts.durationSec}s Test  •  ${dateLabel}`
+      : `${opts.durationSec}s Live Typing Test  •  ${dateLabel}`,
+    76,
+    130
+  );
+
+  // Tier pill on top right
+  const tier = getTypingTier(opts.wpm, opts.accuracy);
+  ctx.font = '700 18px Plus Jakarta Sans, sans-serif';
+  const tierW = ctx.measureText(tier.label).width + 44;
+  roundRect(W - 76 - tierW, 72, tierW, 44, 22);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fill();
+  ctx.fillStyle = tier.color;
+  ctx.textAlign = 'center';
+  ctx.fillText(tier.label, W - 76 - tierW / 2, 100);
+  ctx.textAlign = 'left';
+
+  // Primary metric cards (WPM, Accuracy, Raw WPM, Characters)
+  const cards = [
+    { label: 'NET SPEED', value: `${opts.wpm} WPM`, sub: 'Verified words / min', accent: '#2563EB', bg: '#EFF6FF', border: '#BFDBFE' },
+    { label: 'ACCURACY', value: `${opts.accuracy.toFixed(1)}%`, sub: `${opts.correctChars} / ${opts.totalChars} chars`, accent: '#16A34A', bg: '#F0FDF4', border: '#BBF7D0' },
+    { label: 'RAW SPEED', value: `${opts.rawWpm} WPM`, sub: 'Gross keystrokes', accent: '#0F172A', bg: '#F8FAFC', border: '#E2E8F0' },
+    { label: 'DURATION', value: `${opts.durationSec}s`, sub: 'Timed session', accent: '#475569', bg: '#F8FAFC', border: '#E2E8F0' },
+  ];
+
+  const cardGap = 22;
+  const cardW = (W - 152 - cardGap * 3) / 4;
+  cards.forEach((c, idx) => {
+    const x = 76 + idx * (cardW + cardGap);
+    const y = 200;
+    const h = 215;
+    roundRect(x, y, cardW, h, 20);
+    ctx.fillStyle = c.bg;
+    ctx.fill();
+    ctx.strokeStyle = c.border;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#64748B';
+    ctx.font = '700 15px Plus Jakarta Sans, sans-serif';
+    ctx.fillText(c.label, x + 22, y + 42);
+
+    ctx.fillStyle = c.accent;
+    ctx.font = '800 44px JetBrains Mono, monospace';
+    ctx.fillText(c.value, x + 22, y + 122);
+
+    ctx.fillStyle = '#475569';
+    ctx.font = '500 16px Plus Jakarta Sans, sans-serif';
+    ctx.fillText(c.sub, x + 22, y + 178);
+  });
+
+  // SSC/Exam Benchmark bar
+  roundRect(76, 448, W - 152, 86, 16);
+  ctx.fillStyle = '#F8FAFC';
+  ctx.fill();
+  ctx.strokeStyle = '#E2E8F0';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  ctx.fillStyle = '#0F172A';
+  ctx.font = '700 18px Plus Jakarta Sans, sans-serif';
+  const examNote =
+    opts.wpm >= 35 && opts.accuracy >= 90
+      ? 'Meets standard SSC CGL / CHSL English typing benchmark (35+ WPM)'
+      : 'Keep practicing! Standard SSC CGL / CHSL English benchmark is 35 WPM at 90%+ accuracy';
+  ctx.fillText(examNote, 102, 498);
+
+  // Subtle footer URL branding
+  ctx.fillStyle = '#64748B';
+  ctx.font = '600 17px Plus Jakarta Sans, sans-serif';
+  ctx.fillText('Test your typing speed free at', 76, 594);
+  ctx.fillStyle = '#2563EB';
+  ctx.font = '700 18px JetBrains Mono, monospace';
+  ctx.fillText('toolixoo.com/typing-speed-test/', 326, 594);
+
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#94A3B8';
+  ctx.font = '600 15px Plus Jakarta Sans, sans-serif';
+  ctx.fillText('100% Browser-Local • Toolixoo', W - 76, 594);
+  ctx.textAlign = 'left';
+
+  return new Promise<Blob>((resolve, reject) => {
+    canvas.toBlob((blob) => {
+      if (blob) resolve(blob);
+      else reject(new Error('Failed to generate score card PNG'));
+    }, 'image/png');
+  });
+}
+
 export function TypingSpeedTestTool() {
+  const { showToast } = useToast();
   const [duration, setDuration] = useState(60);
   const [passageIdx, setPassageIdx] = useState(0);
   const [typed, setTyped] = useState('');
   const [startedAt, setStartedAt] = useState<number | null>(null);
   const [remaining, setRemaining] = useState(60);
   const [finished, setFinished] = useState(false);
+  const [candidateName, setCandidateName] = useState('');
+  const [exportingCard, setExportingCard] = useState(false);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
 
   const passage = TYPING_PASSAGES[passageIdx];
@@ -666,8 +828,79 @@ export function TypingSpeedTestTool() {
     const accuracy = typed.length > 0 ? (correct / typed.length) * 100 : 100;
     const elapsedSec = startedAt ? Math.max(1, finished && remaining === 0 ? duration : (Date.now() - startedAt) / 1000) : 0;
     const wpm = elapsedSec > 0 ? Math.round((correct / 5) / (elapsedSec / 60)) : 0;
-    return { correct, accuracy, wpm };
+    const rawWpm = elapsedSec > 0 ? Math.round((typed.length / 5) / (elapsedSec / 60)) : 0;
+    return { correct, accuracy, wpm, rawWpm };
   }, [typed, passage, startedAt, finished, remaining, duration]);
+
+  const tier = getTypingTier(stats.wpm, stats.accuracy);
+
+  const buildShareText = () => {
+    const who = candidateName.trim() ? ` (${candidateName.trim()})` : '';
+    return [
+      `⌨️ Typing Speed Result${who}`,
+      `⚡ Speed: ${stats.wpm} WPM | 🎯 Accuracy: ${stats.accuracy.toFixed(1)}%`,
+      `🏆 Level: ${tier.label} (${duration}s test)`,
+      `Beat my speed free: https://toolixoo.com/typing-speed-test/`,
+    ].join('\n');
+  };
+
+  const handleDownloadScoreCard = async () => {
+    setExportingCard(true);
+    try {
+      const blob = await renderTypingScoreCardBlob({
+        wpm: stats.wpm,
+        rawWpm: stats.rawWpm,
+        accuracy: stats.accuracy,
+        correctChars: stats.correct,
+        totalChars: typed.length,
+        durationSec: duration,
+        candidateName,
+      });
+      downloadBlob(blob, `toolixoo-typing-${stats.wpm}wpm.png`);
+      showToast('Downloaded Typing Speed Score Card PNG');
+    } catch {
+      showToast('Could not generate score card', 'info');
+    } finally {
+      setExportingCard(false);
+    }
+  };
+
+  const handleCopyResult = async () => {
+    const ok = await copyTextToClipboard(buildShareText());
+    if (ok) showToast('Typing result copied to clipboard');
+  };
+
+  const handleNativeShare = async () => {
+    const text = buildShareText();
+    try {
+      const blob = await renderTypingScoreCardBlob({
+        wpm: stats.wpm,
+        rawWpm: stats.rawWpm,
+        accuracy: stats.accuracy,
+        correctChars: stats.correct,
+        totalChars: typed.length,
+        durationSec: duration,
+        candidateName,
+      });
+      const file = new File([blob], `toolixoo-typing-${stats.wpm}wpm.png`, { type: 'image/png' });
+      if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ title: `My Typing Speed: ${stats.wpm} WPM`, text, files: [file] });
+        return;
+      }
+      if (navigator.share) {
+        await navigator.share({
+          title: `My Typing Speed: ${stats.wpm} WPM`,
+          text,
+          url: 'https://toolixoo.com/typing-speed-test/',
+        });
+        return;
+      }
+      await copyTextToClipboard(text);
+      showToast('Result copied! Paste on WhatsApp or Telegram.');
+    } catch {
+      // user cancelled share dialog
+    }
+  };
 
   return (
     <div className="space-y-5">
@@ -729,6 +962,75 @@ export function TypingSpeedTestTool() {
         placeholder="Click here and start typing the passage above — the timer starts automatically on your first keystroke..."
         className="w-full rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-4 text-sm font-mono text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB] disabled:bg-[#F8FAFC]"
       />
+
+      {/* Shareable Typing Speed Score Card (appears as soon as user finishes OR types 20+ chars) */}
+      {(finished || typed.length >= 25) && (
+        <div className="rounded-2xl border border-blue-200 bg-blue-50/50 p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#2563EB] text-white">
+                <Award className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="text-sm font-bold text-[#0F172A]">
+                  {finished ? 'Test Complete — Share Your WPM Score Card!' : 'Live Score Card Ready'}
+                </p>
+                <p className="text-xs text-[#475569]">
+                  {stats.wpm} WPM Net · {stats.rawWpm} WPM Raw · {stats.accuracy.toFixed(1)}% Accuracy ·{' '}
+                  <strong style={{ color: tier.color }}>{tier.label}</strong>
+                </p>
+              </div>
+            </div>
+
+            <input
+              type="text"
+              value={candidateName}
+              onChange={(e) => setCandidateName(e.target.value)}
+              placeholder="Optional: Your Name on Card"
+              maxLength={40}
+              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs text-[#0F172A] placeholder:text-slate-400 focus:border-[#2563EB] focus:outline-none sm:w-52"
+            />
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleDownloadScoreCard}
+              disabled={exportingCard}
+              className="btn-primary px-4 py-2 text-xs"
+            >
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              {exportingCard ? 'Creating PNG...' : 'Download Score Card (PNG)'}
+            </button>
+            <a
+              href={`https://wa.me/?text=${encodeURIComponent(buildShareText())}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#16A34A] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#15803D] transition-colors"
+            >
+              <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+              Share on WhatsApp
+            </a>
+            <button
+              type="button"
+              onClick={handleNativeShare}
+              className="btn-secondary px-3.5 py-2 text-xs"
+            >
+              <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+              Share Card
+            </button>
+            <button
+              type="button"
+              onClick={handleCopyResult}
+              className="btn-secondary px-3.5 py-2 text-xs"
+            >
+              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+              Copy Score
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
+

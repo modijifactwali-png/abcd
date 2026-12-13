@@ -20,7 +20,13 @@ import { PDFDocument } from 'pdf-lib';
 import { downloadBlob, sanitizeBaseName } from '../../lib/fileUtils';
 import { useToast } from '../../lib/toast';
 
-type ExamFolderId = 'ssc' | 'upsc' | 'banking' | 'railway' | 'engmed' | 'state';
+export type ExamFolderId = 'ssc' | 'upsc' | 'banking' | 'railway' | 'engmed' | 'state';
+
+export interface NegativeMarkingCalculatorToolProps {
+  initialFolder?: ExamFolderId;
+  initialPresetId?: string;
+  shareUrlOverride?: string;
+}
 
 interface ExamPreset {
   id: string;
@@ -473,23 +479,38 @@ async function renderScoreSheetBlob(
   });
 }
 
-export function NegativeMarkingCalculatorTool() {
+export function NegativeMarkingCalculatorTool({
+  initialFolder,
+  initialPresetId,
+  shareUrlOverride,
+}: NegativeMarkingCalculatorToolProps = {}) {
   const { showToast } = useToast();
 
+  const defaultPreset =
+    EXAM_PRESETS.find((p) => p.id === initialPresetId) ??
+    EXAM_PRESETS.find((p) => p.id === 'ssc-cgl-t1')!;
+  const canonicalShareUrl = shareUrlOverride || 'https://toolixoo.com/negative-marking-calculator/';
+
   // Folder & Exam Selection
-  const [activeFolder, setActiveFolder] = useState<ExamFolderId>('ssc');
-  const [activePresetId, setActivePresetId] = useState<string>('ssc-cgl-t1');
-  const [customExamName, setCustomExamName] = useState<string>('SSC CGL Tier-1');
+  const [activeFolder, setActiveFolder] = useState<ExamFolderId>(
+    initialFolder ?? defaultPreset.folder
+  );
+  const [activePresetId, setActivePresetId] = useState<string>(defaultPreset.id);
+  const [customExamName, setCustomExamName] = useState<string>(defaultPreset.label);
   const [studentName, setStudentName] = useState<string>('');
 
   // Exam Score Inputs
-  const [totalQuestions, setTotalQuestions] = useState<string>('100');
-  const [maxMarks, setMaxMarks] = useState<string>('200');
-  const [attemptedQuestions, setAttemptedQuestions] = useState<string>('78');
-  const [wrongAnswers, setWrongAnswers] = useState<string>('14');
-  const [ratioOption, setRatioOption] = useState<string>('0.25');
+  const [totalQuestions, setTotalQuestions] = useState<string>(String(defaultPreset.totalQuestions));
+  const [maxMarks, setMaxMarks] = useState<string>(String(defaultPreset.maxMarks));
+  const [attemptedQuestions, setAttemptedQuestions] = useState<string>(
+    String(Math.round(defaultPreset.totalQuestions * 0.78))
+  );
+  const [wrongAnswers, setWrongAnswers] = useState<string>(
+    String(Math.round(defaultPreset.totalQuestions * 0.14))
+  );
+  const [ratioOption, setRatioOption] = useState<string>(defaultPreset.ratioValue);
   const [customPenaltyMarks, setCustomPenaltyMarks] = useState<string>('0.5');
-  const [passingPct, setPassingPct] = useState<string>('35');
+  const [passingPct, setPassingPct] = useState<string>(String(defaultPreset.passingPct));
   const [hasCalculated, setHasCalculated] = useState<boolean>(true);
   const [exportingSheet, setExportingSheet] = useState<boolean>(false);
 
@@ -613,7 +634,7 @@ export function NegativeMarkingCalculatorTool() {
       `🏆 Status: ${calc.passed ? 'PASS' : 'FAIL'} | 🎯 Accuracy: ${fmtNum(calc.accuracyPct, 1)}%`,
       `📝 Correct: ${calc.correct} | ❌ Wrong: ${calc.wrong} | ⏭️ Skipped: ${calc.unattempted}`,
       `➕ Positive: +${fmtNum(calc.positiveMarks)} | ➖ Negative (${calc.ratioLabel}): -${fmtNum(calc.negativeMarks)}`,
-      `Check yours free: https://toolixoo.com/negative-marking-calculator/`,
+      `Check yours free: ${canonicalShareUrl}`,
     ].join('\n');
   };
 
@@ -748,7 +769,7 @@ export function NegativeMarkingCalculatorTool() {
         await navigator.share({
           title: `${customExamName.trim() || 'Exam'} Score Sheet`,
           text,
-          url: 'https://toolixoo.com/negative-marking-calculator/',
+          url: canonicalShareUrl,
         });
         return;
       }
@@ -781,7 +802,7 @@ export function NegativeMarkingCalculatorTool() {
   }, [calculation]);
 
   const encodedShareText = calculation.valid ? encodeURIComponent(buildShareText(calculation)) : '';
-  const shareUrl = encodeURIComponent('https://toolixoo.com/negative-marking-calculator/');
+  const shareUrl = encodeURIComponent(canonicalShareUrl);
 
   return (
     <div className="space-y-6">

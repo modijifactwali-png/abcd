@@ -1,6 +1,7 @@
 import { EXTRA_TOOLS } from './extraToolsCatalog';
 
 export type CategoryId =
+  | 'ai-tools'
   | 'image-tools'
   | 'pdf-tools'
   | 'video-tools'
@@ -43,6 +44,7 @@ export type ToolSlug =
   | 'pdf-page-numbering'
   | 'pdf-viewer'
   | 'pdf-text-extractor'
+  | 'pdf-converter'
   | 'negative-marking-calculator'
   | 'percentage-calculator'
   | 'age-calculator'
@@ -110,7 +112,43 @@ export type ToolSlug =
   | 'hashtag-generator'
   | 'social-media-character-counter'
   | 'youtube-rpm-calculator'
-  | 'instagram-engagement-rate-calculator';
+  | 'instagram-engagement-rate-calculator'
+  // AI Productivity Tools (6)
+  | 'chat-with-pdf'
+  | 'ai-resume-builder'
+  | 'ai-email-writer'
+  | 'ai-meeting-notes'
+  | 'ai-text-summarizer'
+  | 'ai-grammar-checker'
+  // Advanced Document & File Tools (6)
+  | 'pdf-ocr'
+  | 'epub-converter'
+  | 'pdf-form-filler'
+  | 'markdown-to-docx'
+  | 'excel-to-csv-json'
+  | 'pdf-compare'
+  // Advanced Image Tools (6)
+  | 'heic-to-jpg'
+  | 'svg-to-png'
+  | 'image-to-text-ocr'
+  | 'photo-collage-maker'
+  | 'bulk-image-resizer'
+  | 'image-to-svg-converter'
+  // Advanced Video & Audio Tools (5)
+  | 'video-trimmer'
+  | 'audio-converter'
+  | 'audio-trimmer'
+  | 'video-frame-extractor'
+  | 'audio-merger'
+  // Advanced Developer & Data Tools (5)
+  | 'csv-to-json'
+  | 'xml-formatter'
+  | 'sql-formatter'
+  | 'cron-expression-generator'
+  | 'color-contrast-checker'
+  // Business & Productivity Tools (2)
+  | 'invoice-generator'
+  | 'time-zone-meeting-planner';
 
 export interface CategoryMeta {
   id: CategoryId;
@@ -156,6 +194,18 @@ export interface ToolMeta extends RawToolMeta {
 }
 
 export const CATEGORIES: CategoryMeta[] = [
+  {
+    id: 'ai-tools',
+    name: 'AI Tools Hub',
+    path: '/ai-tools/',
+    shortDescription: 'Chat with multi-page PDFs, build ATS resumes, draft emails, summarize text, extract meeting notes, and check grammar with AI.',
+    longDescription:
+      'Accelerate writing, document analysis, and daily workflows with Toolixoo AI Tools. Local PDF parsing meets focused AI assistance with no sign-up walls or document storage.',
+    seoTitle: 'AI Tools Hub — Free AI PDF Chat, Resume Builder & Writer | Toolixoo',
+    seoDescription:
+      'Use Toolixoo AI Tools Hub for Chat with PDF, AI Resume Builder, AI Email Writer, AI Meeting Notes, AI Text Summarizer, and AI Grammar Assistant free online.',
+    iconName: 'Sparkles',
+  },
   {
     id: 'image-tools',
     name: 'Image Tools',

@@ -26,6 +26,7 @@ import {
 } from '../../lib/fileUtils';
 import { md5Bytes, bytesToHex, rc4 } from '../../lib/cryptoHash';
 import { pdfjsLib } from '../../lib/pdfjsSetup';
+import { consumeToolHandoff } from '../../lib/toolHandoff';
 import { useToast } from '../../lib/toast';
 
 /* ============================================================================
@@ -259,6 +260,15 @@ export function PdfPasswordProtectionTool() {
   const [ownerPassword, setOwnerPassword] = useState('');
   const [processing, setProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const handoff = consumeToolHandoff('/pdf-password-protection/');
+    if (handoff) {
+      void handleFiles([handoff.file]);
+      showToast(`Loaded PDF from ${handoff.fromTool}`);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleFiles = async (files: FileList | File[]) => {
     const picked = files[0];
@@ -549,20 +559,169 @@ export function PdfUnlockerTool() {
 }
 
 /* ============================================================================
- * 3. PDF WATERMARK TOOL
+ * 3. PDF WATERMARK TOOL (WITH REAL-TIME LIVE PDF PAGE PREVIEW)
  * ============================================================================ */
+
+type PdfWatermarkPos =
+  | 'top-left'
+  | 'top-center'
+  | 'top-right'
+  | 'middle-left'
+  | 'center'
+  | 'middle-right'
+  | 'bottom-left'
+  | 'bottom-center'
+  | 'bottom-right'
+  | 'tiled';
+
+type PdfWatermarkScope = 'all' | 'first' | 'odd' | 'even';
+
+const WATERMARK_POS_GRID: Array<{ id: PdfWatermarkPos; label: string; short: string }> = [
+  { id: 'top-left', label: 'Top Left', short: 'TL' },
+  { id: 'top-center', label: 'Top Center', short: 'TC' },
+  { id: 'top-right', label: 'Top Right', short: 'TR' },
+  { id: 'middle-left', label: 'Middle Left', short: 'ML' },
+  { id: 'center', label: 'Center', short: 'C' },
+  { id: 'middle-right', label: 'Middle Right', short: 'MR' },
+  { id: 'bottom-left', label: 'Bottom Left', short: 'BL' },
+  { id: 'bottom-center', label: 'Bottom Center', short: 'BC' },
+  { id: 'bottom-right', label: 'Bottom Right', short: 'BR' },
+];
+
+const WATERMARK_COLOR_PRESETS = ['#2563EB', '#DC2626', '#0F172A', '#475569', '#059669', '#7C3AED'];
+
+function shouldApplyToPage(pageIndex1Based: number, scope: PdfWatermarkScope): boolean {
+  if (scope === 'all') return true;
+  if (scope === 'first') return pageIndex1Based === 1;
+  if (scope === 'odd') return pageIndex1Based % 2 === 1;
+  return pageIndex1Based % 2 === 0;
+}
+
+function getWatermarkCentersPdf(
+  width: number,
+  height: number,
+  pos: PdfWatermarkPos,
+  fontSize: number,
+  textLen: number
+): Array<{ cx: number; cy: number }> {
+  if (pos === 'tiled') {
+    const estW = Math.max(120, textLen * fontSize * 0.62);
+    const stepX = Math.max(170, estW + fontSize * 1.8);
+    const stepY = Math.max(120, fontSize * 3.1);
+    const pts: Array<{ cx: number; cy: number }> = [];
+    for (let y = stepY * 0.45; y < height + stepY * 0.25; y += stepY) {
+      for (let x = stepX * 0.35; x < width + stepX * 0.25; x += stepX) {
+        pts.push({ cx: x, cy: y });
+      }
+    }
+    return pts;
+  }
+
+  const padX = Math.max(54, Math.min(width * 0.2, width * 0.16));
+  const padY = Math.max(48, Math.min(height * 0.14, height * 0.12));
+
+  const cx = pos.endsWith('left')
+    ? padX
+    : pos.endsWith('right')
+    ? width - padX
+    : width / 2;
+
+  const cy = pos.startsWith('top')
+    ? height - padY
+    : pos.startsWith('bottom')
+    ? padY
+    : height / 2;
+
+  return [{ cx, cy }];
+}
 
 export function PdfWatermarkTool() {
   const { showToast } = useToast();
   const [file, setFile] = useState<File | null>(null);
   const [bytes, setBytes] = useState<ArrayBuffer | null>(null);
+  const [pdfDoc, setPdfDoc] = useState<pdfjsLib.PDFDocumentProxy | null>(null);
+  const [numPages, setNumPages] = useState(0);
+  const [previewPage, setPreviewPage] = useState(1);
+  const [pageSize, setPageSize] = useState<{ width: number; height: number }>({
+    width: 595,
+    height: 842,
+  });
+  const [renderingPreview, setRenderingPreview] = useState(false);
+
   const [text, setText] = useState('CONFIDENTIAL');
+  const [position, setPosition] = useState<PdfWatermarkPos>('center');
+  const [scope, setScope] = useState<PdfWatermarkScope>('all');
   const [fontSize, setFontSize] = useState(44);
-  const [opacity, setOpacity] = useState(25);
+  const [opacity, setOpacity] = useState(28);
   const [angle, setAngle] = useState(45);
   const [colorHex, setColorHex] = useState('#2563EB');
   const [processing, setProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const previewCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const loadingTaskRef = useRef<ReturnType<typeof pdfjsLib.getDocument> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      void loadingTaskRef.current?.destroy();
+    };
+  }, []);
+
+  useEffect(() => {
+    const handoff = consumeToolHandoff('/pdf-watermark-tool/');
+    if (handoff) {
+      void handleFiles([handoff.file]);
+      showToast(`Loaded PDF from ${handoff.fromTool}`);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Render the selected PDF page onto canvas once per page switch (watermark overlay updates live at 60fps via SVG)
+  useEffect(() => {
+    let cancelled = false;
+    let renderTask: { cancel: () => void; promise: Promise<void> } | null = null;
+
+    const renderPage = async () => {
+      if (!pdfDoc || !previewCanvasRef.current) return;
+      setRenderingPreview(true);
+      try {
+        const page = await pdfDoc.getPage(previewPage);
+        if (cancelled) return;
+        const baseVp = page.getViewport({ scale: 1 });
+        setPageSize({ width: baseVp.width, height: baseVp.height });
+
+        const targetMaxW = 680;
+        const renderScale = Math.min(2, Math.max(1, targetMaxW / baseVp.width));
+        const vp = page.getViewport({ scale: renderScale });
+
+        const canvas = previewCanvasRef.current;
+        if (!canvas || cancelled) return;
+        canvas.width = Math.max(1, Math.round(vp.width));
+        canvas.height = Math.max(1, Math.round(vp.height));
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        renderTask = page.render({ canvasContext: ctx, viewport: vp, canvas });
+        await renderTask.promise;
+      } catch {
+        // Ignore cancelled renders when user switches pages rapidly
+      } finally {
+        if (!cancelled) setRenderingPreview(false);
+      }
+    };
+
+    void renderPage();
+    return () => {
+      cancelled = true;
+      try {
+        renderTask?.cancel();
+      } catch {
+        // no-op
+      }
+    };
+  }, [pdfDoc, previewPage]);
 
   const handleFiles = async (files: FileList | File[]) => {
     const picked = files[0];
@@ -572,19 +731,42 @@ export function PdfWatermarkTool() {
       setError('Please select a PDF file.');
       return;
     }
+    if (picked.size > MAX_PDF_BYTES) {
+      setError('PDF exceeds 50 MB limit.');
+      return;
+    }
     try {
       const buf = await picked.arrayBuffer();
       await PDFDocument.load(buf);
+      void loadingTaskRef.current?.destroy();
+      const task = pdfjsLib.getDocument({ data: new Uint8Array(buf.slice(0)) });
+      loadingTaskRef.current = task;
+      const loadedPdf = await task.promise;
       setFile(picked);
       setBytes(buf);
+      setPdfDoc(loadedPdf);
+      setNumPages(loadedPdf.numPages);
+      setPreviewPage(1);
     } catch {
-      setError('Unable to read this PDF.');
+      setError('Unable to read this PDF. It may be encrypted or damaged.');
     }
+  };
+
+  const handleReset = () => {
+    void loadingTaskRef.current?.destroy();
+    loadingTaskRef.current = null;
+    setPdfDoc(null);
+    setFile(null);
+    setBytes(null);
+    setNumPages(0);
+    setPreviewPage(1);
+    setError(null);
   };
 
   const handleApply = async () => {
     if (!file || !bytes) return;
-    if (!text.trim()) {
+    const cleanText = text.trim();
+    if (!cleanText) {
       setError('Enter watermark text first.');
       return;
     }
@@ -596,20 +778,30 @@ export function PdfWatermarkTool() {
       const r = parseInt(colorHex.slice(1, 3), 16) / 255;
       const g = parseInt(colorHex.slice(3, 5), 16) / 255;
       const b = parseInt(colorHex.slice(5, 7), 16) / 255;
+      const rad = (angle * Math.PI) / 180;
+      const textWidth = font.widthOfTextAtSize(cleanText, fontSize);
+      const halfW = textWidth / 2;
+      const halfH = fontSize * 0.36;
 
-      for (const page of doc.getPages()) {
+      const pages = doc.getPages();
+      pages.forEach((page, idx) => {
+        if (!shouldApplyToPage(idx + 1, scope)) return;
         const { width, height } = page.getSize();
-        const textWidth = font.widthOfTextAtSize(text.trim(), fontSize);
-        page.drawText(text.trim(), {
-          x: Math.max(20, (width - textWidth * Math.cos((angle * Math.PI) / 180)) / 2),
-          y: height / 2,
-          size: fontSize,
-          font,
-          color: rgb(r, g, b),
-          opacity: opacity / 100,
-          rotate: degrees(angle),
-        });
-      }
+        const centers = getWatermarkCentersPdf(width, height, position, fontSize, cleanText.length);
+        for (const { cx, cy } of centers) {
+          const x = cx - halfW * Math.cos(rad) + halfH * Math.sin(rad);
+          const y = cy - halfW * Math.sin(rad) - halfH * Math.cos(rad);
+          page.drawText(cleanText, {
+            x,
+            y,
+            size: fontSize,
+            font,
+            color: rgb(r, g, b),
+            opacity: opacity / 100,
+            rotate: degrees(angle),
+          });
+        }
+      });
 
       const outBytes = await doc.save();
       const blob = new Blob([outBytes.buffer as ArrayBuffer], { type: 'application/pdf' });
@@ -623,6 +815,12 @@ export function PdfWatermarkTool() {
     }
   };
 
+  const cleanPreviewText = text.trim();
+  const pageHasWatermark = shouldApplyToPage(previewPage, scope);
+  const previewCenters = cleanPreviewText && pageHasWatermark
+    ? getWatermarkCentersPdf(pageSize.width, pageSize.height, position, fontSize, cleanPreviewText.length)
+    : [];
+
   return (
     <div className="space-y-6">
       {error && (
@@ -635,110 +833,308 @@ export function PdfWatermarkTool() {
       {!file ? (
         <FileDropzone
           accept="application/pdf,.pdf"
-          label="Drop a PDF document to stamp a text watermark on every page"
-          hint="Customizable text, opacity, angle, size, and color · Processed locally"
+          label="Drop a PDF document to preview and stamp a watermark live"
+          hint="Real-time PDF page preview · Customize position, tiled grid, opacity, angle, size, and color"
           onFiles={handleFiles}
         />
       ) : (
         <div className="space-y-5">
-          <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-xs">
-            <span className="font-semibold text-[#0F172A]">{file.name}</span>
+          {/* File Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-xs">
+            <span className="truncate font-semibold text-[#0F172A]">
+              {file.name}{' '}
+              <span className="font-normal text-[#64748B] tabular-nums">
+                · {numPages} {numPages === 1 ? 'page' : 'pages'} · {formatBytes(file.size)}
+              </span>
+            </span>
             <button
               type="button"
-              onClick={() => {
-                setFile(null);
-                setBytes(null);
-              }}
+              onClick={handleReset}
               className="btn-secondary py-1.5 px-3 text-xs"
             >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               Change PDF
             </button>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <div>
-              <label htmlFor="pdf-wm-text" className="block text-xs font-semibold text-[#0F172A]">
-                Watermark Text
-              </label>
-              <input
-                id="pdf-wm-text"
-                type="text"
-                value={text}
-                onChange={(e) => setText(e.target.value)}
-                className="input-field mt-1.5 text-sm"
-              />
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
+            {/* LIVE INTERACTIVE PDF PAGE PREVIEW */}
+            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white lg:col-span-7">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-[#F8FAFC] px-4 py-2.5 text-xs">
+                <span className="inline-flex items-center gap-2 font-semibold text-[#0F172A]">
+                  <span className="h-2 w-2 rounded-full bg-[#16A34A]" aria-hidden="true" />
+                  Live PDF Preview
+                </span>
+
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setPreviewPage((p) => Math.max(1, p - 1))}
+                    disabled={previewPage <= 1}
+                    aria-label="Previous preview page"
+                    className="rounded-md border border-slate-200 bg-white p-1 text-[#0F172A] hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+                  >
+                    <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                  <span className="min-w-[80px] text-center font-mono text-[11px] font-semibold text-[#475569] tabular-nums">
+                    Page {previewPage} / {numPages}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setPreviewPage((p) => Math.min(numPages, p + 1))}
+                    disabled={previewPage >= numPages}
+                    aria-label="Next preview page"
+                    className="rounded-md border border-slate-200 bg-white p-1 text-[#0F172A] hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+                  >
+                    <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="relative flex min-h-[380px] items-center justify-center bg-slate-100/80 p-4 sm:p-6">
+                <div className="relative inline-block max-w-full overflow-hidden rounded-md bg-white shadow-lg ring-1 ring-slate-900/10">
+                  <canvas
+                    ref={previewCanvasRef}
+                    className="block max-h-[520px] w-auto max-w-full h-auto"
+                  />
+
+                  {/* Exact 1:1 PDF-point coordinate SVG watermark layer */}
+                  {previewCenters.length > 0 && (
+                    <svg
+                      viewBox={`0 0 ${pageSize.width} ${pageSize.height}`}
+                      preserveAspectRatio="none"
+                      className="pointer-events-none absolute inset-0 h-full w-full select-none"
+                      aria-hidden="true"
+                    >
+                      {previewCenters.map((pt, i) => {
+                        const svgY = pageSize.height - pt.cy;
+                        return (
+                          <text
+                            key={i}
+                            x={pt.cx}
+                            y={svgY}
+                            fill={colorHex}
+                            fillOpacity={opacity / 100}
+                            fontSize={fontSize}
+                            fontWeight={700}
+                            fontFamily="Helvetica, Arial, sans-serif"
+                            textAnchor="middle"
+                            dominantBaseline="central"
+                            transform={`rotate(${-angle} ${pt.cx} ${svgY})`}
+                          >
+                            {cleanPreviewText}
+                          </text>
+                        );
+                      })}
+                    </svg>
+                  )}
+
+                  {renderingPreview && (
+                    <div className="absolute inset-0 flex items-center justify-center bg-white/60 backdrop-blur-[1px]">
+                      <Loader2 className="h-6 w-6 animate-spin text-[#2563EB]" aria-hidden="true" />
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 bg-[#F8FAFC] px-4 py-2 text-[11px] text-[#64748B]">
+                <span>
+                  {pageHasWatermark
+                    ? `Showing "${position === 'tiled' ? 'Tiled Grid' : position.replace('-', ' ')}" · ${fontSize}pt · ${opacity}% · ${angle}°`
+                    : `Watermark skipped on Page ${previewPage} (${scope === 'first' ? 'First page only' : `${scope} pages only`})`}
+                </span>
+                <span className="font-mono tabular-nums">
+                  {Math.round(pageSize.width)} × {Math.round(pageSize.height)} pt
+                </span>
+              </div>
             </div>
 
-            <div>
-              <label htmlFor="pdf-wm-color" className="block text-xs font-semibold text-[#0F172A]">
-                Color
-              </label>
-              <div className="mt-1.5 flex items-center gap-2">
+            {/* WATERMARK CONTROLS */}
+            <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 lg:col-span-5">
+              <div>
+                <label htmlFor="pdf-wm-text" className="block text-xs font-semibold text-[#0F172A]">
+                  Watermark Text
+                </label>
                 <input
-                  id="pdf-wm-color"
-                  type="color"
-                  value={colorHex}
-                  onChange={(e) => setColorHex(e.target.value)}
-                  className="h-10 w-12 rounded border border-slate-300 bg-white p-0.5"
+                  id="pdf-wm-text"
+                  type="text"
+                  value={text}
+                  onChange={(e) => setText(e.target.value)}
+                  placeholder="CONFIDENTIAL / DRAFT / YOUR BRAND"
+                  className="input-field mt-1.5 text-sm"
                 />
-                <span className="font-mono text-xs text-[#475569]">{colorHex.toUpperCase()}</span>
               </div>
-            </div>
 
-            <div>
-              <div className="flex justify-between text-xs">
-                <label htmlFor="pdf-wm-size" className="font-semibold text-[#0F172A]">Size</label>
-                <span className="font-mono text-[#2563EB] tabular-nums">{fontSize}pt</span>
+              {/* Placement Picker (3x3 Grid + Tiled) */}
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-semibold text-[#0F172A]">Placement on Page</span>
+                  <button
+                    type="button"
+                    onClick={() => setPosition('tiled')}
+                    className={`rounded-md border px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
+                      position === 'tiled'
+                        ? 'border-[#2563EB] bg-[#2563EB] text-white'
+                        : 'border-slate-200 bg-[#F8FAFC] text-[#475569] hover:border-slate-300'
+                    }`}
+                  >
+                    Repeat / Tiled
+                  </button>
+                </div>
+                <div className="mt-2 grid grid-cols-3 gap-1.5 rounded-lg border border-slate-200 bg-[#F8FAFC] p-2">
+                  {WATERMARK_POS_GRID.map((cell) => {
+                    const active = position === cell.id;
+                    return (
+                      <button
+                        key={cell.id}
+                        type="button"
+                        onClick={() => setPosition(cell.id)}
+                        title={cell.label}
+                        className={`flex flex-col items-center justify-center rounded-md border py-2 text-[11px] font-semibold transition-all cursor-pointer ${
+                          active
+                            ? 'border-[#2563EB] bg-[#2563EB] text-white shadow-xs'
+                            : 'border-slate-200 bg-white text-[#475569] hover:border-[#2563EB]/50 hover:text-[#2563EB]'
+                        }`}
+                      >
+                        <span>{cell.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-              <input
-                id="pdf-wm-size"
-                type="range"
-                min={14}
-                max={96}
-                value={fontSize}
-                onChange={(e) => setFontSize(Number(e.target.value))}
-                className="mt-3 w-full accent-[#2563EB]"
-              />
-            </div>
 
-            <div>
-              <div className="flex justify-between text-xs">
-                <label htmlFor="pdf-wm-op" className="font-semibold text-[#0F172A]">Opacity</label>
-                <span className="font-mono text-[#2563EB] tabular-nums">{opacity}%</span>
+              {/* Color Picker + Swatches */}
+              <div>
+                <label htmlFor="pdf-wm-color" className="block text-xs font-semibold text-[#0F172A]">
+                  Watermark Color
+                </label>
+                <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                  <input
+                    id="pdf-wm-color"
+                    type="color"
+                    value={colorHex}
+                    onChange={(e) => setColorHex(e.target.value)}
+                    className="h-9 w-11 cursor-pointer rounded border border-slate-300 bg-white p-0.5"
+                  />
+                  {WATERMARK_COLOR_PRESETS.map((hex) => (
+                    <button
+                      key={hex}
+                      type="button"
+                      onClick={() => setColorHex(hex)}
+                      aria-label={`Select color ${hex}`}
+                      className={`h-7 w-7 rounded-md border-2 transition-transform hover:scale-105 cursor-pointer ${
+                        colorHex.toUpperCase() === hex ? 'border-[#0F172A] scale-105' : 'border-transparent'
+                      }`}
+                      style={{ backgroundColor: hex }}
+                    />
+                  ))}
+                  <span className="ml-auto font-mono text-[11px] text-[#64748B]">
+                    {colorHex.toUpperCase()}
+                  </span>
+                </div>
               </div>
-              <input
-                id="pdf-wm-op"
-                type="range"
-                min={5}
-                max={80}
-                value={opacity}
-                onChange={(e) => setOpacity(Number(e.target.value))}
-                className="mt-3 w-full accent-[#2563EB]"
-              />
-            </div>
 
-            <div>
-              <div className="flex justify-between text-xs">
-                <label htmlFor="pdf-wm-angle" className="font-semibold text-[#0F172A]">Angle</label>
-                <span className="font-mono text-[#2563EB] tabular-nums">{angle}°</span>
+              {/* Size Slider */}
+              <div>
+                <div className="flex justify-between text-xs">
+                  <label htmlFor="pdf-wm-size" className="font-semibold text-[#0F172A]">Font Size</label>
+                  <span className="font-mono font-semibold text-[#2563EB] tabular-nums">{fontSize}pt</span>
+                </div>
+                <input
+                  id="pdf-wm-size"
+                  type="range"
+                  min={14}
+                  max={96}
+                  value={fontSize}
+                  onChange={(e) => setFontSize(Number(e.target.value))}
+                  className="mt-2 w-full accent-[#2563EB]"
+                />
               </div>
-              <input
-                id="pdf-wm-angle"
-                type="range"
-                min={-90}
-                max={90}
-                value={angle}
-                onChange={(e) => setAngle(Number(e.target.value))}
-                className="mt-3 w-full accent-[#2563EB]"
-              />
-            </div>
-          </div>
 
-          <div className="flex justify-end">
-            <button type="button" onClick={handleApply} disabled={processing} className="btn-primary px-5 py-2.5">
-              <Stamp className="h-4 w-4" aria-hidden="true" />
-              {processing ? 'Applying Watermark...' : 'Apply Watermark & Download'}
-            </button>
+              {/* Opacity Slider */}
+              <div>
+                <div className="flex justify-between text-xs">
+                  <label htmlFor="pdf-wm-op" className="font-semibold text-[#0F172A]">Opacity</label>
+                  <span className="font-mono font-semibold text-[#2563EB] tabular-nums">{opacity}%</span>
+                </div>
+                <input
+                  id="pdf-wm-op"
+                  type="range"
+                  min={5}
+                  max={90}
+                  value={opacity}
+                  onChange={(e) => setOpacity(Number(e.target.value))}
+                  className="mt-2 w-full accent-[#2563EB]"
+                />
+              </div>
+
+              {/* Rotation Angle Slider + Quick Presets */}
+              <div>
+                <div className="flex items-center justify-between text-xs">
+                  <label htmlFor="pdf-wm-angle" className="font-semibold text-[#0F172A]">Rotation Angle</label>
+                  <div className="flex items-center gap-1">
+                    {[-45, 0, 45].map((preset) => (
+                      <button
+                        key={preset}
+                        type="button"
+                        onClick={() => setAngle(preset)}
+                        className={`rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold cursor-pointer ${
+                          angle === preset
+                            ? 'bg-[#2563EB] text-white'
+                            : 'bg-slate-100 text-[#475569] hover:bg-slate-200'
+                        }`}
+                      >
+                        {preset}°
+                      </button>
+                    ))}
+                    <span className="ml-1 font-mono font-semibold text-[#2563EB] tabular-nums w-9 text-right">
+                      {angle}°
+                    </span>
+                  </div>
+                </div>
+                <input
+                  id="pdf-wm-angle"
+                  type="range"
+                  min={-90}
+                  max={90}
+                  value={angle}
+                  onChange={(e) => setAngle(Number(e.target.value))}
+                  className="mt-2 w-full accent-[#2563EB]"
+                />
+              </div>
+
+              {/* Apply to Pages Scope */}
+              <div>
+                <label htmlFor="pdf-wm-scope" className="block text-xs font-semibold text-[#0F172A]">
+                  Apply To Pages
+                </label>
+                <select
+                  id="pdf-wm-scope"
+                  value={scope}
+                  onChange={(e) => setScope(e.target.value as PdfWatermarkScope)}
+                  className="input-field mt-1.5 text-sm"
+                >
+                  <option value="all">All Pages ({numPages})</option>
+                  <option value="first">First Page Only</option>
+                  <option value="odd">Odd Pages (1, 3, 5...)</option>
+                  <option value="even">Even Pages (2, 4, 6...)</option>
+                </select>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleApply}
+                disabled={processing}
+                className="btn-primary w-full py-2.5"
+              >
+                {processing ? (
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                ) : (
+                  <Stamp className="h-4 w-4" aria-hidden="true" />
+                )}
+                {processing ? 'Applying Watermark...' : 'Apply Watermark & Download PDF'}
+              </button>
+            </div>
           </div>
         </div>
       )}
@@ -747,23 +1143,110 @@ export function PdfWatermarkTool() {
 }
 
 /* ============================================================================
- * 4. PDF PAGE NUMBERING
+ * 4. PDF PAGE NUMBERING (WITH REAL-TIME LIVE PDF PAGE PREVIEW)
  * ============================================================================ */
 
-type NumberPos = 'bottom-center' | 'bottom-right' | 'bottom-left' | 'top-center' | 'top-right';
+type NumberPos =
+  | 'top-left'
+  | 'top-center'
+  | 'top-right'
+  | 'bottom-left'
+  | 'bottom-center'
+  | 'bottom-right';
 type NumberStyle = 'n' | 'page-n-of-t' | 'n-slash-t';
+
+const PAGE_NUM_POS_OPTIONS: Array<{ id: NumberPos; label: string }> = [
+  { id: 'top-left', label: 'Top Left' },
+  { id: 'top-center', label: 'Top Center' },
+  { id: 'top-right', label: 'Top Right' },
+  { id: 'bottom-left', label: 'Bottom Left' },
+  { id: 'bottom-center', label: 'Bottom Center' },
+  { id: 'bottom-right', label: 'Bottom Right' },
+];
 
 export function PdfPageNumberingTool() {
   const { showToast } = useToast();
   const [file, setFile] = useState<File | null>(null);
   const [bytes, setBytes] = useState<ArrayBuffer | null>(null);
+  const [pdfDoc, setPdfDoc] = useState<pdfjsLib.PDFDocumentProxy | null>(null);
   const [pageCount, setPageCount] = useState(0);
+  const [previewPage, setPreviewPage] = useState(1);
+  const [pageSize, setPageSize] = useState<{ width: number; height: number }>({
+    width: 595,
+    height: 842,
+  });
+  const [renderingPreview, setRenderingPreview] = useState(false);
+
   const [pos, setPos] = useState<NumberPos>('bottom-center');
   const [style, setStyle] = useState<NumberStyle>('page-n-of-t');
   const [startNum, setStartNum] = useState(1);
   const [fontSize, setFontSize] = useState(11);
+  const [marginPt, setMarginPt] = useState(28);
   const [processing, setProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const previewCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const loadingTaskRef = useRef<ReturnType<typeof pdfjsLib.getDocument> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      void loadingTaskRef.current?.destroy();
+    };
+  }, []);
+
+  useEffect(() => {
+    const handoff = consumeToolHandoff('/pdf-page-numbering/');
+    if (handoff) {
+      void handleFiles([handoff.file]);
+      showToast(`Loaded PDF from ${handoff.fromTool}`);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    let renderTask: { cancel: () => void; promise: Promise<void> } | null = null;
+
+    const renderPage = async () => {
+      if (!pdfDoc || !previewCanvasRef.current) return;
+      setRenderingPreview(true);
+      try {
+        const page = await pdfDoc.getPage(previewPage);
+        if (cancelled) return;
+        const baseVp = page.getViewport({ scale: 1 });
+        setPageSize({ width: baseVp.width, height: baseVp.height });
+
+        const targetMaxW = 640;
+        const renderScale = Math.min(2, Math.max(1, targetMaxW / baseVp.width));
+        const vp = page.getViewport({ scale: renderScale });
+        const canvas = previewCanvasRef.current;
+        if (!canvas || cancelled) return;
+        canvas.width = Math.max(1, Math.round(vp.width));
+        canvas.height = Math.max(1, Math.round(vp.height));
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        renderTask = page.render({ canvasContext: ctx, viewport: vp, canvas });
+        await renderTask.promise;
+      } catch {
+        // Ignore cancelled renders
+      } finally {
+        if (!cancelled) setRenderingPreview(false);
+      }
+    };
+
+    void renderPage();
+    return () => {
+      cancelled = true;
+      try {
+        renderTask?.cancel();
+      } catch {
+        // no-op
+      }
+    };
+  }, [pdfDoc, previewPage]);
 
   const handleFiles = async (files: FileList | File[]) => {
     const picked = files[0];
@@ -776,12 +1259,26 @@ export function PdfPageNumberingTool() {
     try {
       const buf = await picked.arrayBuffer();
       const doc = await PDFDocument.load(buf);
+      void loadingTaskRef.current?.destroy();
+      const task = pdfjsLib.getDocument({ data: new Uint8Array(buf.slice(0)) });
+      loadingTaskRef.current = task;
+      const loadedPdf = await task.promise;
       setFile(picked);
       setBytes(buf);
+      setPdfDoc(loadedPdf);
       setPageCount(doc.getPageCount());
+      setPreviewPage(1);
     } catch {
       setError('Could not load this PDF.');
     }
+  };
+
+  const formatPageLabel = (pageIndex0: number, total: number) => {
+    const n = startNum + pageIndex0;
+    const endN = startNum + total - 1;
+    if (style === 'n') return String(n);
+    if (style === 'n-slash-t') return `${n} / ${endN}`;
+    return `Page ${n} of ${endN}`;
   };
 
   const handleAddNumbers = async () => {
@@ -795,23 +1292,15 @@ export function PdfPageNumberingTool() {
       const total = pages.length;
 
       pages.forEach((page, idx) => {
-        const n = startNum + idx;
-        const label =
-          style === 'n'
-            ? String(n)
-            : style === 'n-slash-t'
-            ? `${n} / ${startNum + total - 1}`
-            : `Page ${n} of ${startNum + total - 1}`;
-
+        const label = formatPageLabel(idx, total);
         const { width, height } = page.getSize();
         const textW = font.widthOfTextAtSize(label, fontSize);
-        const margin = 28;
         const x = pos.endsWith('left')
-          ? margin
+          ? marginPt
           : pos.endsWith('right')
-          ? width - textW - margin
+          ? width - textW - marginPt
           : (width - textW) / 2;
-        const y = pos.startsWith('top') ? height - margin : margin;
+        const y = pos.startsWith('top') ? height - marginPt : marginPt;
 
         page.drawText(label, {
           x,
@@ -834,6 +1323,19 @@ export function PdfPageNumberingTool() {
     }
   };
 
+  const previewLabel = formatPageLabel(previewPage - 1, Math.max(1, pageCount));
+  const svgTextAnchor = pos.endsWith('left')
+    ? 'start'
+    : pos.endsWith('right')
+    ? 'end'
+    : 'middle';
+  const svgX = pos.endsWith('left')
+    ? marginPt
+    : pos.endsWith('right')
+    ? pageSize.width - marginPt
+    : pageSize.width / 2;
+  const svgY = pos.startsWith('top') ? marginPt : pageSize.height - marginPt;
+
   return (
     <div className="space-y-6">
       {error && (
@@ -846,87 +1348,219 @@ export function PdfPageNumberingTool() {
       {!file ? (
         <FileDropzone
           accept="application/pdf,.pdf"
-          label="Drop a PDF file to add clean page numbers"
-          hint="Choose position, format (1, 1/N, Page 1 of N), and starting number"
+          label="Drop a PDF file to preview and add clean page numbers"
+          hint="Live PDF page preview · Choose position, format (1, 1/N, Page 1 of N), margin, and starting number"
           onFiles={handleFiles}
         />
       ) : (
         <div className="space-y-5">
-          <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-xs">
-            <span className="font-semibold text-[#0F172A]">
-              {file.name} ({pageCount} pages)
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-xs">
+            <span className="truncate font-semibold text-[#0F172A]">
+              {file.name}{' '}
+              <span className="font-normal text-[#64748B] tabular-nums">
+                ({pageCount} {pageCount === 1 ? 'page' : 'pages'})
+              </span>
             </span>
             <button
               type="button"
               onClick={() => {
+                void loadingTaskRef.current?.destroy();
+                loadingTaskRef.current = null;
+                setPdfDoc(null);
                 setFile(null);
                 setBytes(null);
+                setPageCount(0);
               }}
               className="btn-secondary py-1.5 px-3 text-xs"
             >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               Change PDF
             </button>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div>
-              <label htmlFor="pn-pos" className="block text-xs font-semibold text-[#0F172A]">Position</label>
-              <select
-                id="pn-pos"
-                value={pos}
-                onChange={(e) => setPos(e.target.value as NumberPos)}
-                className="input-field mt-1.5 text-sm"
-              >
-                <option value="bottom-center">Bottom Center</option>
-                <option value="bottom-right">Bottom Right</option>
-                <option value="bottom-left">Bottom Left</option>
-                <option value="top-center">Top Center</option>
-                <option value="top-right">Top Right</option>
-              </select>
-            </div>
-            <div>
-              <label htmlFor="pn-style" className="block text-xs font-semibold text-[#0F172A]">Format</label>
-              <select
-                id="pn-style"
-                value={style}
-                onChange={(e) => setStyle(e.target.value as NumberStyle)}
-                className="input-field mt-1.5 text-sm"
-              >
-                <option value="page-n-of-t">Page 1 of {pageCount}</option>
-                <option value="n-slash-t">1 / {pageCount}</option>
-                <option value="n">1, 2, 3...</option>
-              </select>
-            </div>
-            <div>
-              <label htmlFor="pn-start" className="block text-xs font-semibold text-[#0F172A]">Start Number</label>
-              <input
-                id="pn-start"
-                type="number"
-                min={1}
-                value={startNum}
-                onChange={(e) => setStartNum(Math.max(1, Number(e.target.value) || 1))}
-                className="input-field mt-1.5 font-mono tabular-nums"
-              />
-            </div>
-            <div>
-              <label htmlFor="pn-size" className="block text-xs font-semibold text-[#0F172A]">Font Size (pt)</label>
-              <input
-                id="pn-size"
-                type="number"
-                min={8}
-                max={24}
-                value={fontSize}
-                onChange={(e) => setFontSize(Math.min(24, Math.max(8, Number(e.target.value) || 11)))}
-                className="input-field mt-1.5 font-mono tabular-nums"
-              />
-            </div>
-          </div>
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
+            {/* LIVE PAGE NUMBERING PREVIEW */}
+            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white lg:col-span-7">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-[#F8FAFC] px-4 py-2.5 text-xs">
+                <span className="inline-flex items-center gap-2 font-semibold text-[#0F172A]">
+                  <span className="h-2 w-2 rounded-full bg-[#16A34A]" aria-hidden="true" />
+                  Live Page Number Preview
+                </span>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setPreviewPage((p) => Math.max(1, p - 1))}
+                    disabled={previewPage <= 1}
+                    aria-label="Previous preview page"
+                    className="rounded-md border border-slate-200 bg-white p-1 text-[#0F172A] hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+                  >
+                    <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                  <span className="min-w-[80px] text-center font-mono text-[11px] font-semibold text-[#475569] tabular-nums">
+                    Page {previewPage} / {pageCount}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setPreviewPage((p) => Math.min(pageCount, p + 1))}
+                    disabled={previewPage >= pageCount}
+                    aria-label="Next preview page"
+                    className="rounded-md border border-slate-200 bg-white p-1 text-[#0F172A] hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+                  >
+                    <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
 
-          <div className="flex justify-end">
-            <button type="button" onClick={handleAddNumbers} disabled={processing} className="btn-primary px-5 py-2.5">
-              <Hash className="h-4 w-4" aria-hidden="true" />
-              {processing ? 'Adding Page Numbers...' : 'Add Page Numbers & Download'}
-            </button>
+              <div className="relative flex min-h-[380px] items-center justify-center bg-slate-100/80 p-4 sm:p-6">
+                <div className="relative inline-block max-w-full overflow-hidden rounded-md bg-white shadow-lg ring-1 ring-slate-900/10">
+                  <canvas
+                    ref={previewCanvasRef}
+                    className="block max-h-[500px] w-auto max-w-full h-auto"
+                  />
+
+                  <svg
+                    viewBox={`0 0 ${pageSize.width} ${pageSize.height}`}
+                    preserveAspectRatio="none"
+                    className="pointer-events-none absolute inset-0 h-full w-full select-none"
+                    aria-hidden="true"
+                  >
+                    <text
+                      x={svgX}
+                      y={svgY}
+                      fill="#263347"
+                      fontSize={fontSize}
+                      fontFamily="Helvetica, Arial, sans-serif"
+                      textAnchor={svgTextAnchor}
+                    >
+                      {previewLabel}
+                    </text>
+                    {/* Subtle location highlight pill around active page number so it is easy to spot */}
+                    <circle
+                      cx={
+                        pos.endsWith('left')
+                          ? svgX - 6
+                          : pos.endsWith('right')
+                          ? svgX + 6
+                          : svgX
+                      }
+                      cy={pos.startsWith('top') ? svgY + 8 : svgY - fontSize - 4}
+                      r={2.5}
+                      fill="#2563EB"
+                      opacity={0.65}
+                    />
+                  </svg>
+
+                  {renderingPreview && (
+                    <div className="absolute inset-0 flex items-center justify-center bg-white/60 backdrop-blur-[1px]">
+                      <Loader2 className="h-6 w-6 animate-spin text-[#2563EB]" aria-hidden="true" />
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 bg-[#F8FAFC] px-4 py-2 text-[11px] text-[#64748B]">
+                <span>
+                  Preview label: <strong className="font-mono text-[#0F172A]">&ldquo;{previewLabel}&rdquo;</strong>
+                </span>
+                <span className="capitalize">{pos.replace('-', ' ')} · {fontSize}pt</span>
+              </div>
+            </div>
+
+            {/* CONTROLS */}
+            <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 lg:col-span-5">
+              <div>
+                <span className="block text-xs font-semibold text-[#0F172A]">Position on Page</span>
+                <div className="mt-2 grid grid-cols-3 gap-1.5 rounded-lg border border-slate-200 bg-[#F8FAFC] p-2">
+                  {PAGE_NUM_POS_OPTIONS.map((opt) => {
+                    const active = pos === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setPos(opt.id)}
+                        className={`rounded-md border py-2 text-[11px] font-semibold transition-all cursor-pointer ${
+                          active
+                            ? 'border-[#2563EB] bg-[#2563EB] text-white shadow-xs'
+                            : 'border-slate-200 bg-white text-[#475569] hover:border-[#2563EB]/50 hover:text-[#2563EB]'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="pn-style" className="block text-xs font-semibold text-[#0F172A]">Format</label>
+                <select
+                  id="pn-style"
+                  value={style}
+                  onChange={(e) => setStyle(e.target.value as NumberStyle)}
+                  className="input-field mt-1.5 text-sm"
+                >
+                  <option value="page-n-of-t">Page {startNum} of {startNum + pageCount - 1}</option>
+                  <option value="n-slash-t">{startNum} / {startNum + pageCount - 1}</option>
+                  <option value="n">{startNum}, {startNum + 1}, {startNum + 2}...</option>
+                </select>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label htmlFor="pn-start" className="block text-xs font-semibold text-[#0F172A]">Start Number</label>
+                  <input
+                    id="pn-start"
+                    type="number"
+                    min={1}
+                    value={startNum}
+                    onChange={(e) => setStartNum(Math.max(1, Number(e.target.value) || 1))}
+                    className="input-field mt-1.5 font-mono tabular-nums"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="pn-size" className="block text-xs font-semibold text-[#0F172A]">Font Size (pt)</label>
+                  <input
+                    id="pn-size"
+                    type="number"
+                    min={8}
+                    max={28}
+                    value={fontSize}
+                    onChange={(e) => setFontSize(Math.min(28, Math.max(8, Number(e.target.value) || 11)))}
+                    className="input-field mt-1.5 font-mono tabular-nums"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <div className="flex justify-between text-xs">
+                  <label htmlFor="pn-margin" className="font-semibold text-[#0F172A]">Edge Margin</label>
+                  <span className="font-mono font-semibold text-[#2563EB] tabular-nums">{marginPt}pt</span>
+                </div>
+                <input
+                  id="pn-margin"
+                  type="range"
+                  min={14}
+                  max={72}
+                  value={marginPt}
+                  onChange={(e) => setMarginPt(Number(e.target.value))}
+                  className="mt-2 w-full accent-[#2563EB]"
+                />
+              </div>
+
+              <button
+                type="button"
+                onClick={handleAddNumbers}
+                disabled={processing}
+                className="btn-primary w-full py-2.5"
+              >
+                {processing ? (
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                ) : (
+                  <Hash className="h-4 w-4" aria-hidden="true" />
+                )}
+                {processing ? 'Adding Page Numbers...' : 'Add Page Numbers & Download'}
+              </button>
+            </div>
           </div>
         </div>
       )}

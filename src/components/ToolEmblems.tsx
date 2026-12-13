@@ -28,6 +28,7 @@ const SLUG_THEMES: Record<string, EmblemTheme> = {
   'pdf-page-numbering': { bg: 'linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%)', glow: 'rgba(59, 130, 246, 0.35)' },
   'pdf-viewer': { bg: 'linear-gradient(135deg, #14B8A6 0%, #0F766E 100%)', glow: 'rgba(20, 184, 166, 0.35)' },
   'pdf-text-extractor': { bg: 'linear-gradient(135deg, #A855F7 0%, #7E22CE 100%)', glow: 'rgba(168, 85, 247, 0.35)' },
+  'pdf-converter': { bg: 'linear-gradient(135deg, #2563EB 0%, #DC2626 100%)', glow: 'rgba(37, 99, 235, 0.38)' },
 
   // ---- IMAGE TOOLS (8) ----
   'image-compressor': { bg: 'linear-gradient(135deg, #10B981 0%, #047857 100%)', glow: 'rgba(16, 185, 129, 0.35)' },
@@ -127,9 +128,52 @@ const SLUG_THEMES: Record<string, EmblemTheme> = {
   'regex-tester': { bg: 'linear-gradient(135deg, #EC4899 0%, #BE185D 100%)', glow: 'rgba(236, 72, 153, 0.35)' },
   'jwt-decoder': { bg: 'linear-gradient(135deg, #E11D48 0%, #9F1239 100%)', glow: 'rgba(225, 29, 72, 0.35)' },
   'html-preview-editor': { bg: 'linear-gradient(135deg, #06B6D4 0%, #2563EB 100%)', glow: 'rgba(6, 182, 212, 0.35)' },
+
+  // ---- AI PRODUCTIVITY TOOLS (6) ----
+  'chat-with-pdf': { bg: 'linear-gradient(135deg, #2563EB 0%, #7C3AED 100%)', glow: 'rgba(99, 102, 241, 0.42)' },
+  'ai-resume-builder': { bg: 'linear-gradient(135deg, #0EA5E9 0%, #2563EB 100%)', glow: 'rgba(14, 165, 233, 0.38)' },
+  'ai-email-writer': { bg: 'linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%)', glow: 'rgba(139, 92, 246, 0.38)' },
+  'ai-meeting-notes': { bg: 'linear-gradient(135deg, #10B981 0%, #0284C7 100%)', glow: 'rgba(16, 185, 129, 0.38)' },
+  'ai-text-summarizer': { bg: 'linear-gradient(135deg, #6366F1 0%, #4F46E5 100%)', glow: 'rgba(99, 102, 241, 0.38)' },
+  'ai-grammar-checker': { bg: 'linear-gradient(135deg, #14B8A6 0%, #059669 100%)', glow: 'rgba(20, 184, 166, 0.38)' },
+
+  // ---- ADVANCED PDF & DOC TOOLS (6) ----
+  'pdf-ocr': { bg: 'linear-gradient(135deg, #F97316 0%, #B91C1C 100%)', glow: 'rgba(249, 115, 22, 0.35)' },
+  'epub-converter': { bg: 'linear-gradient(135deg, #8B5CF6 0%, #4338CA 100%)', glow: 'rgba(139, 92, 246, 0.35)' },
+  'pdf-form-filler': { bg: 'linear-gradient(135deg, #2563EB 0%, #1E40AF 100%)', glow: 'rgba(37, 99, 235, 0.35)' },
+  'markdown-to-docx': { bg: 'linear-gradient(135deg, #0EA5E9 0%, #0369A1 100%)', glow: 'rgba(14, 165, 233, 0.35)' },
+  'excel-to-csv-json': { bg: 'linear-gradient(135deg, #10B981 0%, #047857 100%)', glow: 'rgba(16, 185, 129, 0.35)' },
+  'pdf-compare': { bg: 'linear-gradient(135deg, #EC4899 0%, #BE185D 100%)', glow: 'rgba(236, 72, 153, 0.35)' },
+
+  // ---- ADVANCED IMAGE TOOLS (6) ----
+  'heic-to-jpg': { bg: 'linear-gradient(135deg, #F59E0B 0%, #EA580C 100%)', glow: 'rgba(245, 158, 11, 0.35)' },
+  'svg-to-png': { bg: 'linear-gradient(135deg, #06B6D4 0%, #0284C7 100%)', glow: 'rgba(6, 182, 212, 0.35)' },
+  'image-to-text-ocr': { bg: 'linear-gradient(135deg, #6366F1 0%, #4338CA 100%)', glow: 'rgba(99, 102, 241, 0.35)' },
+  'photo-collage-maker': { bg: 'linear-gradient(135deg, #EC4899 0%, #9333EA 100%)', glow: 'rgba(236, 72, 153, 0.35)' },
+  'bulk-image-resizer': { bg: 'linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%)', glow: 'rgba(59, 130, 246, 0.35)' },
+  'image-to-svg-converter': { bg: 'linear-gradient(135deg, #14B8A6 0%, #0F766E 100%)', glow: 'rgba(20, 184, 166, 0.35)' },
+
+  // ---- ADVANCED VIDEO & AUDIO TOOLS (5) ----
+  'video-trimmer': { bg: 'linear-gradient(135deg, #EF4444 0%, #B91C1C 100%)', glow: 'rgba(239, 68, 68, 0.35)' },
+  'audio-converter': { bg: 'linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%)', glow: 'rgba(139, 92, 246, 0.35)' },
+  'audio-trimmer': { bg: 'linear-gradient(135deg, #0EA5E9 0%, #2563EB 100%)', glow: 'rgba(14, 165, 233, 0.35)' },
+  'video-frame-extractor': { bg: 'linear-gradient(135deg, #F97316 0%, #DC2626 100%)', glow: 'rgba(249, 115, 22, 0.35)' },
+  'audio-merger': { bg: 'linear-gradient(135deg, #10B981 0%, #059669 100%)', glow: 'rgba(16, 185, 129, 0.35)' },
+
+  // ---- ADVANCED DEVELOPER & DATA TOOLS (5) ----
+  'csv-to-json': { bg: 'linear-gradient(135deg, #10B981 0%, #047857 100%)', glow: 'rgba(16, 185, 129, 0.35)' },
+  'xml-formatter': { bg: 'linear-gradient(135deg, #F59E0B 0%, #B45309 100%)', glow: 'rgba(245, 158, 11, 0.35)' },
+  'sql-formatter': { bg: 'linear-gradient(135deg, #2563EB 0%, #1E3A8A 100%)', glow: 'rgba(37, 99, 235, 0.35)' },
+  'cron-expression-generator': { bg: 'linear-gradient(135deg, #6366F1 0%, #4338CA 100%)', glow: 'rgba(99, 102, 241, 0.35)' },
+  'color-contrast-checker': { bg: 'linear-gradient(135deg, #EC4899 0%, #BE185D 100%)', glow: 'rgba(236, 72, 153, 0.35)' },
+
+  // ---- BUSINESS & PRODUCTIVITY TOOLS (2) ----
+  'invoice-generator': { bg: 'linear-gradient(135deg, #2563EB 0%, #0284C7 100%)', glow: 'rgba(37, 99, 235, 0.38)' },
+  'time-zone-meeting-planner': { bg: 'linear-gradient(135deg, #06B6D4 0%, #0F766E 100%)', glow: 'rgba(6, 182, 212, 0.38)' },
 };
 
 export const CATEGORY_THEMES: Record<CategoryId, EmblemTheme> = {
+  'ai-tools': { bg: 'linear-gradient(135deg, #2563EB 0%, #7C3AED 100%)', glow: 'rgba(99, 102, 241, 0.42)' },
   'image-tools': { bg: 'linear-gradient(135deg, #10B981 0%, #0284C7 100%)', glow: 'rgba(16, 185, 129, 0.35)' },
   'pdf-tools': { bg: 'linear-gradient(135deg, #EF4444 0%, #B91C1C 100%)', glow: 'rgba(239, 68, 68, 0.35)' },
   'video-tools': { bg: 'linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%)', glow: 'rgba(168, 85, 247, 0.35)' },
@@ -345,6 +389,21 @@ export function renderCustomEmblemSvg(slug: string, className: string): React.Re
           <path d="M7.5 10.5H14M7.5 14.5H14M7.5 18.5H11.5" stroke="#FFFFFF" strokeWidth="1.6" strokeLinecap="round" />
           <rect x="14.5" y="15" width="14" height="11.5" rx="2.4" fill="#FFFFFF" />
           <text x="21.5" y="23" textAnchor="middle" fill="#7E22CE" fontSize="6.6" fontWeight="900" fontFamily="system-ui,sans-serif">TXT</text>
+        </svg>
+      );
+
+    case 'pdf-converter':
+      return (
+        <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true">
+          {/* Top-left DOC pill */}
+          <rect x="2.5" y="4.5" width="13.5" height="10.5" rx="2.3" fill="#FFFFFF" />
+          <text x="9.25" y="11.9" textAnchor="middle" fill="#1D4ED8" fontSize="6.1" fontWeight="900" fontFamily="system-ui,sans-serif">DOC</text>
+          {/* Bidirectional swap arrows */}
+          <path d="M18 9.2H24V13.2M22 11.4L24 13.5L26 11.4" stroke="#FEF08A" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M14 22.8H8V18.8M6 20.6L8 18.5L10 20.6" stroke="#FEF08A" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+          {/* Bottom-right PDF pill */}
+          <rect x="16" y="17" width="13.5" height="10.5" rx="2.3" fill="#FFFFFF" />
+          <text x="22.75" y="24.4" textAnchor="middle" fill="#DC2626" fontSize="6.4" fontWeight="900" fontFamily="system-ui,sans-serif">PDF</text>
         </svg>
       );
 

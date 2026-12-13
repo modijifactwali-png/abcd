@@ -19,6 +19,7 @@ import {
   GripVertical,
 } from 'lucide-react';
 import { FileDropzone } from '../../components/FileDropzone';
+import { NextStepChain } from '../../components/NextStepChain';
 import {
   ACCEPTED_IMAGE_TYPES,
   MAX_IMAGE_BYTES,
@@ -26,6 +27,7 @@ import {
   formatBytes,
   loadImageElement,
 } from '../../lib/fileUtils';
+import { consumeToolHandoff } from '../../lib/toolHandoff';
 import { useToast } from '../../lib/toast';
 
 type PageSizeOption = 'a4' | 'letter' | 'fit';
@@ -140,6 +142,16 @@ export function ImageToPdfTool() {
     return () => {
       imagesRef.current.forEach((item) => URL.revokeObjectURL(item.url));
     };
+  }, []);
+
+  // Auto-load image handed off from Image Compressor / Resizer
+  useEffect(() => {
+    const handoff = consumeToolHandoff('/image-to-pdf/');
+    if (handoff) {
+      void handleFiles([handoff.file]);
+      showToast(`Loaded image from ${handoff.fromTool}`);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const invalidatePdf = () => {
@@ -825,32 +837,45 @@ export function ImageToPdfTool() {
 
       {/* Ready to Download Banner */}
       {pdfBlob && (
-        <div
-          role="status"
-          className="flex flex-col gap-4 rounded-xl border border-emerald-200 bg-emerald-50/70 p-5 sm:flex-row sm:items-center sm:justify-between"
-        >
-          <div className="flex items-start gap-3">
-            <CheckCircle2
-              className="mt-0.5 h-5 w-5 shrink-0 text-[#16A34A]"
-              aria-hidden="true"
-            />
-            <div>
-              <p className="text-sm font-bold text-[#0F172A]">PDF Ready to Download</p>
-              <p className="mt-0.5 text-xs text-[#475569] tabular-nums">
-                {sanitizedFileName} · {generatedPageCount}{' '}
-                {generatedPageCount === 1 ? 'page' : 'pages'} · {formatBytes(pdfBlob.size)}
-              </p>
+        <div className="space-y-3">
+          <div
+            role="status"
+            className="flex flex-col gap-4 rounded-xl border border-emerald-200 bg-emerald-50/70 p-5 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <div className="flex items-start gap-3">
+              <CheckCircle2
+                className="mt-0.5 h-5 w-5 shrink-0 text-[#16A34A]"
+                aria-hidden="true"
+              />
+              <div>
+                <p className="text-sm font-bold text-[#0F172A]">PDF Ready to Download</p>
+                <p className="mt-0.5 text-xs text-[#475569] tabular-nums">
+                  {sanitizedFileName} · {generatedPageCount}{' '}
+                  {generatedPageCount === 1 ? 'page' : 'pages'} · {formatBytes(pdfBlob.size)}
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button type="button" onClick={handleDownload} className="btn-primary px-5">
+                <Download className="h-4 w-4" aria-hidden="true" />
+                Download PDF
+              </button>
+              <button type="button" onClick={handleReset} className="btn-secondary">
+                Start New Batch
+              </button>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <button type="button" onClick={handleDownload} className="btn-primary px-5">
-              <Download className="h-4 w-4" aria-hidden="true" />
-              Download PDF
-            </button>
-            <button type="button" onClick={handleReset} className="btn-secondary">
-              Start New Batch
-            </button>
-          </div>
+
+          <NextStepChain
+            fromTool="Image to PDF"
+            getFile={() => new File([pdfBlob], sanitizedFileName, { type: 'application/pdf' })}
+            targets={[
+              { label: 'Compress PDF', path: '/pdf-compressor/' },
+              { label: 'Add Watermark', path: '/pdf-watermark-tool/' },
+              { label: 'Add Page Numbers', path: '/pdf-page-numbering/' },
+              { label: 'Protect with Password', path: '/pdf-password-protection/' },
+            ]}
+          />
         </div>
       )}
     </div>

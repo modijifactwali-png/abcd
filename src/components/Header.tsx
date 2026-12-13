@@ -4,6 +4,7 @@ import { Link, useRouter } from '../lib/router';
 import { useShortcutHint } from '../lib/platform';
 import { BrandLogo } from './BrandLogo';
 import { ThemeSwitcher } from './ThemeSwitcher';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface HeaderProps {
   onOpenSearch: () => void;
@@ -12,6 +13,7 @@ interface HeaderProps {
 const NAV_LINKS = [
   { label: 'Home', path: '/' },
   { label: 'All Tools', path: '/all-tools/' },
+  { label: 'AI Tools', path: '/ai-tools/' },
   { label: 'Image Tools', path: '/image-tools/' },
   { label: 'PDF Tools', path: '/pdf-tools/' },
   { label: 'Video Tools', path: '/video-tools/' },
@@ -54,13 +56,15 @@ export function Header({ onOpenSearch }: HeaderProps) {
         {/* Zone 2: Clean single-line navigation links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-7"
+          className="hidden lg:flex items-center gap-5 xl:gap-6"
         >
           {NAV_LINKS.map((item) => {
             const isActive =
               item.path === '/guides/'
                 ? pathname.startsWith('/guides/')
-                : pathname === item.path;
+                : item.path === '/ai-tools/'
+                  ? pathname.startsWith('/ai-tools/')
+                  : pathname === item.path;
             return (
               <Link
                 key={item.path}
@@ -78,8 +82,9 @@ export function Header({ onOpenSearch }: HeaderProps) {
           })}
         </nav>
 
-        {/* Zone 3: Animated theme switcher, search trigger & mobile toggle */}
+        {/* Zone 3: Install App, animated theme switcher, search trigger & mobile toggle */}
         <div className="flex items-center gap-2 shrink-0">
+          <PWAInstallButton variant="header" />
           <ThemeSwitcher />
 
           <button
@@ -124,7 +129,9 @@ export function Header({ onOpenSearch }: HeaderProps) {
               const isActive =
                 item.path === '/guides/'
                   ? pathname.startsWith('/guides/')
-                  : pathname === item.path;
+                  : item.path === '/ai-tools/'
+                    ? pathname.startsWith('/ai-tools/')
+                    : pathname === item.path;
               return (
                 <li key={item.path}>
                   <Link
@@ -172,6 +179,7 @@ export function Header({ onOpenSearch }: HeaderProps) {
               >
                 About Toolixoo
               </Link>
+              <PWAInstallButton variant="mobile-menu" />
             </li>
           </ul>
         </nav>

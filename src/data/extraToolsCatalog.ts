@@ -1,4 +1,5 @@
 import type { CategoryId, RawToolMeta, ToolSlug } from './toolsCatalog';
+import { ADVANCED_TOOLS } from './advancedToolsCatalog';
 
 interface ExtraToolSeed {
   slug: ToolSlug;
@@ -124,7 +125,58 @@ export const EXTRA_TOOLS: RawToolMeta[] = [
     relatedSlugs: ['image-editor', 'image-cropper', 'image-compressor'],
   }),
 
-  // ===================== EXTRA PDF TOOLS (11) =====================
+  // ===================== EXTRA PDF TOOLS (12) =====================
+  defineTool({
+    slug: 'pdf-converter',
+    name: 'PDF Converter',
+    category: 'pdf-tools',
+    shortDescription: 'All-in-one PDF converter: Word, Excel, PowerPoint, HTML, Text & PNG to or from PDF in one workspace.',
+    intro: 'Convert documents to and from PDF in one unified browser tool—Word (DOCX/DOC/RTF) to PDF, PDF to editable Word, Excel/CSV to PDF, PDF to Excel, PowerPoint (PPTX) to PDF, PDF to PowerPoint, PDF to lossless HD PNG, and HTML/Markdown/Text to PDF with zero uploads.',
+    seoTitle: 'All-in-One PDF Converter — Word, Excel, PPT & PNG | Toolixoo',
+    seoDescription: 'Convert Word (DOCX/DOC), Excel (XLSX/CSV), PowerPoint (PPTX), HTML, and PNG to or from PDF online free in one browser-local tool with zero uploads.',
+    iconName: 'ArrowLeftRight',
+    keywords: [
+      'pdf converter',
+      'word to pdf',
+      'doc to pdf',
+      'docx to pdf',
+      'pdf to word',
+      'pdf to doc',
+      'pdf to docx',
+      'excel to pdf',
+      'xlsx to pdf',
+      'csv to pdf',
+      'pdf to excel',
+      'pdf to xlsx',
+      'ppt to pdf',
+      'pptx to pdf',
+      'pdf to ppt',
+      'pdf to powerpoint',
+      'pdf to png',
+      'html to pdf',
+      'text to pdf',
+      'markdown to pdf',
+    ],
+    popular: true,
+    recentlyAdded: true,
+    howItWorks: 'Runs specialized local conversion engines (Mammoth, docx, SheetJS, PptxGenJS, JSZip, pdf-lib, and Mozilla PDF.js) right inside your browser so documents never touch a remote server.',
+    instructions: [
+      'Choose any of the 8 conversion formats at the top (Word, Excel, PowerPoint, PNG, or HTML/Text to or from PDF).',
+      'Drop your file (or type/paste HTML or Markdown) and customize page size, orientation, or output quality.',
+      'Inspect the live preview and download your converted document instantly—100% watermark-free.',
+    ],
+    features: [
+      '8 popular format converters inside one clean workspace (DOCX, DOC, XLSX, CSV, PPTX, PNG, HTML, MD, TXT)',
+      'Live preview before downloading plus automatic Unicode/Hindi support for document-to-PDF exports',
+      '100% browser-local execution with zero uploads, daily caps, or watermarks',
+    ],
+    useCases: [
+      'Converting Word resumes, Excel sheets, and PowerPoint decks into clean PDFs',
+      'Turning PDFs back into editable Word (.docx), Excel (.xlsx/.csv), PowerPoint (.pptx), or lossless PNG',
+    ],
+    supportedAndLimitations: ['Supports unencrypted PDFs and office files up to 50 MB; scanned image-only PDFs are supported via Layout Visual mode in PDF to Word and HD slide/PNG exports.'],
+    relatedSlugs: ['image-to-pdf', 'pdf-compressor', 'pdf-merger'],
+  }),
   defineTool({
     slug: 'pdf-compressor',
     name: 'PDF Compressor',
@@ -1343,26 +1395,28 @@ export const EXTRA_TOOLS: RawToolMeta[] = [
     slug: 'html-preview-editor',
     name: 'HTML Preview Editor',
     category: 'developer-tools',
-    shortDescription: 'Write HTML and CSS with an instant sandboxed live preview and Desktop, Tablet, and Mobile viewports.',
-    intro: 'Prototype web components, email layouts, and CSS snippets side by side with a sandboxed live preview. Switch between Desktop, Tablet, and Mobile widths and download your finished .html file.',
+    shortDescription: 'Write HTML, CSS & JavaScript with a realistic Android, iOS, Tablet & Desktop live preview and JS console.',
+    intro: 'Prototype responsive web apps and UI components using dedicated HTML, CSS, and JavaScript tabs with a live JavaScript console. Preview your work inside realistic Android, iOS (iPhone), Tablet, and Desktop device frames with portrait/landscape rotation and download a single bundled .html file.',
     iconName: 'Layout',
-    keywords: ['html preview', 'live html editor', 'html sandbox', 'html css playground'],
-    howItWorks: 'Renders your HTML/CSS inside a sandboxed iframe (srcDoc) so live updates appear immediately while keeping the preview isolated from the host page.',
+    keywords: ['html preview', 'live html css js editor', 'android iphone preview', 'html sandbox', 'html css javascript playground'],
+    howItWorks: 'Compiles your HTML, CSS, and JavaScript tabs into a single document rendered inside a strictly sandboxed iframe (allow-scripts without parent origin access) inside realistic Android, iOS, Tablet, and Desktop frames.',
     instructions: [
-      'Edit HTML and CSS directly in the left code editor.',
-      'Switch between Desktop, Tablet (768px), and Mobile (375px) viewport widths.',
-      'Copy your markup or click Download .html when ready.',
+      'Write or paste code across the HTML, CSS, and JavaScript tabs (or paste a full HTML document directly into HTML).',
+      'Switch between realistic Android, iOS (iPhone), Tablet, and Desktop preview frames—plus Portrait/Landscape rotation.',
+      'Open the built-in Console drawer to inspect console.log outputs and JavaScript errors, then copy or download your bundled .html file.',
     ],
     features: [
-      'Instant side-by-side live rendering inside a sandboxed iframe',
-      'Desktop, Tablet, and Mobile responsive viewport switcher',
-      'One-click Copy and .html file download',
+      'Separate HTML, CSS, and JavaScript tabs with line numbers and Tab indentation',
+      'Realistic Android phone (punch-hole camera, status bar, gesture bar) and iOS iPhone (Dynamic Island) device frames',
+      'Portrait/Landscape rotation, optional mobile Browser Bar, and Tablet/Desktop modes',
+      'Built-in sandboxed JavaScript console for logs, warnings, and runtime errors',
+      'One-click Copy and bundled single-file .html export',
     ],
     useCases: [
-      'Testing responsive CSS layouts and HTML email templates',
-      'Learning HTML and CSS interactively with immediate visual feedback',
+      'Testing mobile web apps and responsive UI inside Android and iPhone frames',
+      'Prototyping interactive HTML, CSS, and JavaScript snippets with instant console feedback',
     ],
-    supportedAndLimitations: ['Sandboxed iframe restricts parent-window access for safety.'],
+    supportedAndLimitations: ['Sandboxed iframe runs JavaScript safely while isolating the preview from parent cookies and storage.'],
     relatedSlugs: ['html-formatter', 'css-formatter', 'html-entity-encoder'],
   }),
 
@@ -1837,4 +1891,5 @@ export const EXTRA_TOOLS: RawToolMeta[] = [
     supportedAndLimitations: ['Healthy engagement rates naturally vary by account size (micro-creators often see higher percentages than mega-accounts).'],
     relatedSlugs: ['youtube-rpm-calculator', 'instagram-caption-generator', 'instagram-bio-generator'],
   }),
+  ...ADVANCED_TOOLS,
 ];

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Download, Lock, Unlock, RotateCcw, AlertCircle, AlertTriangle, Scaling } from 'lucide-react';
 import { FileDropzone } from '../../components/FileDropzone';
+import { NextStepChain } from '../../components/NextStepChain';
 import {
   ACCEPTED_IMAGE_TYPES,
   MAX_IMAGE_BYTES,
@@ -9,6 +10,7 @@ import {
   loadImageElement,
   sanitizeBaseName,
 } from '../../lib/fileUtils';
+import { consumeToolHandoff } from '../../lib/toolHandoff';
 import { useToast } from '../../lib/toast';
 
 interface SourceImage {
@@ -56,6 +58,15 @@ export function ImageResizerTool() {
       if (resized?.url) URL.revokeObjectURL(resized.url);
     };
   }, [resized?.url]);
+
+  useEffect(() => {
+    const handoff = consumeToolHandoff('/image-resizer/');
+    if (handoff) {
+      void handleFiles([handoff.file]);
+      showToast(`Loaded image from ${handoff.fromTool}`);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleFiles = async (files: FileList | File[]) => {
     const file = files[0];
@@ -410,14 +421,37 @@ export function ImageResizerTool() {
           </div>
 
           {resized && (
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4">
-              <p className="text-xs text-[#16A34A] font-medium">
-                Ready: {resized.width} × {resized.height}px ({formatBytes(resized.blob.size)})
-              </p>
-              <button type="button" onClick={handleDownload} className="btn-primary px-5 py-2.5">
-                <Download className="h-4 w-4" aria-hidden="true" />
-                Download Resized Image
-              </button>
+            <div className="space-y-3 border-t border-slate-200 pt-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="text-xs text-[#16A34A] font-medium">
+                  Ready: {resized.width} × {resized.height}px ({formatBytes(resized.blob.size)})
+                </p>
+                <button type="button" onClick={handleDownload} className="btn-primary px-5 py-2.5">
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                  Download Resized Image
+                </button>
+              </div>
+              <NextStepChain
+                fromTool="Image Resizer"
+                getFile={() => {
+                  const ext =
+                    resized.mime === 'image/jpeg'
+                      ? 'jpg'
+                      : resized.mime === 'image/webp'
+                      ? 'webp'
+                      : 'png';
+                  return new File(
+                    [resized.blob],
+                    `${sanitizeBaseName(source.file.name)}-${resized.width}x${resized.height}.${ext}`,
+                    { type: resized.mime }
+                  );
+                }}
+                targets={[
+                  { label: 'Compress to Target KB', path: '/image-compressor/' },
+                  { label: 'Convert to PDF', path: '/image-to-pdf/' },
+                  { label: 'Add Watermark', path: '/image-watermark-tool/' },
+                ]}
+              />
             </div>
           )}
         </div>

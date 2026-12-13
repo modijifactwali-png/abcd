@@ -10,6 +10,7 @@ import {
   ChevronDown,
   X,
   Clock,
+  Sparkles,
 } from 'lucide-react';
 import {
   CATEGORIES,
@@ -22,6 +23,7 @@ import {
   type ToolSlug,
 } from '../data/toolsCatalog';
 import { GUIDES } from '../data/guidesData';
+import { PRESET_PAGES } from '../data/presetPagesData';
 import { Link, useRouter } from '../lib/router';
 import { useSEO } from '../lib/seo';
 import { useRecentToolSlugs, useShortcutHint } from '../lib/platform';
@@ -37,87 +39,126 @@ interface PriorityGroup {
 
 const ALL_CATEGORY_CARDS: PriorityGroup[] = [
   {
+    categoryId: 'ai-tools',
+    headline: 'AI Tools Hub',
+    summary: 'Chat with multi-page PDFs with page citations, build ATS resumes, draft emails, summarize text, and polish grammar.',
+    featuredSlugs: [
+      'chat-with-pdf',
+      'ai-resume-builder',
+      'ai-email-writer',
+      'ai-meeting-notes',
+      'ai-text-summarizer',
+      'ai-grammar-checker',
+    ],
+  },
+  {
     categoryId: 'image-tools',
     headline: 'Image Tools',
-    summary: 'Compress images to 100KB, edit photos with 10 studio tools, remove backgrounds cleanly, resize, crop, watermark, and inspect EXIF locally.',
+    summary: 'Compress images to 100KB, convert HEIC/SVG, extract text with OCR, make collages, edit photos, and remove backgrounds.',
     featuredSlugs: [
       'image-compressor',
       'image-editor',
       'image-background-remover',
-      'image-resizer',
-      'image-cropper',
-      'image-watermark-tool',
-      'image-metadata-viewer',
+      'heic-to-jpg',
+      'image-to-text-ocr',
+      'photo-collage-maker',
     ],
   },
   {
     categoryId: 'pdf-tools',
     headline: 'PDF Tools',
-    summary: 'Convert up to 999 images to PDF, merge or split documents, compress large PDFs, rotate, watermark, and export crisp PDF pages to JPG.',
+    summary: 'Convert Word, Excel, PowerPoint, HTML, and images to or from PDF, plus merge, compress, OCR, and watermark locally.',
     featuredSlugs: [
       'image-to-pdf',
       'pdf-merger',
-      'pdf-splitter',
       'pdf-compressor',
-      'pdf-to-jpg',
-      'pdf-page-rotator',
+      'pdf-converter',
+      'pdf-ocr',
       'pdf-watermark-tool',
     ],
   },
   {
     categoryId: 'video-tools',
-    headline: 'Video Tools',
-    summary: 'Upscale video quality to 4K, remove subtitles manually or with AI detection, extract MP3/WAV audio, compress, convert, watermark, and create GIFs.',
+    headline: 'Video & Audio Tools',
+    summary: 'Trim videos on a filmstrip timeline, upscale to 4K, remove subtitles, extract MP3/WAV audio, compress, and edit audio.',
     featuredSlugs: [
+      'video-trimmer',
       'video-upscaler',
       'video-subtitle-remover',
       'extract-audio-from-video',
       'video-compressor',
       'video-converter',
-      'video-watermark',
-      'video-to-gif',
+      'audio-trimmer',
     ],
   },
   {
     categoryId: 'calculators',
     headline: 'Calculators',
-    summary: 'Calculate exam negative marking scores and percentages, monthly loan EMIs, GST totals, and exact ages with visible formulas.',
-    featuredSlugs: ['negative-marking-calculator', 'loan-emi-calculator', 'percentage-calculator', 'gst-calculator', 'age-calculator'],
+    summary: 'Calculate exam negative marking scores, monthly loan EMIs, percentages, GST totals, SIP returns, BMI, and exact ages.',
+    featuredSlugs: [
+      'negative-marking-calculator',
+      'loan-emi-calculator',
+      'percentage-calculator',
+      'gst-calculator',
+      'age-calculator',
+      'sip-calculator',
+      'bmi-calculator',
+    ],
   },
   {
     categoryId: 'social-media-tools',
     headline: 'Social Media Tools',
-    summary: 'Draft YouTube descriptions and hashtags, estimate creator RPM, polish Instagram bios and captions, and check platform character limits.',
+    summary: 'Draft YouTube descriptions and tags, estimate creator RPM, polish Instagram bios and captions, and check engagement.',
     featuredSlugs: [
       'youtube-description-generator',
       'youtube-rpm-calculator',
       'instagram-bio-generator',
       'instagram-caption-generator',
       'hashtag-generator',
+      'youtube-hashtag-generator',
+      'instagram-engagement-rate-calculator',
     ],
   },
   {
     categoryId: 'other-tools',
     headline: 'Utility Tools',
-    summary: 'Generate QR codes and strong Web Crypto passwords, convert units, pick exact colors, and build crisp website favicons.',
-    featuredSlugs: ['qr-code-generator', 'password-generator', 'unit-converter', 'color-picker', 'favicon-generator'],
+    summary: 'Create PDF invoices, plan global time zone meetings, generate QR codes and passwords, convert units, and pick colors.',
+    featuredSlugs: [
+      'invoice-generator',
+      'time-zone-meeting-planner',
+      'qr-code-generator',
+      'password-generator',
+      'unit-converter',
+      'color-picker',
+      'favicon-generator',
+    ],
   },
   {
     categoryId: 'text-tools',
     headline: 'Text Tools',
-    summary: 'Test your typing speed (WPM), count words and characters, convert letter cases cleanly, and remove duplicate lines.',
-    featuredSlugs: ['typing-speed-test', 'word-counter', 'case-converter', 'remove-duplicate-lines', 'character-counter'],
+    summary: 'Test your typing speed (WPM), count words and characters, convert cases, compare text diffs, and clean duplicates.',
+    featuredSlugs: [
+      'typing-speed-test',
+      'word-counter',
+      'case-converter',
+      'remove-duplicate-lines',
+      'character-counter',
+      'text-comparison-tool',
+      'find-and-replace',
+    ],
   },
   {
     categoryId: 'developer-tools',
     headline: 'Developer Tools',
-    summary: 'Format and validate JSON payloads, convert Base64 to UTF-8 text, generate RFC 4122 UUIDs, compute hashes, and encode URLs locally.',
+    summary: 'Preview HTML/CSS/JS in Android & iOS frames, format JSON, SQL, and XML, convert CSV, decode Base64, and check contrast.',
     featuredSlugs: [
+      'html-preview-editor',
       'json-formatter',
+      'csv-to-json',
+      'sql-formatter',
+      'xml-formatter',
       'base64-encoder-decoder',
-      'uuid-generator',
-      'json-validator',
-      'hash-generator',
+      'color-contrast-checker',
     ],
   },
 ];
@@ -175,12 +216,12 @@ const HIGH_INTENT_TASKS: Array<{
 ];
 
 const RECENTLY_ADDED_SLUGS: ToolSlug[] = [
-  'negative-marking-calculator',
-  'video-upscaler',
-  'video-subtitle-remover',
-  'image-editor',
-  'image-background-remover',
-  'video-converter',
+  'chat-with-pdf',
+  'ai-resume-builder',
+  'pdf-ocr',
+  'heic-to-jpg',
+  'video-trimmer',
+  'invoice-generator',
 ];
 
 const HOW_IT_WORKS_STEPS = [
@@ -208,7 +249,7 @@ const HOME_FAQS = [
   {
     question: 'Are my photos, videos, PDFs, and text uploaded to Toolixoo servers?',
     answer:
-      'No. Every image, video, PDF, calculator, developer, and text tool on Toolixoo runs locally inside your web browser using standard browser APIs (HTML5 Canvas, MediaRecorder, Web Audio, pdf-lib, PDF.js, and Web Crypto). Your files never leave your device.',
+      'Every non-AI image, video, audio, PDF, calculator, developer, and business tool on Toolixoo runs 100% locally inside your browser—your files never leave your device. Tools inside the AI Tools Hub send only the text prompt you explicitly submit over HTTPS to our stateless AI backend without storing documents or accounts.',
   },
   {
     question: 'Is Toolixoo free to use without creating an account?',
@@ -585,11 +626,41 @@ export function HomePage() {
           </section>
         )}
 
+        {/* DEDICATED AI TOOLS HUB BANNER */}
+        <section aria-labelledby="ai-hub-spotlight-heading" className="pt-12">
+          <div className="surface-card flex flex-col gap-5 rounded-2xl border border-blue-500/20 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB]">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                New · Dedicated AI Productivity Suite
+              </div>
+              <h2
+                id="ai-hub-spotlight-heading"
+                className="mt-1.5 text-xl font-bold tracking-tight text-[#0F172A] sm:text-2xl"
+              >
+                Explore the Toolixoo AI Tools Hub
+              </h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#64748B]">
+                Chat with multi-page PDFs with page citations, build ATS-friendly resumes, draft emails, extract meeting action items, summarize reports, and polish grammar—free with zero sign-up.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <Link to="/ai-tools/" className="btn-primary whitespace-nowrap">
+                Open AI Tools Hub
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link to="/ai-tools/chat-with-pdf/" className="btn-secondary whitespace-nowrap">
+                Try Chat with PDF
+              </Link>
+            </div>
+          </div>
+        </section>
+
         {/* ALL TOOL CATEGORIES IN UNIFIED BOXED LAYOUT */}
         <section
           id="all-categories-section"
           aria-labelledby="core-categories-heading"
-          className="scroll-mt-20 py-16"
+          className="scroll-mt-20 py-14"
         >
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -603,7 +674,7 @@ export function HomePage() {
                 Explore All {CATEGORIES.length} Tool Categories
               </h2>
               <p className="mt-1.5 max-w-2xl text-sm text-[#64748B]">
-                Launch our top image, PDF, video, calculator, social media, utility, text, and developer tools directly—organized by category and running 100% locally in your browser.
+                Launch our top AI, image, PDF, video, audio, calculator, social media, business, text, and developer tools directly—organized by category.
               </p>
             </div>
             <Link
@@ -615,9 +686,9 @@ export function HomePage() {
             </Link>
           </div>
 
-          {/* First 6 Categories: Clean 3x2 Desktop Grid */}
+          {/* All 9 Categories: Clean 3x3 Desktop Grid */}
           <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {ALL_CATEGORY_CARDS.slice(0, 6).map((group) => {
+            {ALL_CATEGORY_CARDS.map((group) => {
               const cat = CATEGORY_MAP[group.categoryId];
               const totalCount = getToolsByCategory(group.categoryId).length;
               const isHighlighted = spotlightCategory === group.categoryId;
@@ -646,87 +717,11 @@ export function HomePage() {
                       {group.headline}
                     </Link>
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
+                  <p className="mt-2 line-clamp-2 min-h-[2.75rem] text-sm leading-relaxed text-[#64748B]">
                     {group.summary}
                   </p>
 
                   {/* Direct flagship tool shortcuts */}
-                  <ul className="mt-5 flex-1 divide-y divide-slate-100 border-t border-slate-100">
-                    {group.featuredSlugs.map((slug) => {
-                      const tool = TOOL_MAP[slug];
-                      if (!tool) return null;
-                      return (
-                        <li key={slug}>
-                          <Link
-                            to={tool.path}
-                            className="group flex items-center justify-between gap-2 py-2.5 text-sm font-medium text-[#0F172A] hover:text-[#2563EB] transition-colors"
-                          >
-                            <span className="flex items-center gap-2.5 min-w-0">
-                              <ToolBadgeIcon
-                                slug={tool.slug}
-                                category={tool.category}
-                                iconName={tool.iconName}
-                                size="xs"
-                              />
-                              <span className="truncate">{tool.name}</span>
-                            </span>
-                            <ArrowRight
-                              className="h-3.5 w-3.5 shrink-0 text-slate-300 group-hover:translate-x-0.5 group-hover:text-[#2563EB] transition-all"
-                              aria-hidden="true"
-                            />
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
-
-                  <Link
-                    to={cat.path}
-                    className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8]"
-                  >
-                    Explore all {cat.name}
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Bottom 2 Categories (Text Tools & Developer Tools): Balanced 2-Column Row */}
-          <div className="mt-6 grid gap-6 md:grid-cols-2">
-            {ALL_CATEGORY_CARDS.slice(6).map((group) => {
-              const cat = CATEGORY_MAP[group.categoryId];
-              const totalCount = getToolsByCategory(group.categoryId).length;
-              const isHighlighted = spotlightCategory === group.categoryId;
-
-              return (
-                <div
-                  key={group.categoryId}
-                  id={`category-box-${group.categoryId}`}
-                  className={`surface-card scroll-mt-24 flex flex-col rounded-xl p-6 transition-all duration-300 ${
-                    isHighlighted ? 'category-card-spotlight' : ''
-                  }`}
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <CategoryBadgeIcon
-                      categoryId={group.categoryId}
-                      iconName={cat.iconName}
-                      size="md"
-                    />
-                    <span className="text-xs font-medium text-[#64748B] tabular-nums">
-                      {totalCount} tools
-                    </span>
-                  </div>
-
-                  <h3 className="mt-4 text-xl font-bold text-[#0F172A]">
-                    <Link to={cat.path} className="hover:text-[#2563EB] transition-colors">
-                      {group.headline}
-                    </Link>
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
-                    {group.summary}
-                  </p>
-
                   <ul className="mt-5 flex-1 divide-y divide-slate-100 border-t border-slate-100">
                     {group.featuredSlugs.map((slug) => {
                       const tool = TOOL_MAP[slug];
@@ -824,6 +819,52 @@ export function HomePage() {
                 </Link>
               );
             })}
+          </div>
+        </section>
+
+        {/* POPULAR INDIAN EXAM & TARGET-SIZE QUICK PRESETS (PROGRAMMATIC SEO HUB) */}
+        <section aria-labelledby="quick-presets-heading" className="border-t border-slate-200 py-14">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-xs font-semibold text-[#2563EB]">
+                Ready-to-Use Form &amp; Exam Presets
+              </p>
+              <h2
+                id="quick-presets-heading"
+                className="mt-1 text-2xl font-bold tracking-tight text-[#0F172A]"
+              >
+                Popular Exam, Passport &amp; Target-KB Presets
+              </h2>
+              <p className="mt-1.5 max-w-2xl text-sm text-[#64748B]">
+                Launch pre-configured tools for exact portal limits (20KB, 50KB, 100KB, 200KB, 500KB), SSC/PAN/Passport photo sizing, and SSC CGL, NEET, JEE, and UPSC negative marking calculators.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-7 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+            {PRESET_PAGES.map((preset) => (
+              <Link
+                key={preset.slug}
+                to={preset.path}
+                className="surface-card-interactive group flex flex-col justify-between rounded-xl p-4"
+              >
+                <div>
+                  <span className="inline-block rounded-md bg-blue-50 px-2 py-0.5 font-mono text-[10px] font-bold text-[#1D4ED8]">
+                    {preset.badge}
+                  </span>
+                  <h3 className="mt-2 text-sm font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
+                    {preset.name}
+                  </h3>
+                </div>
+                <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB]">
+                  Launch Preset
+                  <ArrowRight
+                    className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </span>
+              </Link>
+            ))}
           </div>
         </section>
 

@@ -156,6 +156,20 @@ export function useSEO(options: SEOOptions) {
       });
     }
 
+    if (options.faqs && options.faqs.length > 0) {
+      graph.push({
+        '@type': 'FAQPage',
+        mainEntity: options.faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: f.answer,
+          },
+        })),
+      });
+    }
+
     // Reuse the single static JSON-LD script block so the DOM never contains duplicate schema graphs
     const scriptId = 'toolixoo-jsonld-static';
     let script = document.getElementById(scriptId) as HTMLScriptElement | null;

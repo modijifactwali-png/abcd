@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { PDFDocument, degrees } from 'pdf-lib';
 import {
   Download,
@@ -15,8 +15,10 @@ import {
   Save,
 } from 'lucide-react';
 import { FileDropzone } from '../../components/FileDropzone';
+import { NextStepChain } from '../../components/NextStepChain';
 import { MAX_PDF_BYTES, downloadBlob, formatBytes, sanitizeBaseName } from '../../lib/fileUtils';
 import { pdfjsLib } from '../../lib/pdfjsSetup';
+import { consumeToolHandoff } from '../../lib/toolHandoff';
 import { useToast } from '../../lib/toast';
 
 /* ============================================================================
@@ -25,17 +27,35 @@ import { useToast } from '../../lib/toast';
 
 type CompressLevel = 'light' | 'balanced' | 'strong';
 
-export function PdfCompressorTool() {
+export interface PdfCompressorToolProps {
+  initialLevel?: CompressLevel;
+  targetKbHint?: number;
+}
+
+export function PdfCompressorTool({ initialLevel, targetKbHint }: PdfCompressorToolProps = {}) {
   const { showToast } = useToast();
   const [file, setFile] = useState<File | null>(null);
   const [bytes, setBytes] = useState<Uint8Array | null>(null);
   const [pageCount, setPageCount] = useState(0);
-  const [level, setLevel] = useState<CompressLevel>('balanced');
+  const [level, setLevel] = useState<CompressLevel>(initialLevel ?? 'balanced');
   const [processing, setProcessing] = useState(false);
   const [progress, setProgress] = useState(0);
   const [currentPage, setCurrentPage] = useState(0);
   const [resultBlob, setResultBlob] = useState<Blob | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (initialLevel) setLevel(initialLevel);
+  }, [initialLevel]);
+
+  useEffect(() => {
+    const handoff = consumeToolHandoff('/pdf-compressor/');
+    if (handoff) {
+      void handleFiles([handoff.file]);
+      showToast(`Loaded PDF from ${handoff.fromTool}`);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleFiles = async (files: FileList | File[]) => {
     const picked = files[0];
@@ -168,10 +188,38 @@ export function PdfCompressorTool() {
         </div>
       )}
 
+      {targetKbHint && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-200 bg-blue-50/70 px-4 py-3 text-xs text-[#1E3A8A]">
+          <span>
+            <strong className="font-bold">Target Preset Active: Under {targetKbHint} KB</strong> —{' '}
+            {level === 'strong'
+              ? 'Strong compression is pre-selected for maximum size reduction.'
+              : 'Balanced compression is pre-selected. Switch to Strong if your scan still exceeds the portal limit.'}
+          </span>
+          {resultBlob && (
+            <span
+              className={`rounded-md px-2 py-0.5 font-mono font-bold tabular-nums ${
+                resultBlob.size <= targetKbHint * 1024
+                  ? 'bg-emerald-100 text-[#15803D]'
+                  : 'bg-amber-100 text-[#B45309]'
+              }`}
+            >
+              {resultBlob.size <= targetKbHint * 1024
+                ? `Under ${targetKbHint} KB ✓ (${formatBytes(resultBlob.size)})`
+                : `Output: ${formatBytes(resultBlob.size)} — try Strong mode`}
+            </span>
+          )}
+        </div>
+      )}
+
       {!file ? (
         <FileDropzone
           accept="application/pdf,.pdf"
-          label="Drop a PDF document here to compress"
+          label={
+            targetKbHint
+              ? `Drop a PDF document here to compress under ${targetKbHint} KB`
+              : 'Drop a PDF document here to compress'
+          }
           hint="Maximum 50 MB · Choose lossless optimization or image-level compression"
           onFiles={handleFiles}
         />
@@ -407,6 +455,23 @@ export function PdfCompressorTool() {
               This PDF is already tightly optimized. Try Strong compression for image-heavy scans.
             </p>
           )}
+
+          {resultBlob && (
+            <NextStepChain
+              fromTool="PDF Compressor"
+              getFile={() =>
+                new File([resultBlob], `${sanitizeBaseName(file.name)}-compressed.pdf`, {
+                  type: 'application/pdf',
+                })
+              }
+              targets={[
+                { label: 'Add Watermark', path: '/pdf-watermark-tool/' },
+                { label: 'Protect with Password', path: '/pdf-password-protection/' },
+                { label: 'Convert PDF to JPG', path: '/pdf-to-jpg/' },
+                { label: 'Add Page Numbers', path: '/pdf-page-numbering/' },
+              ]}
+            />
+          )}
         </div>
       )}
     </div>
@@ -574,7 +639,7 @@ export function PdfPageExtractorTool() {
 }
 
 /* ============================================================================
- * 3. PDF PAGE ROTATOR
+ * 3. PDF PAGE ROTATOR (WITH LIVE ROTATING PAGE THUMBNAIL PREVIEWS)
  * ============================================================================ */
 
 export function PdfPageRotatorTool() {
@@ -582,8 +647,76 @@ export function PdfPageRotatorTool() {
   const [file, setFile] = useState<File | null>(null);
   const [bytes, setBytes] = useState<ArrayBuffer | null>(null);
   const [rotations, setRotations] = useState<number[]>([]);
+  const [thumbs, setThumbs] = useState<Record<number, string>>({});
+  const [renderingThumbs, setRenderingThumbs] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const handoff = consumeToolHandoff('/pdf-page-rotator/');
+    if (handoff) {
+      void handleFiles([handoff.file]);
+      showToast(`Loaded PDF from ${handoff.fromTool}`);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (!bytes) {
+      setThumbs({});
+      return;
+    }
+    let cancelled = false;
+    let loadingTask: ReturnType<typeof pdfjsLib.getDocument> | null = null;
+
+    const renderThumbnails = async () => {
+      setRenderingThumbs(true);
+      setThumbs({});
+      try {
+        loadingTask = pdfjsLib.getDocument({ data: new Uint8Array(bytes.slice(0)) });
+        const pdfDoc = await loadingTask.promise;
+        const limit = Math.min(pdfDoc.numPages, 48);
+        for (let p = 1; p <= limit; p++) {
+          if (cancelled) break;
+          const page = await pdfDoc.getPage(p);
+          if (cancelled) break;
+          const baseVp = page.getViewport({ scale: 1 });
+          const scale = Math.min(0.65, 220 / Math.max(baseVp.width, baseVp.height));
+          const vp = page.getViewport({ scale });
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(vp.width));
+          canvas.height = Math.max(1, Math.round(vp.height));
+          const ctx = canvas.getContext('2d');
+          if (!ctx) continue;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          await page.render({ canvasContext: ctx, viewport: vp, canvas }).promise;
+          if (cancelled) break;
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+          setThumbs((prev) => ({ ...prev, [p - 1]: dataUrl }));
+        }
+      } catch {
+        // Non-fatal: page cards still work if thumbnail fails
+      } finally {
+        if (!cancelled) setRenderingThumbs(false);
+        try {
+          await loadingTask?.destroy();
+        } catch {
+          // no-op
+        }
+      }
+    };
+
+    void renderThumbnails();
+    return () => {
+      cancelled = true;
+      try {
+        void loadingTask?.destroy();
+      } catch {
+        // no-op
+      }
+    };
+  }, [bytes]);
 
   const handleFiles = async (files: FileList | File[]) => {
     const picked = files[0];
@@ -649,16 +782,24 @@ export function PdfPageRotatorTool() {
       {!file ? (
         <FileDropzone
           accept="application/pdf,.pdf"
-          label="Drop a PDF file to rotate individual or all pages"
-          hint="Rotate 90°, 180°, or 270° cleanly without re-encoding text"
+          label="Drop a PDF file to preview and rotate individual or all pages"
+          hint="Live rotating page previews · Rotate 90°, 180°, or 270° without re-encoding text"
           onFiles={handleFiles}
         />
       ) : (
         <div className="space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-[#F8FAFC] p-4">
-            <span className="text-xs font-semibold text-[#0F172A]">
-              {file.name} ({rotations.length} pages)
-            </span>
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#0F172A]">
+              <span>
+                {file.name} ({rotations.length} {rotations.length === 1 ? 'page' : 'pages'})
+              </span>
+              {renderingThumbs && (
+                <span className="inline-flex items-center gap-1 font-normal text-[#64748B]">
+                  <Loader2 className="h-3 w-3 animate-spin text-[#2563EB]" aria-hidden="true" />
+                  Loading previews...
+                </span>
+              )}
+            </div>
             <div className="flex flex-wrap items-center gap-2">
               <button type="button" onClick={() => rotateAll(-90)} className="btn-secondary py-1.5 px-3 text-xs">
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
@@ -674,6 +815,7 @@ export function PdfPageRotatorTool() {
                   setFile(null);
                   setBytes(null);
                   setRotations([]);
+                  setThumbs({});
                 }}
                 className="btn-secondary py-1.5 px-3 text-xs"
               >
@@ -682,36 +824,66 @@ export function PdfPageRotatorTool() {
             </div>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
-            {rotations.map((angle, idx) => (
-              <div
-                key={idx}
-                className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3"
-              >
-                <div>
-                  <p className="text-xs font-bold text-[#0F172A]">Page {idx + 1}</p>
-                  <p className="font-mono text-xs text-[#2563EB] tabular-nums">+{angle}°</p>
+          <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+            {rotations.map((angle, idx) => {
+              const thumbUrl = thumbs[idx];
+              return (
+                <div
+                  key={idx}
+                  className="overflow-hidden rounded-xl border border-slate-200 bg-white flex flex-col"
+                >
+                  <div className="relative flex h-44 items-center justify-center overflow-hidden bg-slate-100/80 p-4">
+                    {thumbUrl ? (
+                      <img
+                        src={thumbUrl}
+                        alt={`Page ${idx + 1} live preview`}
+                        style={{ transform: `rotate(${angle}deg)` }}
+                        className="max-h-32 max-w-[128px] rounded bg-white object-contain shadow-sm ring-1 ring-slate-900/10 transition-transform duration-200 ease-out"
+                      />
+                    ) : (
+                      <div
+                        style={{ transform: `rotate(${angle}deg)` }}
+                        className="flex h-24 w-18 items-center justify-center rounded border border-slate-300 bg-white font-mono text-xs font-bold text-slate-400 shadow-xs transition-transform duration-200"
+                      >
+                        P{idx + 1}
+                      </div>
+                    )}
+                    {angle !== 0 && (
+                      <span className="absolute right-2 top-2 rounded bg-[#2563EB] px-1.5 py-0.5 font-mono text-[10px] font-bold text-white tabular-nums">
+                        +{angle}°
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex items-center justify-between border-t border-slate-100 px-3.5 py-2.5">
+                    <div>
+                      <p className="text-xs font-bold text-[#0F172A]">Page {idx + 1}</p>
+                      <p className="font-mono text-[11px] text-[#64748B] tabular-nums">
+                        {angle === 0 ? 'Original' : `Rotated +${angle}°`}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => rotateOne(idx, -90)}
+                        aria-label={`Rotate page ${idx + 1} left`}
+                        className="rounded border border-slate-200 p-1.5 hover:bg-slate-50 cursor-pointer"
+                      >
+                        <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => rotateOne(idx, 90)}
+                        aria-label={`Rotate page ${idx + 1} right`}
+                        className="rounded border border-slate-200 p-1.5 hover:bg-slate-50 cursor-pointer"
+                      >
+                        <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                    </div>
+                  </div>
                 </div>
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => rotateOne(idx, -90)}
-                    aria-label={`Rotate page ${idx + 1} left`}
-                    className="rounded border border-slate-200 p-1.5 hover:bg-slate-50 cursor-pointer"
-                  >
-                    <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => rotateOne(idx, 90)}
-                    aria-label={`Rotate page ${idx + 1} right`}
-                    className="rounded border border-slate-200 p-1.5 hover:bg-slate-50 cursor-pointer"
-                  >
-                    <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           <div className="flex justify-end">

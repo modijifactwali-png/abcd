@@ -12,6 +12,7 @@ import {
 import { FileDropzone } from '../../components/FileDropzone';
 import { MAX_PDF_BYTES, downloadBlob, formatBytes, sanitizeBaseName } from '../../lib/fileUtils';
 import { pdfjsLib } from '../../lib/pdfjsSetup';
+import { consumeToolHandoff } from '../../lib/toolHandoff';
 import { useToast } from '../../lib/toast';
 
 interface RenderedPage {
@@ -78,6 +79,15 @@ export function PdfToJpgTool() {
       pages.forEach((p) => URL.revokeObjectURL(p.url));
     };
   }, [pages]);
+
+  useEffect(() => {
+    const handoff = consumeToolHandoff('/pdf-to-jpg/');
+    if (handoff) {
+      void handleFiles([handoff.file]);
+      showToast(`Loaded PDF from ${handoff.fromTool}`);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const clearRendered = () => {
     setPages((prev) => {

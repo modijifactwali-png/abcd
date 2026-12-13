@@ -12,6 +12,7 @@ import {
   Layers,
 } from 'lucide-react';
 import { FileDropzone } from '../../components/FileDropzone';
+import { NextStepChain } from '../../components/NextStepChain';
 import { MAX_PDF_BYTES, downloadBlob, formatBytes } from '../../lib/fileUtils';
 import { useToast } from '../../lib/toast';
 
@@ -294,19 +295,32 @@ export function PdfMergerTool() {
       )}
 
       {mergedBlob && (
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-emerald-200 bg-emerald-50/70 px-5 py-4">
-          <div>
-            <p className="text-sm font-bold text-[#0F172A]">
-              Merged PDF Ready
-            </p>
-            <p className="mt-0.5 text-xs text-[#475569] tabular-nums">
-              toolixoo-merged.pdf · {mergedPages} pages · {formatBytes(mergedBlob.size)}
-            </p>
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-emerald-200 bg-emerald-50/70 px-5 py-4">
+            <div>
+              <p className="text-sm font-bold text-[#0F172A]">
+                Merged PDF Ready
+              </p>
+              <p className="mt-0.5 text-xs text-[#475569] tabular-nums">
+                toolixoo-merged.pdf · {mergedPages} pages · {formatBytes(mergedBlob.size)}
+              </p>
+            </div>
+            <button type="button" onClick={handleDownload} className="btn-primary">
+              <Download className="h-4 w-4" aria-hidden="true" />
+              Download Merged PDF
+            </button>
           </div>
-          <button type="button" onClick={handleDownload} className="btn-primary">
-            <Download className="h-4 w-4" aria-hidden="true" />
-            Download Merged PDF
-          </button>
+          <NextStepChain
+            fromTool="PDF Merger"
+            getFile={() => new File([mergedBlob], 'toolixoo-merged.pdf', { type: 'application/pdf' })}
+            targets={[
+              { label: 'Compress PDF', path: '/pdf-compressor/' },
+              { label: 'Add Watermark', path: '/pdf-watermark-tool/' },
+              { label: 'Add Page Numbers', path: '/pdf-page-numbering/' },
+              { label: 'Rotate Pages', path: '/pdf-page-rotator/' },
+              { label: 'Protect with Password', path: '/pdf-password-protection/' },
+            ]}
+          />
         </div>
       )}
     </div>

@@ -78,6 +78,9 @@ const TOOL_COMPONENTS: Record<ToolSlug, React.LazyExoticComponent<React.Componen
   'pdf-text-extractor': lazy(() =>
     import('../tools/pdf/PdfExtraToolsB').then((m) => ({ default: m.PdfTextExtractorTool }))
   ),
+  'pdf-converter': lazy(() =>
+    import('../tools/pdf/PdfConverterHubTool').then((m) => ({ default: m.PdfConverterHubTool }))
+  ),
 
   // Video Tools
   'video-upscaler': lazy(() =>
@@ -326,6 +329,108 @@ const TOOL_COMPONENTS: Record<ToolSlug, React.LazyExoticComponent<React.Componen
   ),
   'instagram-engagement-rate-calculator': lazy(() =>
     import('../tools/social/SocialMediaToolsB').then((m) => ({ default: m.InstagramEngagementCalculatorTool }))
+  ),
+
+  // AI Productivity Tools (6)
+  'chat-with-pdf': lazy(() =>
+    import('../tools/ai/AiProductivityToolsA').then((m) => ({ default: m.ChatWithPdfTool }))
+  ),
+  'ai-resume-builder': lazy(() =>
+    import('../tools/ai/AiProductivityToolsA').then((m) => ({ default: m.AiResumeBuilderTool }))
+  ),
+  'ai-email-writer': lazy(() =>
+    import('../tools/ai/AiProductivityToolsA').then((m) => ({ default: m.AiEmailWriterTool }))
+  ),
+  'ai-meeting-notes': lazy(() =>
+    import('../tools/ai/AiProductivityToolsB').then((m) => ({ default: m.AiMeetingNotesTool }))
+  ),
+  'ai-text-summarizer': lazy(() =>
+    import('../tools/ai/AiProductivityToolsB').then((m) => ({ default: m.AiTextSummarizerTool }))
+  ),
+  'ai-grammar-checker': lazy(() =>
+    import('../tools/ai/AiProductivityToolsB').then((m) => ({ default: m.AiGrammarCheckerTool }))
+  ),
+
+  // Advanced Document & File Tools (6)
+  'pdf-ocr': lazy(() =>
+    import('../tools/pdf/PdfAdvancedToolsA').then((m) => ({ default: m.PdfOcrTool }))
+  ),
+  'epub-converter': lazy(() =>
+    import('../tools/pdf/PdfAdvancedToolsA').then((m) => ({ default: m.EpubConverterTool }))
+  ),
+  'pdf-form-filler': lazy(() =>
+    import('../tools/pdf/PdfAdvancedToolsA').then((m) => ({ default: m.PdfFormFillerTool }))
+  ),
+  'markdown-to-docx': lazy(() =>
+    import('../tools/pdf/PdfAdvancedToolsB').then((m) => ({ default: m.MarkdownToDocxTool }))
+  ),
+  'excel-to-csv-json': lazy(() =>
+    import('../tools/pdf/PdfAdvancedToolsB').then((m) => ({ default: m.ExcelToCsvJsonTool }))
+  ),
+  'pdf-compare': lazy(() =>
+    import('../tools/pdf/PdfAdvancedToolsB').then((m) => ({ default: m.PdfCompareTool }))
+  ),
+
+  // Advanced Image Tools (6)
+  'heic-to-jpg': lazy(() =>
+    import('../tools/image/ImageAdvancedToolsA').then((m) => ({ default: m.HeicToJpgTool }))
+  ),
+  'svg-to-png': lazy(() =>
+    import('../tools/image/ImageAdvancedToolsA').then((m) => ({ default: m.SvgToPngTool }))
+  ),
+  'image-to-text-ocr': lazy(() =>
+    import('../tools/image/ImageAdvancedToolsA').then((m) => ({ default: m.ImageToTextOcrTool }))
+  ),
+  'photo-collage-maker': lazy(() =>
+    import('../tools/image/ImageAdvancedToolsB').then((m) => ({ default: m.PhotoCollageMakerTool }))
+  ),
+  'bulk-image-resizer': lazy(() =>
+    import('../tools/image/ImageAdvancedToolsB').then((m) => ({ default: m.BulkImageResizerTool }))
+  ),
+  'image-to-svg-converter': lazy(() =>
+    import('../tools/image/ImageAdvancedToolsB').then((m) => ({ default: m.ImageToSvgConverterTool }))
+  ),
+
+  // Advanced Video & Audio Tools (5)
+  'video-trimmer': lazy(() =>
+    import('../tools/video/AudioVideoAdvancedTools').then((m) => ({ default: m.VideoTrimmerTool }))
+  ),
+  'audio-converter': lazy(() =>
+    import('../tools/video/AudioVideoAdvancedTools').then((m) => ({ default: m.AudioConverterTool }))
+  ),
+  'audio-trimmer': lazy(() =>
+    import('../tools/video/AudioVideoAdvancedTools').then((m) => ({ default: m.AudioTrimmerTool }))
+  ),
+  'video-frame-extractor': lazy(() =>
+    import('../tools/video/AudioVideoAdvancedTools').then((m) => ({ default: m.VideoFrameExtractorTool }))
+  ),
+  'audio-merger': lazy(() =>
+    import('../tools/video/AudioVideoAdvancedTools').then((m) => ({ default: m.AudioMergerTool }))
+  ),
+
+  // Advanced Developer & Data Tools (5)
+  'csv-to-json': lazy(() =>
+    import('../tools/developer/DevDataAdvancedTools').then((m) => ({ default: m.CsvToJsonTool }))
+  ),
+  'xml-formatter': lazy(() =>
+    import('../tools/developer/DevDataAdvancedTools').then((m) => ({ default: m.XmlFormatterTool }))
+  ),
+  'sql-formatter': lazy(() =>
+    import('../tools/developer/DevDataAdvancedTools').then((m) => ({ default: m.SqlFormatterTool }))
+  ),
+  'cron-expression-generator': lazy(() =>
+    import('../tools/developer/DevDataAdvancedTools').then((m) => ({ default: m.CronExpressionGeneratorTool }))
+  ),
+  'color-contrast-checker': lazy(() =>
+    import('../tools/developer/DevDataAdvancedTools').then((m) => ({ default: m.ColorContrastCheckerTool }))
+  ),
+
+  // Business & Productivity Tools (2)
+  'invoice-generator': lazy(() =>
+    import('../tools/other/BusinessProductivityTools').then((m) => ({ default: m.InvoiceGeneratorTool }))
+  ),
+  'time-zone-meeting-planner': lazy(() =>
+    import('../tools/other/BusinessProductivityTools').then((m) => ({ default: m.TimeZoneMeetingPlannerTool }))
   ),
 };
 

@@ -15,7 +15,8 @@ export type PdfToolSlug =
   | 'pdf-watermark-tool'
   | 'pdf-page-numbering'
   | 'pdf-viewer'
-  | 'pdf-text-extractor';
+  | 'pdf-text-extractor'
+  | 'pdf-converter';
 
 export const PDF_SEO: Record<PdfToolSlug, ToolSeoProfile> = {
   'image-to-pdf': {
@@ -499,6 +500,38 @@ export const PDF_SEO: Record<PdfToolSlug, ToolSeoProfile> = {
         question: 'Is there any limit on how many times I can extract text?',
         answer:
           'No. Because extraction runs locally inside your browser, you can process as many unencrypted PDFs as you need with zero daily quotas.',
+      },
+    ],
+  },
+
+  'pdf-converter': {
+    seoTitle: 'All-in-One PDF Converter — Word, Excel, PPT & PNG | Toolixoo',
+    seoDescription:
+      'Convert Word (DOCX/DOC), Excel (XLSX/CSV), PowerPoint (PPTX), HTML, Text, and PNG to or from PDF online free in one browser-local tool with zero uploads.',
+    whatIs:
+      'Toolixoo PDF Converter combines 8 essential document format converters inside one fast, browser-local workspace: Word to PDF, PDF to Word (DOCX/DOC), Excel/CSV to PDF, PDF to Excel (XLSX/CSV), PowerPoint (PPTX) to PDF, PDF to PowerPoint, PDF to lossless HD PNG, and HTML/Markdown/Text to PDF.',
+    whyUse:
+      'Instead of hopping across separate ad-heavy websites that upload confidential resumes, invoices, and reports to remote servers, Toolixoo lets you switch between every major document format in one click—completely locally and watermark-free.',
+    faqs: [
+      {
+        question: 'Which file formats can I convert to and from PDF here?',
+        answer:
+          'You can convert Word (.docx, .doc, .rtf, .txt), Excel (.xlsx, .xls, .csv, .ods), PowerPoint (.pptx), and HTML/Markdown files into PDF, and convert PDFs back into editable Word (.docx/.doc), Excel (.xlsx/.csv), PowerPoint (.pptx), or lossless HD PNG images.',
+      },
+      {
+        question: 'Does PDF Converter support Hindi and non-English Unicode text?',
+        answer:
+          'Yes. Whenever Devanagari/Hindi or other non-Latin Unicode scripts are detected during document-to-PDF conversion, Toolixoo automatically uses high-DPI full-Unicode rendering so every character displays accurately.',
+      },
+      {
+        question: 'Are my documents uploaded to a cloud server?',
+        answer:
+          'No. Every conversion runs locally inside your browser tab using client-side document libraries so sensitive resumes, statements, and presentations stay on your device.',
+      },
+      {
+        question: 'Can I convert scanned PDFs to Word or PowerPoint?',
+        answer:
+          'Yes. In PDF to Word you can select Layout Visual + Text Mode to preserve scanned pages cleanly, and PDF to PowerPoint / PDF to PNG render every page at crisp HD resolution.',
       },
     ],
   },

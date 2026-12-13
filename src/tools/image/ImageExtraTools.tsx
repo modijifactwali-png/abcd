@@ -17,6 +17,7 @@ import {
   loadImageElement,
   sanitizeBaseName,
 } from '../../lib/fileUtils';
+import { consumeToolHandoff } from '../../lib/toolHandoff';
 import { useToast } from '../../lib/toast';
 
 /* ============================================================================
@@ -363,6 +364,15 @@ export function ImageWatermarkTool() {
       if (srcUrl) URL.revokeObjectURL(srcUrl);
     };
   }, [srcUrl]);
+
+  useEffect(() => {
+    const handoff = consumeToolHandoff('/image-watermark-tool/');
+    if (handoff) {
+      void handleFiles([handoff.file]);
+      showToast(`Loaded image from ${handoff.fromTool}`);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleFiles = async (files: FileList | File[]) => {
     const picked = files[0];

@@ -2,6 +2,7 @@ import 'dotenv/config';
 import express from 'express';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createAiRouter } from './server/aiRoutes.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -35,10 +36,13 @@ const RETIRED_REDIRECTS: Record<string, string> = {
 async function startServer() {
   const app = express();
   app.disable('x-powered-by');
+  app.set('trust proxy', 1);
 
   app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok' });
   });
+
+  app.use('/api/ai', createAiRouter());
 
   // Clean HTTP 301 redirects for retired routes so bookmarks never break
   for (const [fromPath, targetPath] of Object.entries(RETIRED_REDIRECTS)) {

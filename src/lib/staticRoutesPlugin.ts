@@ -4,6 +4,7 @@ import type { Plugin } from 'vite';
 import { CATEGORIES, CATEGORY_MAP, TOOL_MAP, TOOLS } from '../data/toolsCatalog';
 import { TOOL_SEO_CONTENT } from '../data/seoContent';
 import { GUIDES } from '../data/guidesData';
+import { PRESET_PAGES, PRESET_PAGE_MAP } from '../data/presetPagesData';
 
 const ORIGIN = 'https://toolixoo.com';
 const LOGO_URL = `${ORIGIN}/favicon-192x192.png`;
@@ -101,6 +102,21 @@ function buildAllRouteSpecs(): StaticRouteSpec[] {
         featureList: tool.features.join('; '),
         publisher: { '@id': `${ORIGIN}/#organization` },
       },
+      ...(faqs.length > 0
+        ? [
+            {
+              '@type': 'FAQPage',
+              mainEntity: faqs.map((f) => ({
+                '@type': 'Question',
+                name: f.question,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: f.answer,
+                },
+              })),
+            },
+          ]
+        : []),
     ];
 
     const relatedLinks = tool.relatedSlugs
@@ -139,6 +155,79 @@ function buildAllRouteSpecs(): StaticRouteSpec[] {
       routePath: tool.path,
       title,
       description,
+      ogType: 'website',
+      jsonLdGraph: graph,
+      mainHtml,
+    });
+  }
+
+  // 1B. All 14 Dedicated Exam & Target-Size Preset Landing Pages
+  for (const preset of PRESET_PAGES) {
+    const category = CATEGORY_MAP[preset.category];
+    const parentTool = TOOL_MAP[preset.parentToolSlug];
+    const canonicalUrl = `${ORIGIN}${preset.path}`;
+
+    const graph: Record<string, unknown>[] = [
+      ...baseOrgGraph(),
+      breadcrumbNode([
+        { name: 'Home', path: '/' },
+        { name: category.name, path: category.path },
+        { name: preset.name, path: preset.path },
+      ]),
+      {
+        '@type': 'SoftwareApplication',
+        name: `${preset.name} — Toolixoo`,
+        description: preset.seoDescription,
+        applicationCategory: 'UtilitiesApplication',
+        applicationSubCategory: category.name,
+        operatingSystem: 'All',
+        browserRequirements: 'Requires JavaScript and a modern HTML5 browser',
+        isAccessibleForFree: true,
+        url: canonicalUrl,
+        featureList: preset.features.join('; '),
+        publisher: { '@id': `${ORIGIN}/#organization` },
+      },
+    ];
+
+    const relatedLinks = preset.relatedPresetSlugs
+      .map((s) => PRESET_PAGE_MAP[s])
+      .filter(Boolean)
+      .map((rel) => `<li><a href="${escHtml(rel.path)}">${escHtml(rel.name)}</a> — ${escHtml(rel.badge)}</li>`)
+      .join('\n          ');
+
+    const mainHtml = `
+        <nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:12px;">
+          <a href="/">Home</a> &rsaquo; <a href="${escHtml(category.path)}">${escHtml(category.name)}</a> &rsaquo; <span>${escHtml(preset.name)}</span>
+        </nav>
+        <h1>${escHtml(preset.h1)}</h1>
+        <p>${escHtml(preset.intro)}</p>
+        <h2>Quick Specifications</h2>
+        <ul>
+          ${preset.quickSpecs.map((s) => `<li><strong>${escHtml(s.label)}:</strong> ${escHtml(s.value)}</li>`).join('\n          ')}
+        </ul>
+        <h2>How to Use ${escHtml(preset.name)}</h2>
+        <ol>
+          ${preset.instructions.map((step) => `<li>${escHtml(step)}</li>`).join('\n          ')}
+        </ol>
+        <h2>Key Features</h2>
+        <ul>
+          ${preset.features.map((feat) => `<li>${escHtml(feat)}</li>`).join('\n          ')}
+        </ul>
+        ${
+          preset.faqs.length > 0
+            ? `<h2>Frequently Asked Questions</h2>\n        ${preset.faqs
+                .map((f) => `<h3>${escHtml(f.question)}</h3><p>${escHtml(f.answer)}</p>`)
+                .join('\n        ')}`
+            : ''
+        }
+        ${parentTool ? `<p>Need full controls? Open <a href="${escHtml(parentTool.path)}">${escHtml(parentTool.name)}</a>.</p>` : ''}
+        ${relatedLinks ? `<h2>Related Quick Presets</h2><ul>\n          ${relatedLinks}\n        </ul>` : ''}
+      `.trim();
+
+    routes.push({
+      routePath: preset.path,
+      title: preset.seoTitle,
+      description: preset.seoDescription,
       ogType: 'website',
       jsonLdGraph: graph,
       mainHtml,
@@ -263,13 +352,11 @@ function buildAllRouteSpecs(): StaticRouteSpec[] {
     },
     {
       routePath: '/about/',
-      title: 'About Toolixoo — Free Browser-Local Tools & Mission',
-      description:
-        'Discover how Toolixoo builds 100 free, browser-local tools and practical guides that process files privately on your device—fast, accurate, and no login.',
+      title: 'About Toolixoo — Free Browser-Local & AI Tools',
+      description: `Discover how Toolixoo builds ${TOOLS.length} free browser-local utilities, AI productivity tools, and practical guides—fast, private, and no login.`,
       h1: 'About Toolixoo',
       crumbName: 'About Us',
-      bodyHtml:
-        '<p>Toolixoo is an independent, privacy-first suite of 100 free browser-based utilities and practical digital guides built to help students, professionals, and creators finish everyday work safely without uploads or sign-up walls.</p>',
+      bodyHtml: `<p>Toolixoo is an independent, privacy-first suite of ${TOOLS.length} free online utilities, AI productivity tools, and practical digital guides built to help students, professionals, and creators finish everyday work safely without sign-up walls.</p>`,
     },
     {
       routePath: '/contact/',
@@ -284,12 +371,11 @@ function buildAllRouteSpecs(): StaticRouteSpec[] {
     {
       routePath: '/faq/',
       title: 'Toolixoo FAQ — Privacy, Speed & Free Online Tools',
-      description:
-        "Get quick answers about Toolixoo's 100 free browser-local tools, zero file uploads, supported PDF, image, and video formats, and instant no-login access.",
+      description: `Get quick answers about Toolixoo's ${TOOLS.length} free browser-local and AI tools, privacy guarantees, supported PDF, image, video, and audio formats, and no-login access.`,
       h1: 'Frequently Asked Questions',
       crumbName: 'FAQ',
       bodyHtml:
-        '<p>Answers to common questions about browser-local file processing, privacy, zero file uploads, supported formats, and free access on Toolixoo.</p>',
+        '<p>Answers to common questions about browser-local file processing, stateless AI tools, privacy, supported formats, and free access on Toolixoo.</p>',
     },
     {
       routePath: '/privacy-policy/',

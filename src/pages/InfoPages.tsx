@@ -353,12 +353,16 @@ export function PrivacyPolicyPage() {
       </p>
 
       <section className="space-y-2.5">
-        <h2 className="text-xl font-bold text-[#0F172A]">1. Local In-Browser File Processing</h2>
+        <h2 className="text-xl font-bold text-[#0F172A]">1. Local In-Browser File Processing &amp; Stateless AI Tools</h2>
         <p>
-          All {TOOLS.length} tools across our {CATEGORIES.length} categories—including Image Compressor, Image Editor, Background Remover, PDF Merger, PDF Splitter, PDF Compressor, Video Converter, Video Upscaler, Negative Marking Calculator, Loan EMI Calculator, JSON Formatter, Password Generator, and QR Code Generator—execute locally inside your web browser.
+          All non-AI tools across Toolixoo—including Image, PDF, Video, Audio, Calculator, Developer, Text, and Business utilities—execute 100% locally inside your web browser. Toolixoo does <strong>not</strong> upload your images, videos, audio tracks, PDF documents, invoices, or passwords to our servers when you use local tools; closing or refreshing your tab clears browser memory.
         </p>
         <p>
-          Toolixoo does <strong>not</strong> upload your selected images, videos, PDF documents, text drafts, exam scores, or generated passwords to our servers, nor do we inspect, copy, or permanently store any user files. When you close or refresh your browser tab, processed file data is cleared from browser memory.
+          When you explicitly click Generate or Ask inside the{' '}
+          <Link to="/ai-tools/" className="font-semibold text-[#2563EB] hover:underline">
+            AI Tools Hub
+          </Link>{' '}
+          (such as Chat with PDF, AI Resume Builder, AI Email Writer, AI Meeting Notes, AI Text Summarizer, or AI Grammar Assistant), document parsing and PDF export still happen locally in your browser, and only the text prompt you submit is transmitted over encrypted HTTPS to our stateless server-side AI endpoint. We do not store prompts, documents, or user accounts.
         </p>
       </section>
 
