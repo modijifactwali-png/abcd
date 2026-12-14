@@ -54,10 +54,17 @@ export function useSEO(options: SEOOptions) {
     const origin = SITE_CONFIG.productionUrl;
     const cleanPath = options.path.startsWith('/') ? options.path : `/${options.path}`;
     const canonicalUrl = `${origin}${cleanPath}`;
+    const ogImageUrl = `${origin}/pwa-512x512.png`;
 
     document.title = options.title;
     setMeta('name', 'description', options.description);
-    setMeta('name', 'robots', options.noindex ? 'noindex, follow' : 'index, follow');
+    setMeta(
+      'name',
+      'robots',
+      options.noindex
+        ? 'noindex, follow'
+        : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
+    );
     setCanonical(canonicalUrl);
 
     // OpenGraph metadata
@@ -67,13 +74,16 @@ export function useSEO(options: SEOOptions) {
     setMeta('property', 'og:title', options.title);
     setMeta('property', 'og:description', options.description);
     setMeta('property', 'og:url', canonicalUrl);
-    setMeta('property', 'og:image', `${origin}/favicon-192x192.png`);
+    setMeta('property', 'og:image', ogImageUrl);
+    setMeta('property', 'og:image:width', '512');
+    setMeta('property', 'og:image:height', '512');
+    setMeta('property', 'og:image:alt', options.title);
 
-    // Twitter Card metadata
+    // Twitter / X Card metadata
     setMeta('name', 'twitter:card', 'summary');
     setMeta('name', 'twitter:title', options.title);
     setMeta('name', 'twitter:description', options.description);
-    setMeta('name', 'twitter:image', `${origin}/favicon-192x192.png`);
+    setMeta('name', 'twitter:image', ogImageUrl);
 
     // Structured Data (JSON-LD) — strictly accurate, zero fake ratings or reviews
     const graph: Record<string, unknown>[] = [
@@ -82,7 +92,12 @@ export function useSEO(options: SEOOptions) {
         '@id': `${origin}/#organization`,
         name: SITE_CONFIG.brandName,
         url: `${origin}/`,
-        logo: `${origin}/favicon-192x192.png`,
+        logo: {
+          '@type': 'ImageObject',
+          url: ogImageUrl,
+          width: 512,
+          height: 512,
+        },
         description: SITE_CONFIG.description,
       },
       {
@@ -90,10 +105,18 @@ export function useSEO(options: SEOOptions) {
         '@id': `${origin}/#website`,
         name: SITE_CONFIG.brandName,
         url: `${origin}/`,
-        inLanguage: 'en',
+        inLanguage: 'en-US',
         description: SITE_CONFIG.description,
         publisher: {
           '@id': `${origin}/#organization`,
+        },
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: {
+            '@type': 'EntryPoint',
+            urlTemplate: `${origin}/all-tools/?q={search_term_string}`,
+          },
+          'query-input': 'required name=search_term_string',
         },
       },
     ];
@@ -120,6 +143,11 @@ export function useSEO(options: SEOOptions) {
         operatingSystem: 'All',
         browserRequirements: 'Requires JavaScript and a modern HTML5 browser',
         isAccessibleForFree: true,
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+        },
         url: canonicalUrl,
         publisher: {
           '@id': `${origin}/#organization`,
@@ -141,6 +169,8 @@ export function useSEO(options: SEOOptions) {
         datePublished: options.articleSchema.datePublished,
         dateModified: options.articleSchema.dateModified,
         articleSection: options.articleSchema.section,
+        inLanguage: 'en-US',
+        image: ogImageUrl,
         mainEntityOfPage: {
           '@type': 'WebPage',
           '@id': canonicalUrl,
@@ -195,5 +225,6 @@ export function useSEO(options: SEOOptions) {
     options.breadcrumbs,
     options.toolSchema,
     options.articleSchema,
+    options.faqs,
   ]);
 }

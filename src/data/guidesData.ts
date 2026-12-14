@@ -439,64 +439,6 @@ export const GUIDES: GuideArticle[] = [
     relatedTools: ['video-converter', 'video-compressor', 'extract-audio-from-video', 'video-to-gif'],
   },
   {
-    slug: 'clean-subtitles-and-upscale-video-quality-guide',
-    path: '/guides/clean-subtitles-and-upscale-video-quality-guide/',
-    title: 'How to Clean Burned-In Captions and Enhance Low-Resolution Video Clips',
-    seoTitle: 'Remove Video Subtitles & Upscale Quality Guide | Toolixoo',
-    seoDescription:
-      'Practical guide to cleaning hardcoded subtitles or date stamps from your own videos and sharpening 480p/720p clips to crisp 1080p or 4K—locally.',
-    excerpt:
-      'Get cleaner, sharper re-exports of your archived screen recordings, tutorials, and camera footage with GPU sharpening and smooth edge-blended inpainting.',
-    category: 'Video & Media',
-    readMinutes: 6,
-    publishedDate: '2026-02-20',
-    updatedDate: '2026-03-25',
-    author: 'Toolixoo Editorial Team',
-    keyTakeaways: [
-      'Tight selection boxes around hardcoded captions produce far cleaner background fills than oversized rectangles.',
-      'Pair subtle denoise with Contrast-Adaptive Sharpening (CAS) so upscaling enhances real edges without amplifying compression blocks.',
-      'Always keep original master project files so you can re-export subtitles cleanly whenever re-editing your own content.',
-    ],
-    sections: [
-      {
-        id: 'hardcoded-vs-soft-subtitles',
-        heading: 'Hardcoded (Burned-In) vs. Soft Subtitle Tracks',
-        paragraphs: [
-          'Soft subtitles live in a separate text file (.SRT or .VTT) and can be toggled on or off in any player. Burned-in (hardcoded) subtitles, on the other hand, are baked directly into the video pixels—common in older social exports, camera date/time stamps, or archived tutorial clips where the original editing timeline has been lost.',
-          'When repurposing your own older footage for a new language or clean presentation, cropping the bottom of the frame destroys your aspect ratio. Smart spatial inpainting solves this by reconstructing the masked region smoothly from surrounding clean pixels while preserving your original framing and audio.',
-        ],
-      },
-      {
-        id: 'tips-for-invisible-subtitle-removal',
-        heading: '4 Practical Tips for Seamless Subtitle Removal',
-        paragraphs: [
-          'The biggest factor in achieving an almost invisible result is mask precision:',
-        ],
-        bullets: [
-          'Keep your box tight: Cover the letters plus their thin shadow outline—avoid covering extra background details unnecessarily.',
-          'Use Start and End timestamps: If a caption only appears from 0:04 to 0:09, set the box timing so unaffected frames stay 100% untouched.',
-          'Tune Edge Halo Guard (2px default): A 2-pixel halo expansion absorbs faint JPEG compression ringing around bright white subtitle letters.',
-          'Inspect in Live Clean Preview: Scrub to 2–3 different scenes (bright, dark, moving) before exporting your final MP4.',
-        ],
-      },
-      {
-        id: 'smart-video-upscaling',
-        heading: 'Enhancing Soft 480p or 720p Footage Without Oversharpening',
-        paragraphs: [
-          'Simply stretching a 480p clip to 1080p looks muddy unless you restore edge acutance carefully. Start with light Denoise (15%–30%) to calm compression mosquito noise, then apply Contrast-Adaptive Sharpening (CAS) around 45%–65% and a touch of Micro-Contrast. Use the live Before/After split divider to verify skin tones and foliage stay natural without white edge halos.',
-        ],
-      },
-    ],
-    faqs: [
-      {
-        question: 'Does browser-based video upscaling or subtitle cleaning add any watermark?',
-        answer:
-          'Never. All video tools on Toolixoo run 100% locally in your browser and export completely clean, watermark-free files with audio preserved.',
-      },
-    ],
-    relatedTools: ['video-subtitle-remover', 'video-upscaler', 'video-compressor', 'video-watermark'],
-  },
-  {
     slug: 'json-formatting-validation-and-debugging-guide',
     path: '/guides/json-formatting-validation-and-debugging-guide/',
     title: 'JSON Syntax Rules & Debugging Guide for Developers (Common Errors Fixed)',
@@ -664,6 +606,269 @@ export const GUIDES: GuideArticle[] = [
       },
     ],
     relatedTools: ['gst-calculator', 'profit-margin-calculator', 'percentage-calculator', 'discount-calculator'],
+  },
+
+  {
+    slug: 'resize-image-for-online-applications',
+    path: '/guides/resize-image-for-online-applications/',
+    title: 'How to Resize an Image for Online Applications Without Losing Quality',
+    seoTitle: 'How to Resize Images for Online Forms & Portals | Toolixoo',
+    seoDescription:
+      'Resize JPG and PNG photos to exact pixel dimensions, aspect ratios, and KB limits for visas, US passports, job portals, and websites without blur.',
+    excerpt:
+      'Step-by-step pixel, DPI, and aspect-ratio rules for resizing headshots, ID scans, and website banners so portals accept them on the first upload.',
+    category: 'Images & Forms',
+    readMinutes: 6,
+    publishedDate: '2026-12-14',
+    updatedDate: '2026-12-14',
+    author: 'Toolixoo Editorial Team',
+    keyTakeaways: [
+      'Always crop to the target aspect ratio first, resize to the exact pixel dimensions second, and compress to the KB cap last.',
+      'Never upscale a tiny low-resolution thumbnail by more than 1.5×—downscaling from a sharp original always preserves cleaner edges.',
+      'For U.S. passport and visa applications, start with a square 1:1 photo between 600×600 px and 1200×1200 px saved as JPEG.',
+    ],
+    sections: [
+      {
+        id: 'pixels-vs-file-size',
+        heading: 'Pixel Dimensions vs. File Size: Why Forms Reject Photos',
+        paragraphs: [
+          'Most university, visa, government, and HR portals enforce two separate upload checks: exact pixel dimensions (width × height) and maximum file size in kilobytes (KB). Shrinking a 4000×3000 smartphone photo only by lowering JPEG quality often leaves the pixel count too large, while cropping blindly without locking aspect ratio distorts faces and triggers automated rejection.',
+          'The cleanest three-step workflow is: (1) crop to the required width-to-height ratio, (2) resize to the exact pixel target with aspect-ratio lock enabled, and (3) compress to hit the KB ceiling while keeping text or facial details sharp.',
+        ],
+        callout: {
+          title: 'Common Portal Dimensions Reference',
+          body: 'U.S. Passport / DS-160 Visa: 600×600 px to 1200×1200 px (square 1:1, under 240KB). LinkedIn Profile: 400×400 px minimum. Website Hero Banner: 1600×900 px (16:9). E-Commerce Product Square: 1000×1000 px.',
+        },
+      },
+      {
+        id: 'keep-aspect-ratio-sharp',
+        heading: 'How to Avoid Stretched or Blurry Resized Images',
+        paragraphs: [
+          'Blurriness after resizing usually comes from two mistakes: unlocking the aspect ratio (which squishes width independently of height) or repeatedly re-saving the same JPEG across multiple edits.',
+        ],
+        bullets: [
+          'Keep "Lock Aspect Ratio" enabled whenever you change width or height; if a portal demands a different shape (such as square 1:1 from a 4:3 phone shot), crop before resizing.',
+          'Start from your original camera file rather than a screenshot or messaging-app copy, which has already lost detail.',
+          'Use Bulk Image Resizer when updating an entire folder of product photos or portfolio shots to a uniform width like 1200px.',
+        ],
+      },
+      {
+        id: 'dpi-myth-online-uploads',
+        heading: 'Understanding the 300 DPI Requirement on Online Portals',
+        paragraphs: [
+          'Many application forms say "2×2 inches at 300 DPI." On digital screens, DPI is simply a print-density label—the actual pixel requirement is inches × DPI. That means a 2×2 inch photo at 300 DPI is 600×600 pixels, and a 3.5×4.5 cm photo at 200 DPI is roughly 276×354 pixels.',
+          'Once your image matches the pixel target and sits cleanly under the portal’s KB limit, virtually every modern web uploader validates it immediately.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Does resizing an image automatically lower its file size in KB?',
+        answer:
+          'Yes. Reducing a photo from 4000×3000 px (12 megapixels) down to 1200×900 px removes over 90% of the raw pixels, which dramatically shrinks file size before any quality compression is even needed.',
+      },
+      {
+        question: 'Should I save application photos as JPG or PNG?',
+        answer:
+          'Choose JPG for portraits and real-world photographs because it produces much smaller files at high visual clarity. Choose PNG only when the portal explicitly requires transparency or lossless sharp text.',
+      },
+    ],
+    relatedTools: ['image-resizer', 'image-compressor', 'image-cropper', 'bulk-image-resizer'],
+  },
+
+  {
+    slug: 'convert-jpg-to-png-and-webp-guide',
+    path: '/guides/convert-jpg-to-png-and-webp-guide/',
+    title: 'How to Convert JPG to PNG (and When WebP Is the Better Format)',
+    seoTitle: 'JPG vs PNG vs WebP — Image Conversion Guide | Toolixoo',
+    seoDescription:
+      'Learn when to convert JPG to PNG or WebP, how transparency and lossless compression actually work, and how to pick the fastest web image format.',
+    excerpt:
+      'A practical breakdown of JPG, PNG, and WebP so you know exactly when to convert formats—and when converting will unnecessarily bloat file sizes.',
+    category: 'Images & Forms',
+    readMinutes: 5,
+    publishedDate: '2026-12-14',
+    updatedDate: '2026-12-14',
+    author: 'Toolixoo Editorial Team',
+    keyTakeaways: [
+      'Convert JPG to PNG when you need lossless further editing, sharp UI graphics, or a transparent background after removing the backdrop.',
+      'Converting an existing JPG to PNG does not restore detail already lost during JPEG compression—it simply stops additional generational loss.',
+      'For websites and Core Web Vitals, WebP typically cuts file size by 25–35% compared to JPG and PNG while supporting transparency.',
+    ],
+    sections: [
+      {
+        id: 'when-to-convert-jpg-to-png',
+        heading: 'When Converting JPG to PNG Makes Sense',
+        paragraphs: [
+          'JPG (JPEG) uses lossy compression built for camera photographs and smooth color gradients, while PNG uses lossless compression with full alpha-channel transparency support. If you plan to place a logo, signature, or product cutout onto a colored presentation slide or website header, PNG is essential because JPG cannot store transparent pixels.',
+          'PNG is also the right choice for screenshots, diagrams, and crisp UI text where JPEG compression creates fuzzy mosquito noise around letters and thin lines.',
+        ],
+        bullets: [
+          'Use PNG for transparent cutouts, logos, icons, signatures, and text-heavy screenshots.',
+          'Use JPG for portraits, travel photography, and strict email or government form uploads.',
+          'Use WebP for modern websites, blogs, and e-commerce storefronts to load pages faster on mobile.',
+        ],
+      },
+      {
+        id: 'transparency-workflow',
+        heading: 'Converting a JPG Logo to a Transparent PNG',
+        paragraphs: [
+          'A common misconception is that simply converting a JPG to PNG makes its white background transparent. Because a JPG file stores solid white pixels with no transparency channel, a direct format conversion preserves that white background.',
+          'To get a genuine transparent background, first run your JPG through Toolixoo’s Image Background Remover—which isolates the subject and exports an alpha-transparent PNG directly in your browser.',
+        ],
+        callout: {
+          title: 'Pro Tip for Web Performance',
+          body: 'Keep PNGs for assets that truly need transparency or crisp line art, and convert large photographic hero images to WebP or compressed JPG to protect Largest Contentful Paint (LCP).',
+        },
+      },
+      {
+        id: 'browser-conversion-steps',
+        heading: 'How to Convert Images Privately Without Uploads',
+        paragraphs: [
+          'Open Toolixoo Image Converter, drop your JPG, PNG, or WebP files, select your output format, adjust the quality slider for lossy formats, and download immediately. Everything converts locally using the HTML5 Canvas API so private photos and unreleased brand assets never leave your device.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Why is my converted PNG file much larger than the original JPG?',
+        answer:
+          'PNG stores every pixel losslessly without discarding subtle color variations. Photographic scenes with millions of shades compress far tighter in JPG or WebP than in lossless PNG.',
+      },
+      {
+        question: 'Do all modern browsers support WebP images?',
+        answer:
+          'Yes. Chrome, Safari, Firefox, Edge, iOS, and Android all support WebP natively, making it safe for web publishing while JPG remains the universal default for legacy desktop software.',
+      },
+    ],
+    relatedTools: ['image-converter', 'image-background-remover', 'image-compressor', 'svg-to-png'],
+  },
+
+  {
+    slug: 'how-to-count-words-in-an-essay',
+    path: '/guides/how-to-count-words-in-an-essay/',
+    title: 'How to Count Words in an Essay & Hit Academic or Editorial Limits',
+    seoTitle: 'How to Count Words in an Essay Accurately | Toolixoo',
+    seoDescription:
+      'Learn what counts toward essay word limits, how characters and reading time relate to page counts, and how to trim or polish drafts accurately.',
+    excerpt:
+      'Clear rules for college application essays, research papers, SEO articles, and social captions—including page-to-word ratios and editing checklists.',
+    category: 'Exams & Career',
+    readMinutes: 5,
+    publishedDate: '2026-12-14',
+    updatedDate: '2026-12-14',
+    author: 'Toolixoo Editorial Team',
+    keyTakeaways: [
+      'A standard double-spaced academic page (12pt Times New Roman, 1-inch margins) holds approximately 250–275 words; single-spaced holds ~500 words.',
+      'College portals like the Common App enforce strict hard word caps (for example, 650 words) where pasting extra text gets silently truncated.',
+      'Tracking sentences, average reading time, and character count alongside word count prevents submission cutoffs and improves readability.',
+    ],
+    sections: [
+      {
+        id: 'what-counts-as-a-word',
+        heading: 'What Actually Counts Toward an Essay Word Limit?',
+        paragraphs: [
+          'Most automated submission boxes split words on whitespace. That means short articles like "a", "an", and "the" each count as one word, while hyphenated compounds (such as "well-known" or "long-term") are typically counted as a single word by web counters and Microsoft Word alike.',
+          'Before submitting a college essay, scholarship statement, or journal paper, check whether your prompt includes or excludes the title, in-text citations, footnotes, and bibliography. When in doubt, paste only the main essay body into Toolixoo Word Counter to measure your exact body length.',
+        ],
+        callout: {
+          title: 'Quick Word-to-Page Benchmarks (12pt Font, 1-Inch Margins)',
+          body: '250 words ≈ 1 page double-spaced · 500 words ≈ 2 pages double-spaced · 1,000 words ≈ 4 pages double-spaced (~4–5 min reading time) · 2,500 words ≈ 10 pages double-spaced.',
+        },
+      },
+      {
+        id: 'reading-and-speaking-time',
+        heading: 'Converting Word Count to Reading and Speaking Time',
+        paragraphs: [
+          'Word count directly predicts how long an audience needs to read or hear your piece. Adult silent reading averages 200–250 words per minute (WPM), whereas clear public speaking or podcast narration averages 125–150 WPM.',
+        ],
+        bullets: [
+          'A 5-minute presentation script should sit around 650–750 words so you never rush.',
+          'A 650-word Common App personal statement takes an admissions officer roughly 2.5 to 3 minutes to read carefully.',
+          'Meta descriptions and social captions are capped by characters, not words—use Character Counter to check exact 155-character SEO snippets or 280-character posts.',
+        ],
+      },
+      {
+        id: 'trimming-without-losing-meaning',
+        heading: 'How to Trim 10–15% Off an Over-Limit Essay',
+        paragraphs: [
+          'When your draft runs 80 words over a hard cap, avoid deleting whole examples. Instead, cut filler phrases ("in order to" → "to", "due to the fact that" → "because"), replace passive verb chains with active verbs, and run your final draft through AI Grammar Checker to tighten wordy sentences while preserving your voice.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Why do Google Docs, Microsoft Word, and online word counters sometimes differ by 2–5 words?',
+        answer:
+          'Editors handle em-dashes (—), slashes (and/or), and bullet symbols slightly differently. Always leave a 5–10 word buffer below strict portal caps so minor tokenization differences never cut off your final sentence.',
+      },
+      {
+        question: 'Does Toolixoo save or store the essays I paste into Word Counter?',
+        answer:
+          'No. Word Counter and Character Counter compute all metrics instantaneously in your browser memory—your draft is never sent to a server.',
+      },
+    ],
+    relatedTools: ['word-counter', 'character-counter', 'reading-time-calculator', 'ai-grammar-checker'],
+  },
+
+  {
+    slug: 'extract-audio-from-video-mp3-wav-guide',
+    path: '/guides/extract-audio-from-video-mp3-wav-guide/',
+    title: 'How to Extract Audio from a Video (MP4 to MP3 & WAV Guide)',
+    seoTitle: 'How to Extract Audio from Video — MP3 & WAV | Toolixoo',
+    seoDescription:
+      'Learn how to strip clean WAV or MP3 audio from MP4, MOV, and WebM videos in your browser, pick the right bitrate, and trim clips without uploads.',
+    excerpt:
+      'Extract crisp soundtracks, lecture recordings, and interview audio from video files locally—plus how to choose between lossless WAV and compact MP3.',
+    category: 'Video & Media',
+    readMinutes: 5,
+    publishedDate: '2026-12-14',
+    updatedDate: '2026-12-14',
+    author: 'Toolixoo Editorial Team',
+    keyTakeaways: [
+      'Choose lossless WAV when you plan to edit, normalize, or transcribe audio further; choose 192–320 kbps MP3 for lightweight sharing and mobile playback.',
+      'Extracting audio locally inside your browser avoids uploading multi-hundred-megabyte video files over slow connections.',
+      'You can trim intro/outro silence right during extraction or merge multiple extracted clips using Audio Trimmer and Audio Merger.',
+    ],
+    sections: [
+      {
+        id: 'wav-vs-mp3-extraction',
+        heading: 'WAV vs. MP3: Which Extracted Audio Format Should You Pick?',
+        paragraphs: [
+          'Most smartphone and screen-recorded MP4 or MOV videos store audio compressed with AAC. When you extract that audio track, choosing the right output format depends on what you plan to do next:',
+        ],
+        bullets: [
+          'WAV (Uncompressed PCM): Best for video editors, podcast post-production, noise reduction, and speech transcription because it avoids double lossy compression.',
+          'MP3 (192–320 kbps): Best for listening on phones, emailing voice notes, or uploading lecture audio where small file size matters.',
+          'Mono Downmix: For single-speaker interviews, Zoom calls, or classroom lectures, switching from Stereo to Mono cuts file size roughly in half with zero loss of speech clarity.',
+        ],
+      },
+      {
+        id: 'step-by-step-audio-extraction',
+        heading: 'How to Extract Audio Privately in Your Browser',
+        paragraphs: [
+          'Open Toolixoo’s Extract Audio from Video tool and drop your MP4, WebM, or MOV recording. Use the built-in waveform preview to check levels and optionally set start and end trim markers so you only export the exact segment you need.',
+          'If you need an MP3, OGG, or M4A file at a specific bitrate (128, 192, 256, or 320 kbps), pass the extracted clip straight into Audio Converter or cut individual soundbites in Audio Trimmer—all without uploading recordings to external servers.',
+        ],
+        callout: {
+          title: 'Fast Podcast & Lecture Workflow',
+          body: 'Extract WAV with Extract Audio from Video → Remove dead air in Audio Trimmer → Convert to 192 kbps MP3 in Audio Converter → Paste transcript into AI Meeting Notes for instant takeaways.',
+        },
+      },
+    ],
+    faqs: [
+      {
+        question: 'Does extracting audio from an MP4 video reduce sound quality?',
+        answer:
+          'Exporting to lossless WAV preserves the full decoded audio track with zero additional compression loss. Exporting to 256–320 kbps MP3 is virtually indistinguishable to human ears while reducing file size by 80–90%.',
+      },
+      {
+        question: 'Can I extract audio from a long Zoom or screen recording without uploading it?',
+        answer:
+          'Yes. Toolixoo decodes and exports audio directly in browser memory so private calls and client interviews stay on your computer.',
+      },
+    ],
+    relatedTools: ['extract-audio-from-video', 'audio-converter', 'audio-trimmer', 'video-trimmer'],
   },
 ];
 

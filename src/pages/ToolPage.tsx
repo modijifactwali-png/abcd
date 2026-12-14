@@ -63,9 +63,6 @@ const TOOL_COMPONENTS: Record<ToolSlug, React.LazyExoticComponent<React.Componen
   'pdf-password-protection': lazy(() =>
     import('../tools/pdf/PdfExtraToolsB').then((m) => ({ default: m.PdfPasswordProtectionTool }))
   ),
-  'pdf-unlocker': lazy(() =>
-    import('../tools/pdf/PdfExtraToolsB').then((m) => ({ default: m.PdfUnlockerTool }))
-  ),
   'pdf-watermark-tool': lazy(() =>
     import('../tools/pdf/PdfExtraToolsB').then((m) => ({ default: m.PdfWatermarkTool }))
   ),
@@ -86,11 +83,6 @@ const TOOL_COMPONENTS: Record<ToolSlug, React.LazyExoticComponent<React.Componen
   'video-upscaler': lazy(() =>
     import('../tools/video/VideoQualityUpscalerTool').then((m) => ({
       default: m.VideoQualityUpscalerTool,
-    }))
-  ),
-  'video-subtitle-remover': lazy(() =>
-    import('../tools/video/VideoSubtitleRemoverTool').then((m) => ({
-      default: m.VideoSubtitleRemoverTool,
     }))
   ),
   'video-converter': lazy(() =>

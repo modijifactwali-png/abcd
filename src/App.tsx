@@ -7,7 +7,6 @@ import { ThemeProvider } from './lib/theme';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { SearchModal } from './components/SearchModal';
-import { OfflineIndicator } from './components/OfflineIndicator';
 import { HomePage } from './pages/HomePage';
 
 const AllToolsPage = lazy(() =>
@@ -79,7 +78,8 @@ const RETIRED_ROUTE_REDIRECTS: Record<string, string> = {
   '/compress-pdf/': '/pdf-compressor/',
   '/rotate-pdf/': '/pdf-page-rotator/',
   '/protect-pdf/': '/pdf-password-protection/',
-  '/unlock-pdf/': '/pdf-unlocker/',
+  '/pdf-unlocker/': '/pdf-tools/',
+  '/unlock-pdf/': '/pdf-tools/',
   '/convert-pdf/': '/pdf-converter/',
   '/word-to-pdf/': '/pdf-converter/',
   '/doc-to-pdf/': '/pdf-converter/',
@@ -109,8 +109,10 @@ const RETIRED_ROUTE_REDIRECTS: Record<string, string> = {
   '/video-quality-upscaler/': '/video-upscaler/',
   '/upscale-video/': '/video-upscaler/',
   '/video-enhancer/': '/video-upscaler/',
-  '/remove-video-subtitles/': '/video-subtitle-remover/',
-  '/subtitle-remover/': '/video-subtitle-remover/',
+  '/video-subtitle-remover/': '/video-tools/',
+  '/remove-video-subtitles/': '/video-tools/',
+  '/subtitle-remover/': '/video-tools/',
+  '/guides/clean-subtitles-and-upscale-video-quality-guide/': '/guides/',
   '/convert-video/': '/video-converter/',
   '/mp4-to-gif/': '/video-to-gif/',
   '/video-to-audio/': '/extract-audio-from-video/',
@@ -260,7 +262,6 @@ function AppShell() {
       <Footer />
 
       <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
-      <OfflineIndicator />
     </div>
   );
 }

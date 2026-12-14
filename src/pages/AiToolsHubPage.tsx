@@ -62,9 +62,9 @@ export function AiToolsHubPage() {
   }, [aiTools, query, filter]);
 
   useSEO({
-    title: 'AI Tools Hub — Free AI PDF Chat, Resume Builder, Summarizer & Writer | Toolixoo',
+    title: 'AI Tools Hub — Free AI PDF Chat, Resume & Writer | Toolixoo',
     description:
-      'Use Toolixoo AI Tools Hub for Chat with PDF, AI Resume Builder, AI Email Writer, AI Meeting Notes, AI Text Summarizer, and AI Grammar Assistant. Fast, clean, and no sign-up required.',
+      'Use Toolixoo AI Tools Hub for Chat with PDF, AI Resume Builder, AI Email Writer, Meeting Notes, Summarizer, and Grammar Assistant free—no sign-up.',
     path: '/ai-tools/',
     breadcrumbs: [
       { name: 'Home', path: '/' },

@@ -7,13 +7,16 @@ import { GUIDES } from '../data/guidesData';
 import { PRESET_PAGES, PRESET_PAGE_MAP } from '../data/presetPagesData';
 
 const ORIGIN = 'https://toolixoo.com';
-const LOGO_URL = `${ORIGIN}/favicon-192x192.png`;
+const LOGO_URL = `${ORIGIN}/pwa-512x512.png`;
+const BUILD_DATE = new Date().toISOString().slice(0, 10);
 
 interface StaticRouteSpec {
   routePath: string; // e.g. '/image-to-pdf/'
   title: string;
   description: string;
   ogType?: 'website' | 'article';
+  priority: string;
+  changefreq: 'daily' | 'weekly' | 'monthly' | 'yearly';
   jsonLdGraph: Record<string, unknown>[];
   mainHtml: string;
 }
@@ -40,7 +43,12 @@ function baseOrgGraph(): Record<string, unknown>[] {
       '@id': `${ORIGIN}/#organization`,
       name: 'Toolixoo',
       url: `${ORIGIN}/`,
-      logo: LOGO_URL,
+      logo: {
+        '@type': 'ImageObject',
+        url: LOGO_URL,
+        width: 512,
+        height: 512,
+      },
       description:
         'Free privacy-conscious online tools and practical digital guides platform for everyday tasks.',
     },
@@ -49,8 +57,16 @@ function baseOrgGraph(): Record<string, unknown>[] {
       '@id': `${ORIGIN}/#website`,
       name: 'Toolixoo',
       url: `${ORIGIN}/`,
-      inLanguage: 'en',
+      inLanguage: 'en-US',
       publisher: { '@id': `${ORIGIN}/#organization` },
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: {
+          '@type': 'EntryPoint',
+          urlTemplate: `${ORIGIN}/all-tools/?q={search_term_string}`,
+        },
+        'query-input': 'required name=search_term_string',
+      },
     },
   ];
 }
@@ -70,7 +86,7 @@ function breadcrumbNode(items: Array<{ name: string; path: string }>): Record<st
 function buildAllRouteSpecs(): StaticRouteSpec[] {
   const routes: StaticRouteSpec[] = [];
 
-  // 1. All 100 Tool Pages
+  // 1. All Tool Pages (131)
   for (const tool of TOOLS) {
     const category = CATEGORY_MAP[tool.category];
     const seo = TOOL_SEO_CONTENT[tool.slug];
@@ -98,6 +114,11 @@ function buildAllRouteSpecs(): StaticRouteSpec[] {
         operatingSystem: 'All',
         browserRequirements: 'Requires JavaScript and a modern HTML5 browser',
         isAccessibleForFree: true,
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+        },
         url: canonicalUrl,
         featureList: tool.features.join('; '),
         publisher: { '@id': `${ORIGIN}/#organization` },
@@ -125,6 +146,15 @@ function buildAllRouteSpecs(): StaticRouteSpec[] {
       .map((rel) => `<li><a href="${escHtml(rel.path)}">${escHtml(rel.name)}</a> — ${escHtml(rel.shortDescription)}</li>`)
       .join('\n          ');
 
+    const presetLinks = PRESET_PAGES.filter((p) => p.parentToolSlug === tool.slug)
+      .map((p) => `<li><a href="${escHtml(p.path)}">${escHtml(p.name)}</a> — ${escHtml(p.badge)}</li>`)
+      .join('\n          ');
+
+    const guideLinks = GUIDES.filter((g) => g.relatedTools.includes(tool.slug))
+      .slice(0, 3)
+      .map((g) => `<li><a href="${escHtml(g.path)}">${escHtml(g.title)}</a> — ${escHtml(g.excerpt)}</li>`)
+      .join('\n          ');
+
     const mainHtml = `
         <nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:12px;">
           <a href="/">Home</a> &rsaquo; <a href="${escHtml(category.path)}">${escHtml(category.name)}</a> &rsaquo; <span>${escHtml(tool.name)}</span>
@@ -139,8 +169,15 @@ function buildAllRouteSpecs(): StaticRouteSpec[] {
         <ul>
           ${tool.features.map((feat) => `<li>${escHtml(feat)}</li>`).join('\n          ')}
         </ul>
-        ${whatIs ? `<h2>About ${escHtml(tool.name)}</h2><p>${escHtml(whatIs)}</p>` : ''}
+        ${whatIs ? `<h2>What Is ${escHtml(tool.name)}?</h2><p>${escHtml(whatIs)}</p>` : ''}
         ${whyUse ? `<h2>Why Use Toolixoo ${escHtml(tool.name)}?</h2><p>${escHtml(whyUse)}</p>` : ''}
+        ${
+          tool.supportedAndLimitations.length > 0
+            ? `<h2>Supported Formats &amp; Limitations</h2><ul>\n          ${tool.supportedAndLimitations
+                .map((item) => `<li>${escHtml(item)}</li>`)
+                .join('\n          ')}\n        </ul>`
+            : ''
+        }
         ${
           faqs.length > 0
             ? `<h2>Frequently Asked Questions</h2>\n        ${faqs
@@ -149,6 +186,8 @@ function buildAllRouteSpecs(): StaticRouteSpec[] {
             : ''
         }
         ${relatedLinks ? `<h2>Related Tools</h2><ul>\n          ${relatedLinks}\n        </ul>` : ''}
+        ${presetLinks ? `<h2>Quick Target-Size &amp; Exam Presets</h2><ul>\n          ${presetLinks}\n        </ul>` : ''}
+        ${guideLinks ? `<h2>Helpful Step-by-Step Guides</h2><ul>\n          ${guideLinks}\n        </ul>` : ''}
       `.trim();
 
     routes.push({
@@ -156,12 +195,14 @@ function buildAllRouteSpecs(): StaticRouteSpec[] {
       title,
       description,
       ogType: 'website',
+      priority: tool.popular ? '0.9' : '0.8',
+      changefreq: 'monthly',
       jsonLdGraph: graph,
       mainHtml,
     });
   }
 
-  // 1B. All 14 Dedicated Exam & Target-Size Preset Landing Pages
+  // 1B. All Dedicated Exam & Target-Size Preset Landing Pages (14)
   for (const preset of PRESET_PAGES) {
     const category = CATEGORY_MAP[preset.category];
     const parentTool = TOOL_MAP[preset.parentToolSlug];
@@ -183,10 +224,30 @@ function buildAllRouteSpecs(): StaticRouteSpec[] {
         operatingSystem: 'All',
         browserRequirements: 'Requires JavaScript and a modern HTML5 browser',
         isAccessibleForFree: true,
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+        },
         url: canonicalUrl,
         featureList: preset.features.join('; '),
         publisher: { '@id': `${ORIGIN}/#organization` },
       },
+      ...(preset.faqs.length > 0
+        ? [
+            {
+              '@type': 'FAQPage',
+              mainEntity: preset.faqs.map((f) => ({
+                '@type': 'Question',
+                name: f.question,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: f.answer,
+                },
+              })),
+            },
+          ]
+        : []),
     ];
 
     const relatedLinks = preset.relatedPresetSlugs
@@ -229,12 +290,14 @@ function buildAllRouteSpecs(): StaticRouteSpec[] {
       title: preset.seoTitle,
       description: preset.seoDescription,
       ogType: 'website',
+      priority: '0.85',
+      changefreq: 'monthly',
       jsonLdGraph: graph,
       mainHtml,
     });
   }
 
-  // 2. All 8 Category Pages
+  // 2. All Category Pages (9, including /ai-tools/)
   for (const cat of CATEGORIES) {
     const catTools = TOOLS.filter((t) => t.category === cat.id);
     const graph: Record<string, unknown>[] = [
@@ -243,6 +306,17 @@ function buildAllRouteSpecs(): StaticRouteSpec[] {
         { name: 'Home', path: '/' },
         { name: cat.name, path: cat.path },
       ]),
+      {
+        '@type': 'ItemList',
+        name: cat.name,
+        numberOfItems: catTools.length,
+        itemListElement: catTools.map((t, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: t.name,
+          url: `${ORIGIN}${t.path}`,
+        })),
+      },
     ];
 
     const mainHtml = `
@@ -267,12 +341,14 @@ function buildAllRouteSpecs(): StaticRouteSpec[] {
       title: cat.seoTitle,
       description: cat.seoDescription,
       ogType: 'website',
+      priority: '0.9',
+      changefreq: 'weekly',
       jsonLdGraph: graph,
       mainHtml,
     });
   }
 
-  // 3. All 10 Editorial Guides
+  // 3. All Editorial Guides (14)
   for (const guide of GUIDES) {
     const canonicalUrl = `${ORIGIN}${guide.path}`;
     const graph: Record<string, unknown>[] = [
@@ -289,10 +365,27 @@ function buildAllRouteSpecs(): StaticRouteSpec[] {
         datePublished: guide.publishedDate,
         dateModified: guide.updatedDate,
         articleSection: guide.category,
+        inLanguage: 'en-US',
+        image: LOGO_URL,
         mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
         author: { '@type': 'Organization', name: guide.author, url: `${ORIGIN}/about/` },
         publisher: { '@id': `${ORIGIN}/#organization` },
       },
+      ...(guide.faqs.length > 0
+        ? [
+            {
+              '@type': 'FAQPage',
+              mainEntity: guide.faqs.map((f) => ({
+                '@type': 'Question',
+                name: f.question,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: f.answer,
+                },
+              })),
+            },
+          ]
+        : []),
     ];
 
     const sectionsHtml = guide.sections
@@ -305,6 +398,12 @@ function buildAllRouteSpecs(): StaticRouteSpec[] {
       })
       .join('\n        ');
 
+    const guideToolsHtml = guide.relatedTools
+      .map((slug) => TOOL_MAP[slug])
+      .filter(Boolean)
+      .map((t) => `<li><a href="${escHtml(t.path)}">${escHtml(t.name)}</a> — ${escHtml(t.shortDescription)}</li>`)
+      .join('\n          ');
+
     const mainHtml = `
         <nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:12px;">
           <a href="/">Home</a> &rsaquo; <a href="/guides/">Guides &amp; Tutorials</a> &rsaquo; <span>${escHtml(guide.title)}</span>
@@ -312,6 +411,14 @@ function buildAllRouteSpecs(): StaticRouteSpec[] {
         <h1>${escHtml(guide.title)}</h1>
         <p>${escHtml(guide.excerpt)}</p>
         ${sectionsHtml}
+        ${guideToolsHtml ? `<h2>Free Tools Mentioned in This Guide</h2><ul>\n          ${guideToolsHtml}\n        </ul>` : ''}
+        ${
+          guide.faqs.length > 0
+            ? `<h2>Frequently Asked Questions</h2>\n        ${guide.faqs
+                .map((f) => `<h3>${escHtml(f.question)}</h3><p>${escHtml(f.answer)}</p>`)
+                .join('\n        ')}`
+            : ''
+        }
       `.trim();
 
     routes.push({
@@ -319,6 +426,8 @@ function buildAllRouteSpecs(): StaticRouteSpec[] {
       title: guide.seoTitle,
       description: guide.seoDescription,
       ogType: 'article',
+      priority: '0.8',
+      changefreq: 'monthly',
       jsonLdGraph: graph,
       mainHtml,
     });
@@ -332,22 +441,28 @@ function buildAllRouteSpecs(): StaticRouteSpec[] {
     h1: string;
     bodyHtml: string;
     crumbName: string;
+    priority: string;
+    changefreq: 'weekly' | 'monthly' | 'yearly';
   }> = [
     {
       routePath: '/all-tools/',
       title: `All ${TOOLS.length} Free Online Tools — Fast & No Login | Toolixoo`,
-      description: `Explore all ${TOOLS.length} free online tools on Toolixoo—Image, PDF, Video, Calculator, Text, Social, and Developer tools. Fast, private, and instant with no login.`,
+      description: `Explore all ${TOOLS.length} free online tools on Toolixoo—Image, PDF, Video, AI, Calculator, Text, Social, and Developer tools. Fast, private, and no login.`,
       h1: `All ${TOOLS.length} Free Online Tools`,
       crumbName: 'All Tools',
+      priority: '0.9',
+      changefreq: 'weekly',
       bodyHtml: `<ul>${TOOLS.map((t) => `<li><a href="${escHtml(t.path)}">${escHtml(t.name)}</a> — ${escHtml(t.shortDescription)}</li>`).join('')}</ul>`,
     },
     {
       routePath: '/guides/',
       title: 'Free Practical Guides — PDFs, Images & Exams | Toolixoo',
       description:
-        'Read clear, step-by-step guides on SSC negative marking, compressing photos to 100KB, shrinking PDFs, loan EMIs, video formats, and JSON—free on Toolixoo.',
+        'Read clear, step-by-step guides on resizing photos, JPG to PNG conversion, essay word limits, PDF merging, audio extraction, and JSON—free on Toolixoo.',
       h1: 'Practical Guides & Step-by-Step Tutorials',
       crumbName: 'Guides & Tutorials',
+      priority: '0.85',
+      changefreq: 'weekly',
       bodyHtml: `<ul>${GUIDES.map((g) => `<li><a href="${escHtml(g.path)}">${escHtml(g.title)}</a> — ${escHtml(g.excerpt)}</li>`).join('')}</ul>`,
     },
     {
@@ -356,6 +471,8 @@ function buildAllRouteSpecs(): StaticRouteSpec[] {
       description: `Discover how Toolixoo builds ${TOOLS.length} free browser-local utilities, AI productivity tools, and practical guides—fast, private, and no login.`,
       h1: 'About Toolixoo',
       crumbName: 'About Us',
+      priority: '0.5',
+      changefreq: 'yearly',
       bodyHtml: `<p>Toolixoo is an independent, privacy-first suite of ${TOOLS.length} free online utilities, AI productivity tools, and practical digital guides built to help students, professionals, and creators finish everyday work safely without sign-up walls.</p>`,
     },
     {
@@ -365,6 +482,8 @@ function buildAllRouteSpecs(): StaticRouteSpec[] {
         'Contact Toolixoo for new tool ideas, bug reports, guide corrections, or privacy questions. Reach our team directly for fast, helpful support.',
       h1: 'Contact Toolixoo',
       crumbName: 'Contact',
+      priority: '0.5',
+      changefreq: 'yearly',
       bodyHtml:
         '<p>Reach the Toolixoo editorial and engineering team at support@toolixoo.com for tool requests, bug reports, exam preset updates, or privacy questions.</p>',
     },
@@ -374,6 +493,8 @@ function buildAllRouteSpecs(): StaticRouteSpec[] {
       description: `Get quick answers about Toolixoo's ${TOOLS.length} free browser-local and AI tools, privacy guarantees, supported PDF, image, video, and audio formats, and no-login access.`,
       h1: 'Frequently Asked Questions',
       crumbName: 'FAQ',
+      priority: '0.6',
+      changefreq: 'monthly',
       bodyHtml:
         '<p>Answers to common questions about browser-local file processing, stateless AI tools, privacy, supported formats, and free access on Toolixoo.</p>',
     },
@@ -384,6 +505,8 @@ function buildAllRouteSpecs(): StaticRouteSpec[] {
         "Read Toolixoo's Privacy Policy covering 100% browser-local file processing, cookies, Google AdSense disclosures, opt-out controls, and privacy rights.",
       h1: 'Privacy Policy',
       crumbName: 'Privacy Policy',
+      priority: '0.4',
+      changefreq: 'yearly',
       bodyHtml:
         '<p>Toolixoo processes images, PDFs, videos, text, and calculator inputs locally inside your browser so your files never leave your device.</p>',
     },
@@ -394,6 +517,8 @@ function buildAllRouteSpecs(): StaticRouteSpec[] {
         "Review Toolixoo's Terms of Service covering free tool usage, authorized file processing, intellectual property, and browser-based availability.",
       h1: 'Terms of Service',
       crumbName: 'Terms of Service',
+      priority: '0.4',
+      changefreq: 'yearly',
       bodyHtml:
         '<p>Clear terms governing your access to and use of Toolixoo browser-based online utilities and published guides.</p>',
     },
@@ -404,6 +529,8 @@ function buildAllRouteSpecs(): StaticRouteSpec[] {
         'Read the Toolixoo Disclaimer covering calculator accuracy, exam marking scheme verification, browser file processing, and third-party notices.',
       h1: 'Disclaimer',
       crumbName: 'Disclaimer',
+      priority: '0.4',
+      changefreq: 'yearly',
       bodyHtml:
         '<p>Important notices regarding calculator outputs, official exam marking schemes, browser file processing, and third-party services on Toolixoo.</p>',
     },
@@ -415,6 +542,8 @@ function buildAllRouteSpecs(): StaticRouteSpec[] {
       title: page.title,
       description: page.description,
       ogType: 'website',
+      priority: page.priority,
+      changefreq: page.changefreq,
       jsonLdGraph: [
         ...baseOrgGraph(),
         breadcrumbNode([
@@ -463,6 +592,10 @@ function renderRouteHtml(template: string, spec: StaticRouteSpec): string {
     () => `<meta property="og:url" content="${escHtml(canonicalUrl)}" />`
   );
   html = html.replace(
+    /<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/>/,
+    () => `<meta property="og:image:alt" content="${safeTitle}" />`
+  );
+  html = html.replace(
     /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/,
     () => `<meta name="twitter:title" content="${safeTitle}" />`
   );
@@ -480,6 +613,35 @@ function renderRouteHtml(template: string, spec: StaticRouteSpec): string {
   );
 
   return html;
+}
+
+function buildSitemapXml(specs: StaticRouteSpec[]): string {
+  const seen = new Set<string>();
+  const entries: Array<{ loc: string; lastmod: string; changefreq: string; priority: string }> = [
+    { loc: `${ORIGIN}/`, lastmod: BUILD_DATE, changefreq: 'weekly', priority: '1.0' },
+  ];
+  seen.add(`${ORIGIN}/`);
+
+  for (const spec of specs) {
+    const loc = `${ORIGIN}${spec.routePath}`;
+    if (seen.has(loc)) continue;
+    seen.add(loc);
+    entries.push({
+      loc,
+      lastmod: BUILD_DATE,
+      changefreq: spec.changefreq,
+      priority: spec.priority,
+    });
+  }
+
+  const body = entries
+    .map(
+      (e) =>
+        `  <url>\n    <loc>${escHtml(e.loc)}</loc>\n    <lastmod>${e.lastmod}</lastmod>\n    <changefreq>${e.changefreq}</changefreq>\n    <priority>${e.priority}</priority>\n  </url>`
+    )
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
 }
 
 export function generateStaticSeoRoutesPlugin(rootDir: string): Plugin {
@@ -503,6 +665,10 @@ export function generateStaticSeoRoutesPlugin(rootDir: string): Plugin {
         const html = renderRouteHtml(template, spec);
         fs.writeFileSync(path.join(targetDir, 'index.html'), html, 'utf-8');
       }
+
+      // Always keep dist/sitemap.xml 100% synced with every generated indexable route
+      const sitemapXml = buildSitemapXml(specs);
+      fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
     },
   };
 }

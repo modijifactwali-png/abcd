@@ -15,7 +15,10 @@ import { AdSlot } from '../components/AdSlot';
 
 export function AllToolsPage() {
   const [selectedCategory, setSelectedCategory] = useState<'all' | CategoryId>('all');
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(() => {
+    if (typeof window === 'undefined') return '';
+    return new URLSearchParams(window.location.search).get('q') ?? '';
+  });
 
   const breadcrumbs = [
     { name: 'Home', path: '/' },

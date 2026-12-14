@@ -80,14 +80,14 @@ const ALL_CATEGORY_CARDS: PriorityGroup[] = [
   {
     categoryId: 'video-tools',
     headline: 'Video & Audio Tools',
-    summary: 'Trim videos on a filmstrip timeline, upscale to 4K, remove subtitles, extract MP3/WAV audio, compress, and edit audio.',
+    summary: 'Trim videos on a filmstrip timeline, upscale to 4K, extract MP3/WAV audio, compress, convert, and edit audio.',
     featuredSlugs: [
       'video-trimmer',
       'video-upscaler',
-      'video-subtitle-remover',
       'extract-audio-from-video',
       'video-compressor',
       'video-converter',
+      'audio-converter',
       'audio-trimmer',
     ],
   },
@@ -345,8 +345,8 @@ export function HomePage() {
   }, [heroQuery]);
 
   useSEO({
-    title: 'Free Online PDF, Image, Video & Utility Tools | Toolixoo',
-    description: `Use ${TOOLS.length} free, fast online tools on Toolixoo—compress images to 100KB, merge or shrink PDFs, edit videos, and calculate scores instantly with no sign-up.`,
+    title: 'Free Online PDF, Image, Video & AI Tools | Toolixoo',
+    description: `Use ${TOOLS.length} free online tools on Toolixoo—compress images to 100KB, merge or shrink PDFs, edit videos, format JSON, and use AI tools with no sign-up.`,
     path: '/',
     faqs: HOME_FAQS,
   });

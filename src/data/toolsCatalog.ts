@@ -22,7 +22,6 @@ export type ToolSlug =
   | 'image-watermark-tool'
   | 'image-to-pdf'
   | 'video-upscaler'
-  | 'video-subtitle-remover'
   | 'video-converter'
   | 'video-to-gif'
   | 'extract-audio-from-video'
@@ -39,7 +38,6 @@ export type ToolSlug =
   | 'pdf-page-reorder'
   | 'pdf-metadata-viewer'
   | 'pdf-password-protection'
-  | 'pdf-unlocker'
   | 'pdf-watermark-tool'
   | 'pdf-page-numbering'
   | 'pdf-viewer'
@@ -201,7 +199,7 @@ export const CATEGORIES: CategoryMeta[] = [
     shortDescription: 'Chat with multi-page PDFs, build ATS resumes, draft emails, summarize text, extract meeting notes, and check grammar with AI.',
     longDescription:
       'Accelerate writing, document analysis, and daily workflows with Toolixoo AI Tools. Local PDF parsing meets focused AI assistance with no sign-up walls or document storage.',
-    seoTitle: 'AI Tools Hub — Free AI PDF Chat, Resume Builder & Writer | Toolixoo',
+    seoTitle: 'AI Tools Hub — Free AI PDF Chat, Resume & Writer | Toolixoo',
     seoDescription:
       'Use Toolixoo AI Tools Hub for Chat with PDF, AI Resume Builder, AI Email Writer, AI Meeting Notes, AI Text Summarizer, and AI Grammar Assistant free online.',
     iconName: 'Sparkles',
@@ -239,7 +237,7 @@ export const CATEGORIES: CategoryMeta[] = [
       'Edit and optimize MP4, WebM, and MOV videos right inside your browser with zero file uploads. Convert formats, export looping GIFs, extract lossless WAV audio, shrink video size, strip audio, burn text or logo watermarks, and adjust speed from 0.25x to 4x.',
     seoTitle: 'Free Online Video Tools — Upscale, Convert & GIF | Toolixoo',
     seoDescription:
-      'Upscale video to 4K, remove hardcoded subtitles, compress, convert MP4/WebM, make GIFs, extract WAV audio, or change speed free in your browser—no login.',
+      'Upscale video to 4K, trim clips on a timeline, compress, convert MP4/WebM, make GIFs, extract WAV audio, or change speed free in your browser—no login.',
     iconName: 'Video',
   },
   {
@@ -1765,71 +1763,7 @@ const CORE_TOOLS: RawToolMeta[] = [
           'Yes. Keep Original Audio is enabled by default so your upscaled MP4, WebM, or MOV export retains full sound.',
       },
     ],
-    relatedSlugs: ['video-subtitle-remover', 'video-converter', 'video-compressor'],
-  },
-  {
-    slug: 'video-subtitle-remover',
-    name: 'Video Subtitle Remover',
-    path: '/video-subtitle-remover/',
-    category: 'video-tools',
-    shortDescription: 'Remove burned-in subtitles and text from videos using Manual Box/Brush masking or AI Auto Subtitle Detection.',
-    intro:
-      'Erase hardcoded subtitles, captions, watermarks, or text banners cleanly right in your browser. Use Manual Mode (draggable subtitle boxes, freehand paint brush, and eraser) or click AI Auto Detect to scan video frames automatically, then export clean audio-preserved video.',
-    seoTitle: 'Video Subtitle Remover Online Free — Manual & AI Auto Detect | Toolixoo',
-    seoDescription:
-      'Remove hardcoded subtitles and captions from videos online for free. Supports both Manual Box/Brush masking and AI Auto Subtitle Detection with smart inpainting and zero uploads.',
-    iconName: 'Eraser',
-    keywords: [
-      'video subtitle remover',
-      'remove subtitles from video',
-      'remove hardcoded subtitles',
-      'ai subtitle remover',
-      'erase captions from video',
-      'remove text from video online',
-    ],
-    popular: true,
-    recentlyAdded: true,
-    howItWorks:
-      'Scans video keyframes locally for high-contrast caption stroke energy in AI Auto Detect mode, or uses your manual boxes and brush masks, then synthesizes surrounding background pixels inward with directional edge-aware inpainting on every exported frame.',
-    instructions: [
-      'Drop any MP4, WebM, MOV, or OGG video (up to 150 MB) onto the studio canvas.',
-      'In Manual Mode, draw or resize subtitle boxes (or paint directly with the Brush tool). Or switch to AI Auto Detect and click Auto Detect Subtitles Now to scan frames automatically.',
-      'Choose Basic (Fast) or Pro Smooth inpainting and preview the live subtitle-free video while scrubbing.',
-      'Pick your export format (MP4, WebM, MOV, MKV, AVI, or FLV) and click Remove Subtitles & Export.',
-    ],
-    features: [
-      'Dual workflow: Manual Box + Freehand Paint Brush + Mask Eraser AND AI Multi-Frame Auto Subtitle Detection',
-      'Live real-time preview lets you inspect cleaned frames before exporting the full video',
-      'Basic (Fast) and Pro Smooth multi-pass edge-feathered inpainting models',
-      'Supports multiple subtitle regions, keyboard Delete removal, Undo history, and audio-preserved multi-format export',
-    ],
-    useCases: [
-      'Removing burned-in captions before translating and re-subtitling clips into another language',
-      'Cleaning up text banners, lower-third tickers, or date stamps from recorded footage',
-      'Preparing clean video clips for social media edits without cropping away the bottom of the frame',
-    ],
-    supportedAndLimitations: [
-      'Supports browser-playable MP4, WebM, MOV, and OGG videos up to 150 MB.',
-      'Works best when subtitles sit over relatively consistent backgrounds; fast complex motion behind large captions may show slight smoothing.',
-    ],
-    faqs: [
-      {
-        question: 'How does AI Auto Detect find subtitles locally?',
-        answer:
-          'Toolixoo samples multiple keyframes across your video timeline in your browser, analyzes high-contrast text-stroke edges and caption luminance bands, and automatically places tight bounding boxes over detected subtitle regions.',
-      },
-      {
-        question: 'Can I combine AI detection with manual brush or box tweaks?',
-        answer:
-          'Yes. After running AI Auto Detect, you can drag, resize, add, or delete any box (press Delete/Backspace), or switch to the Manual Brush to touch up extra text.',
-      },
-      {
-        question: 'Are my videos uploaded anywhere when removing subtitles?',
-        answer:
-          'Never. Both subtitle detection and frame-by-frame inpainting run 100% locally inside your browser tab with zero server uploads.',
-      },
-    ],
-    relatedSlugs: ['video-upscaler', 'video-watermark', 'video-converter'],
+    relatedSlugs: ['video-trimmer', 'video-converter', 'video-compressor'],
   },
   {
     slug: 'video-converter',

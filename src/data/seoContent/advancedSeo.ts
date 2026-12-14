@@ -12,7 +12,7 @@ function makeSeo(
 
 export const ADVANCED_SEO = {
   'chat-with-pdf': makeSeo(
-    'Chat with PDF Online Free — AI PDF Q&A with Page Citations | Toolixoo',
+    'Chat with PDF Free — AI PDF Q&A & Summary | Toolixoo',
     'Upload multi-page PDFs and ask AI questions with exact [Page N] citations and instant summaries. Fast, clean, and no account required.',
     'Chat with PDF turns multi-page PDF documents into an interactive research assistant. After extracting text page-by-page locally in your browser, our AI analyzes your document and answers questions with explicit page citations.',
     'Instead of skimming 50-page reports or legal agreements manually, you can pinpoint deadlines, figures, and clauses in seconds and verify every fact using the cited page badges.',
@@ -23,7 +23,7 @@ export const ADVANCED_SEO = {
     ]
   ),
   'ai-resume-builder': makeSeo(
-    'AI Resume Builder Free — ATS Templates & Instant PDF Export | Toolixoo',
+    'AI Resume Builder Free — ATS PDF Templates | Toolixoo',
     'Build an ATS-friendly resume with editable sections, AI achievement bullet optimization, live preview, and watermark-free PDF download.',
     'AI Resume Builder pairs clean single-column ATS resume templates with intelligent writing assistance. Edit your summary, experience, education, and skills side-by-side with a live preview and export a vector PDF.',
     'Applicant Tracking Systems often misread complex graphic resumes. Toolixoo outputs clean, selectable-text PDFs with strong action verbs and role-relevant keywords.',
@@ -34,10 +34,10 @@ export const ADVANCED_SEO = {
     ]
   ),
   'ai-email-writer': makeSeo(
-    'AI Email Writer Free — Professional Emails, Replies & Subject Lines | Toolixoo',
+    'AI Email Writer Free — Replies & Subject Lines | Toolixoo',
     'Draft polished emails and contextual replies in Formal, Friendly, Concise, or Persuasive tones with 3 subject line options free on Toolixoo.',
     'AI Email Writer helps you compose outbound business emails or craft clear replies to incoming messages. Choose tone and length to generate ready-to-send drafts plus 3 subject line variations.',
-    'Save time staring at a blank compose window while ensuring your message strikes the right professional or approachable tone.',
+    'Save time staring at a blank compose window while ensuring your message strikes the right professional or approachable tone for clients, hiring managers, or colleagues.',
     [
       { question: 'Can AI Email Writer reply to an email I received?', answer: 'Yes. Switch to Draft Smart Reply, paste the incoming email, add your key points, and generate a tailored response.' },
       { question: 'Which writing tones are available?', answer: 'You can switch between Formal, Friendly, Concise, and Persuasive tones as well as Short, Medium, or Detailed lengths.' },
@@ -45,7 +45,7 @@ export const ADVANCED_SEO = {
     ]
   ),
   'ai-meeting-notes': makeSeo(
-    'AI Meeting Notes Generator — Transcript Summary & Action Items | Toolixoo',
+    'AI Meeting Notes Generator — Action Items | Toolixoo',
     'Convert Zoom, Meet, or Teams transcripts into structured summaries, key decisions, and owner-assigned action items. Export to Markdown or PDF.',
     'AI Meeting Notes Generator transforms messy call transcripts into clean, shareable meeting minutes with an executive summary, key discussion points, logged decisions, and an action-item table.',
     'Manual note-taking distracts from the conversation. Paste or upload a .txt, .vtt, or .srt transcript after your call and share crisp action items in seconds.',
@@ -56,10 +56,10 @@ export const ADVANCED_SEO = {
     ]
   ),
   'ai-text-summarizer': makeSeo(
-    'AI Text Summarizer Free — Short, Detailed & Bullet Summaries | Toolixoo',
+    'AI Text Summarizer Free — Bullet Summaries | Toolixoo',
     'Summarize long articles, research notes, and reports into Short, Medium, or Detailed summaries and bullet-point takeaways free on Toolixoo.',
     'AI Text Summarizer condenses lengthy articles, whitepapers, and study notes while preserving essential facts, numbers, and conclusions. Toggle instantly between Bullet Points and Paragraph views.',
-    'Ideal for students, researchers, and busy teams who need accurate key takeaways without losing nuance.',
+    'Ideal for students, researchers, and busy teams who need accurate key takeaways from dense text without losing critical context or supporting figures.',
     [
       { question: 'What summary modes are supported?', answer: 'Choose Short (2–3 sentences), Medium (balanced overview), or Detailed depth, and display output as Bullet Points or a Paragraph.' },
       { question: 'How much text can I summarize at once?', answer: 'You can paste up to 50,000 characters in a single summarization pass.' },
@@ -70,7 +70,7 @@ export const ADVANCED_SEO = {
     'AI Grammar Checker & Writing Assistant Free | Toolixoo',
     'Fix grammar, spelling, and punctuation errors, rewrite sentences in Professional or Concise styles, and see clear explanations for every edit.',
     'AI Grammar & Writing Assistant reviews your writing for grammar, spelling, punctuation, and clarity issues. It returns both a minimal-edit correction and a polished stylistic rewrite with itemized explanations.',
-    'Learning why a sentence was improved helps you write more clearly over time while giving you copy-ready prose immediately.',
+    'Learning why a sentence was improved helps you write more clearly over time while giving you copy-ready prose immediately for essays, emails, and reports.',
     [
       { question: 'What is the difference between Fixed Text and Rewrite?', answer: 'Grammar & Spelling Fixed makes minimal surgical corrections to preserve your exact voice, while the Rewrite polishes flow and tone for your chosen style.' },
       { question: 'Does it explain the corrections it makes?', answer: 'Yes. Important edits are itemized showing the original phrase, corrected phrase, category, and clear explanation.' },
@@ -78,7 +78,7 @@ export const ADVANCED_SEO = {
     ]
   ),
   'pdf-ocr': makeSeo(
-    'PDF OCR Online Free — Extract Text from Scanned PDFs | Toolixoo',
+    'PDF OCR Online Free — Scan to Text Locally | Toolixoo',
     'Extract text from scanned image-based PDF documents using browser-local Tesseract OCR. Multi-language support and instant TXT download.',
     'PDF OCR converts image-only scanned PDFs into copyable, editable plain text using optical character recognition directly inside your browser.',
     'Keep confidential scanned contracts, receipts, and IDs completely private—every page is rendered and recognized locally without uploading files.',
@@ -89,7 +89,7 @@ export const ADVANCED_SEO = {
     ]
   ),
   'epub-converter': makeSeo(
-    'EPUB Converter Free — Convert EPUB to PDF, TXT & HTML | Toolixoo',
+    'EPUB Converter Free — EPUB to PDF, TXT & HTML | Toolixoo',
     'Convert DRM-free EPUB eBooks into clean PDFs, plain TXT files, or standalone HTML pages locally in your browser with zero uploads.',
     'EPUB Converter unpacks standard EPUB eBook archives locally, follows the book’s OPF spine order so chapters stay in sequence, and exports readable PDF, TXT, or HTML documents.',
     'Read eBooks on any device, print study chapters as paginated PDFs, or extract clean plain text without installing desktop software.',
@@ -100,7 +100,7 @@ export const ADVANCED_SEO = {
     ]
   ),
   'pdf-form-filler': makeSeo(
-    'PDF Sign & Form Filler Online Free — Fill & Sign PDFs | Toolixoo',
+    'Fill & Sign PDF Online Free — Form Filler | Toolixoo',
     'Fill PDF forms, place typed text, dates, checkmarks, and drawn signatures directly on live PDF page previews, and download a signed PDF locally.',
     'PDF Sign & Form Filler lets you complete flat PDF forms and sign agreements right inside your browser. Click directly on any rendered PDF page to place fields or your handwritten signature.',
     'No printing, scanning, or uploading private contracts to third-party cloud signers—everything stays 100% local on your device.',
@@ -114,7 +114,7 @@ export const ADVANCED_SEO = {
     'Markdown to Word (DOCX) & HTML Converter Free | Toolixoo',
     'Convert Markdown (.md) documents into formatted Microsoft Word (.docx) files or clean standalone HTML with real-time preview locally.',
     'Markdown to Word (.DOCX) & HTML lets writers and engineers turn Markdown drafts into clean, editable Word documents or standalone HTML pages in seconds.',
-    'Ideal for sharing technical specs, READMEs, and Obsidian notes with teammates who prefer Microsoft Word.',
+    'Ideal for sharing technical specs, READMEs, and Obsidian notes with teammates who prefer Microsoft Word formatting without manual copy-pasting.',
     [
       { question: 'Does it export real editable .docx files?', answer: 'Yes. It builds genuine OpenXML .docx packages with proper Word heading styles, bold spans, and bullet lists.' },
       { question: 'Can I upload an existing .md file?', answer: 'Yes. Click Upload .MD File or paste Markdown directly into the live split editor.' },
@@ -122,7 +122,7 @@ export const ADVANCED_SEO = {
     ]
   ),
   'excel-to-csv-json': makeSeo(
-    'Excel to CSV & JSON Converter Free — XLSX to JSON/CSV | Toolixoo',
+    'Excel to CSV & JSON Converter Free — XLSX | Toolixoo',
     'Convert Excel XLSX, XLS, and ODS spreadsheets into clean JSON, CSV, or TSV with worksheet selection and instant table preview locally.',
     'Excel to CSV & JSON Converter parses multi-sheet spreadsheets directly in your browser so you can inspect rows and export clean JSON arrays, CSV, or TSV files.',
     'Perfect for developers and analysts migrating Excel tables into APIs, databases, or BI tools without uploading business data.',
@@ -133,10 +133,10 @@ export const ADVANCED_SEO = {
     ]
   ),
   'pdf-compare': makeSeo(
-    'PDF Compare Online Free — Diff Two PDF Files Side-by-Side | Toolixoo',
+    'Compare PDF Files Online Free — Visual Diff | Toolixoo',
     'Compare two PDF versions visually side-by-side and highlight added or removed text page by page—100% browser-local and private.',
     'PDF Compare renders two PDF versions side-by-side and performs a page-by-page text diff so you can spot every added or removed sentence immediately.',
-    'Catch subtle contract edits, policy changes, or layout shifts between document drafts without uploading sensitive files.',
+    'Catch subtle contract edits, policy changes, or layout shifts between document drafts without uploading sensitive files to remote servers.',
     [
       { question: 'Does PDF Compare show both visual and text differences?', answer: 'Yes. You see rendered pages side-by-side along with color-coded green additions and red removals below.' },
       { question: 'Can I export the diff report?', answer: 'Yes. Click Export Diff to download a plain-text summary of changes on the active page.' },
@@ -144,7 +144,7 @@ export const ADVANCED_SEO = {
     ]
   ),
   'heic-to-jpg': makeSeo(
-    'HEIC to JPG Converter Free — Batch Convert iPhone HEIC Photos | Toolixoo',
+    'HEIC to JPG Converter Free — Batch iPhone | Toolixoo',
     'Batch convert Apple HEIC and HEIF images to JPG or PNG with quality control and one-click ZIP download—100% private in your browser.',
     'HEIC to JPG Converter decodes iPhone and macOS HEIC/HEIF photos locally and exports universally compatible JPG or PNG files.',
     'Convert up to 20 photos in one batch and download a single ZIP archive without uploading personal photos to any server.',
@@ -155,7 +155,7 @@ export const ADVANCED_SEO = {
     ]
   ),
   'svg-to-png': makeSeo(
-    'SVG to PNG Converter Free — Custom Size & Transparent PNG | Toolixoo',
+    'SVG to PNG Converter Free — Transparent PNG | Toolixoo',
     'Convert vector SVG files or raw SVG markup to high-resolution PNG images with custom dimensions and transparent background support.',
     'SVG to PNG Converter renders crisp raster PNG graphics from uploaded SVG files or live-edited SVG code at any resolution up to 4096px.',
     'Preserves full alpha transparency with a live checkerboard preview so icons and logos export cleanly for apps, slides, and web pages.',
@@ -166,10 +166,10 @@ export const ADVANCED_SEO = {
     ]
   ),
   'image-to-text-ocr': makeSeo(
-    'Image to Text Converter (OCR) Free — Extract Text from Photos | Toolixoo',
+    'Image to Text (OCR) Online Free — Photo OCR | Toolixoo',
     'Extract editable text from JPG, PNG, and WebP images, screenshots, and receipts using free browser-local OCR with multi-language support.',
-    'Image to Text (OCR) reads printed text from screenshots, documents, receipts, and photos locally using Tesseract.js and lets you copy or download the text as .TXT.',
-    'Skip manual retyping while keeping private screenshots and documents entirely on your own device.',
+    'Image to Text (OCR) reads printed text from screenshots, scanned handouts, receipts, book pages, and photos directly in your browser using Tesseract.js optical character recognition. Copy the extracted text in one click or save it as a plain .TXT file.',
+    'Manually retyping screenshots, whiteboard notes, or printed invoices wastes time and introduces typos. Toolixoo runs multi-language OCR locally on your device so sensitive documents stay private while delivering fast, copy-ready text with confidence scoring.',
     [
       { question: 'Which image formats are supported?', answer: 'JPG, JPEG, PNG, WebP, and BMP images are supported.' },
       { question: 'Which languages can it recognize?', answer: 'English, Hindi, Spanish, French, and German OCR packs are supported.' },
@@ -177,7 +177,7 @@ export const ADVANCED_SEO = {
     ]
   ),
   'photo-collage-maker': makeSeo(
-    'Photo Collage Maker Online Free — Custom Grid & HD Export | Toolixoo',
+    'Photo Collage Maker Free — Grid & HD Export | Toolixoo',
     'Arrange 2 to 6 photos into customizable collage templates with adjustable spacing, rounded corners, background color, and HD PNG/JPG export.',
     'Photo Collage Maker combines multiple photos into crisp grid layouts right inside your browser with live preview and instant high-resolution downloads.',
     'Create clean product showcases, before-and-after comparisons, and social media grids with zero watermarks or sign-ups.',
@@ -188,10 +188,10 @@ export const ADVANCED_SEO = {
     ]
   ),
   'bulk-image-resizer': makeSeo(
-    'Bulk Image Resizer Free — Batch Resize Multiple Photos & ZIP | Toolixoo',
+    'Bulk Image Resizer Free — Batch Resize & ZIP | Toolixoo',
     'Resize up to 40 JPG, PNG, or WebP images simultaneously with aspect ratio lock, format conversion, and one-click ZIP download.',
     'Bulk Image Resizer processes entire batches of images at once using Max Width, Percentage Scale, or Exact Dimensions—all locally inside your browser.',
-    'Save repetitive manual work when preparing e-commerce catalogs, blog galleries, or compressed photo folders.',
+    'Save repetitive manual work when preparing e-commerce catalogs, blog galleries, or compressed photo folders without uploading assets.',
     [
       { question: 'How many images can I resize in one batch?', answer: 'You can upload and resize up to 40 images simultaneously and download them all as one ZIP file.' },
       { question: 'Does it maintain aspect ratio automatically?', answer: 'Yes. Both Max Width and Percentage Scale modes preserve exact original proportions without stretching.' },
@@ -199,7 +199,7 @@ export const ADVANCED_SEO = {
     ]
   ),
   'image-to-svg-converter': makeSeo(
-    'Image to SVG Vector Converter Free — Trace PNG/JPG to SVG | Toolixoo',
+    'Image to SVG Converter Free — PNG/JPG Trace | Toolixoo',
     'Convert PNG, JPG, and WebP logos or flat icons into scalable SVG vector paths with adjustable detail, color depth, and live preview.',
     'Image to SVG Vector Converter traces raster logos, icons, and flat graphics into layered SVG vector paths directly inside your browser.',
     'Preview original versus vectorized output side-by-side and fine-tune color layers or remove white backgrounds before downloading.',
@@ -210,10 +210,10 @@ export const ADVANCED_SEO = {
     ]
   ),
   'video-trimmer': makeSeo(
-    'Video Trimmer Online Free — Cut & Trim MP4, WebM & MOV Clips | Toolixoo',
-    'Trim MP4, WebM, and MOV video clips to exact start and end timestamps locally in your browser with live clip preview and zero watermarks.',
-    'Video Trimmer & Cutter lets you slice exact segments out of video recordings without uploading huge files to remote servers.',
-    'Set 0.1-second start and end points, preview the segment, optionally mute audio, and download a clean MP4, WebM, or MOV clip.',
+    'Video Trimmer Online Free — Cut MP4 & MOV | Toolixoo',
+    'Trim MP4, WebM, and MOV video clips on a visual filmstrip timeline locally in your browser with live clip preview and zero watermarks.',
+    'Video Trimmer & Cutter lets you slice exact segments out of video recordings on a frame-accurate timeline without uploading huge files to remote servers.',
+    'Drag start and end handles across thumbnail filmstrips and audio waveforms, preview your cut instantly, and download a clean MP4, WebM, or MOV clip.',
     [
       { question: 'Which video formats can I trim and export?', answer: 'Upload MP4, WebM, MOV, or MKV clips and export trimmed videos as MP4, WebM, or MOV.' },
       { question: 'Does Video Trimmer add a watermark?', answer: 'Never. All trimmed videos export cleanly with zero watermarks.' },
@@ -221,7 +221,7 @@ export const ADVANCED_SEO = {
     ]
   ),
   'audio-converter': makeSeo(
-    'Audio Converter Online Free — Batch MP3, WAV, OGG & M4A | Toolixoo',
+    'Audio Converter Online Free — MP3, WAV & OGG | Toolixoo',
     'Batch convert audio files between MP3, WAV, M4A/AAC, OGG, FLAC, and WebM locally in your browser with bitrate selection and ZIP download.',
     'Audio Converter transcodes single or multiple audio files between popular compressed and lossless formats right in your browser.',
     'Pick exact MP3/OGG/M4A bitrates (128–320 kbps), downmix to Mono when needed, preview converted audio, and download as a ZIP.',
@@ -232,10 +232,10 @@ export const ADVANCED_SEO = {
     ]
   ),
   'audio-trimmer': makeSeo(
-    'Audio Trimmer Online Free — Cut MP3 & WAV with Waveform | Toolixoo',
+    'Audio Trimmer Online Free — Cut MP3 & WAV | Toolixoo',
     'Trim MP3, WAV, OGG, and M4A audio clips with a live visual waveform, instant selection playback preview, and private browser-local export.',
-    'Audio Trimmer renders your audio track’s visual waveform so you can isolate exact start and end points, listen to your cut immediately, and export cleanly.',
-    'Fast, accurate, and private—ideal for podcast snippets, voice memos, and custom ringtones.',
+    'Audio Trimmer decodes MP3, WAV, OGG, and M4A tracks locally and renders a detailed visual waveform so you can isolate exact start and end timestamps, audition your cut immediately, and export a clean audio clip.',
+    'Trim podcast intros, cut voice memos, extract song segments for ringtones, or clean up dead silence from recordings without installing heavy desktop audio editors or uploading private voice tracks to the cloud.',
     [
       { question: 'Can I preview my trimmed section before exporting?', answer: 'Yes. Click Preview to play only the highlighted start-to-end selection.' },
       { question: 'Which export formats does Audio Trimmer support?', answer: 'Download trimmed audio as MP3, lossless WAV, OGG, or M4A.' },
@@ -243,7 +243,7 @@ export const ADVANCED_SEO = {
     ]
   ),
   'video-frame-extractor': makeSeo(
-    'Video Frame Extractor Free — Video to JPG & PNG Images + ZIP | Toolixoo',
+    'Video Frame Extractor Free — Video to JPG/PNG | Toolixoo',
     'Extract full-resolution JPG or PNG frames from MP4, WebM, or MOV videos at custom timestamps or fixed intervals with one-click ZIP download.',
     'Video Frame Extractor captures crisp still images directly from your video clips—either manually at any paused frame or automatically every N seconds.',
     'Get lossless PNG or compact JPG thumbnails at your video’s true native resolution without screenshot quality loss.',
@@ -254,7 +254,7 @@ export const ADVANCED_SEO = {
     ]
   ),
   'audio-merger': makeSeo(
-    'Audio Merger Online Free — Combine & Join MP3/WAV Tracks | Toolixoo',
+    'Audio Merger Online Free — Join MP3 & WAV | Toolixoo',
     'Combine multiple MP3, WAV, OGG, or M4A tracks into one audio file. Reorder clips, adjust track volume, preview merged output, and export locally.',
     'Audio Merger concatenates up to 15 audio files inside your browser with track reordering, per-track volume adjustments, and optional silence gaps.',
     'Listen to the merged mix directly in your browser before exporting a unified MP3, WAV, or OGG track.',
@@ -265,7 +265,7 @@ export const ADVANCED_SEO = {
     ]
   ),
   'csv-to-json': makeSeo(
-    'CSV to JSON Converter Online Free — Auto-Detect & Validate | Toolixoo',
+    'CSV to JSON Converter Online Free — Fast Tool | Toolixoo',
     'Convert CSV and TSV datasets into validated JSON arrays with auto-delimiter detection, header parsing, type coercion, and instant download.',
     'CSV to JSON Converter parses RFC-4180 CSV and TSV data cleanly in your browser and outputs validated, pretty-printed or minified JSON.',
     'Handles quoted values, embedded commas, automatic number/boolean typing, and large local files without uploading data.',
@@ -276,7 +276,7 @@ export const ADVANCED_SEO = {
     ]
   ),
   'xml-formatter': makeSeo(
-    'XML Formatter & Validator Online Free — Beautify & Minify XML | Toolixoo',
+    'XML Formatter & Validator Free — Beautify XML | Toolixoo',
     'Format, beautify, minify, and validate XML documents locally with exact syntax error diagnostics and 2-space, 4-space, or tab indentation.',
     'XML Formatter & Validator checks XML well-formedness in real time and formats nested tags cleanly—or minifies them for compact transport.',
     'Essential for inspecting sitemaps, SOAP responses, Android XML layouts, and RSS feeds without exposing private payloads.',
@@ -287,7 +287,7 @@ export const ADVANCED_SEO = {
     ]
   ),
   'sql-formatter': makeSeo(
-    'SQL Formatter & Beautifier Online Free — Pretty Print SQL | Toolixoo',
+    'SQL Formatter & Beautifier Online Free | Toolixoo',
     'Beautify or minify SQL queries with syntax highlighting, uppercase keyword formatting, and custom indentation—fast and browser-local.',
     'SQL Formatter turns dense one-line SQL statements into cleanly indented, syntax-highlighted queries with structured clauses.',
     'Keep internal database table names and queries confidential—everything formats locally inside your browser.',
@@ -298,10 +298,10 @@ export const ADVANCED_SEO = {
     ]
   ),
   'cron-expression-generator': makeSeo(
-    'Cron Expression Generator & Explainer Free — Next Run Preview | Toolixoo',
+    'Cron Expression Generator & Explainer Free | Toolixoo',
     'Build 5-field cron schedules visually, read plain-English explanations, apply common presets, and check the next 8 scheduled execution times.',
-    'Cron Expression Generator lets developers construct and verify standard 5-field UNIX cron expressions with human-readable descriptions and live next-run timestamps.',
-    'Avoid misconfigured background jobs in Linux crontab, GitHub Actions, AWS, or Kubernetes.',
+    'Cron Expression Generator lets developers construct, edit, and verify standard 5-field UNIX cron schedules visually with instant plain-English translations and live upcoming execution timestamps.',
+    'One mistyped asterisk in a production crontab can fire a billing or backup script every minute instead of once a day. Testing your schedule locally with the next 8 run times prevents costly deployment errors in Linux crontab, GitHub Actions, AWS EventBridge, and Kubernetes CronJobs.',
     [
       { question: 'Does it show when my cron job will actually run?', answer: 'Yes. It computes and displays the next 8 exact scheduled execution timestamps in your local time zone.' },
       { question: 'Which cron format does it use?', answer: 'Standard 5-field UNIX cron syntax: Minute, Hour, Day of Month, Month, Day of Week.' },
@@ -309,7 +309,7 @@ export const ADVANCED_SEO = {
     ]
   ),
   'color-contrast-checker': makeSeo(
-    'Color Contrast Checker — WCAG 2.1 AA & AAA Ratio Calculator | Toolixoo',
+    'WCAG Color Contrast Checker — AA & AAA Ratio | Toolixoo',
     'Calculate WCAG 2.1 contrast ratios for foreground and background colors, check AA/AAA compliance badges, and pick accessible color fixes.',
     'Color Contrast Checker measures exact WCAG 2.1 luminance contrast between text and background colors with live typography previews and pass/fail checks.',
     'Ensure your UI buttons, body text, and dark/light themes meet AA (4.5:1) and AAA (7.0:1) accessibility standards effortlessly.',
@@ -320,7 +320,7 @@ export const ADVANCED_SEO = {
     ]
   ),
   'invoice-generator': makeSeo(
-    'Free Invoice Generator Online — Instant PDF Invoice Maker | Toolixoo',
+    'Free Invoice Generator Online — PDF Maker | Toolixoo',
     'Create professional PDF invoices with business and client details, line items, automatic tax and discount calculations, and watermark-free PDF download.',
     'Invoice Generator lets freelancers and small businesses assemble clean, itemized invoices with real-time totals and export print-ready vector PDFs.',
     'Supports USD, INR, EUR, and GBP with automatic GST/VAT tax and discount math—completely free with no login.',
@@ -331,10 +331,10 @@ export const ADVANCED_SEO = {
     ]
   ),
   'time-zone-meeting-planner': makeSeo(
-    'Time Zone Meeting Planner — Global Time Overlap & DST Converter | Toolixoo',
+    'Time Zone Meeting Planner — DST Overlap Grid | Toolixoo',
     'Compare multiple world time zones with automatic Daylight Saving Time (DST) handling, a visual 24-hour overlap grid, and copyable meeting summaries.',
     'Time Zone Meeting Planner helps distributed teams find overlapping working hours across cities worldwide with guaranteed Daylight Saving Time accuracy.',
-    'Click any column on the color-coded 24-hour matrix to align schedules across India, Europe, Americas, and Asia-Pacific and copy an instant invite summary.',
+    'Click any column on the color-coded 24-hour matrix to align schedules across the US, UK, Europe, India, and Asia-Pacific and copy an instant invite summary.',
     [
       { question: 'Does Time Zone Meeting Planner handle Daylight Saving Time (DST) correctly?', answer: 'Yes. It uses the native IANA Intl.DateTimeFormat engine for your exact chosen calendar date, automatically reflecting active EST/EDT, GMT/BST, CET/CEST, and other DST shifts.' },
       { question: 'How many cities can I compare at once?', answer: 'Add as many global time zones as needed from the built-in city selector.' },

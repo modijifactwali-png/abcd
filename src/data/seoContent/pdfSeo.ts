@@ -11,7 +11,6 @@ export type PdfToolSlug =
   | 'pdf-page-reorder'
   | 'pdf-metadata-viewer'
   | 'pdf-password-protection'
-  | 'pdf-unlocker'
   | 'pdf-watermark-tool'
   | 'pdf-page-numbering'
   | 'pdf-viewer'
@@ -340,38 +339,6 @@ export const PDF_SEO: Record<PdfToolSlug, ToolSeoProfile> = {
         question: 'What makes a strong password for sensitive financial PDFs?',
         answer:
           'Use at least 12 characters combining uppercase letters, lowercase letters, numbers, and symbols—or generate one locally with our Password Generator.',
-      },
-    ],
-  },
-
-  'pdf-unlocker': {
-    seoTitle: 'Unlock PDF Online Free — Authorized Files Only | Toolixoo',
-    seoDescription:
-      'Remove password prompts from PDF files you own or are authorized to edit by entering your password. Fast, free, and 100% browser-local—no uploads.',
-    whatIs:
-      'PDF Unlocker strips password prompts from encrypted PDF documents when you provide the authorized password. Once decrypted locally in browser memory, it exports a clean unlocked copy that can be merged, printed, or archived without repeated password entry.',
-    whyUse:
-      'Monthly bank statements, utility bills, and vendor invoices often arrive password-locked, preventing accountants and individuals from merging them into tax folders or uploading them to expense portals. Unlocking authorized files locally saves tedious manual work safely.',
-    faqs: [
-      {
-        question: 'Can this tool crack or bypass an unknown PDF password?',
-        answer:
-          'No. PDF Unlocker only decrypts files when you supply the valid authorized password. It does not brute-force or circumvent unauthorized access controls.',
-      },
-      {
-        question: 'Why would I unlock a PDF if I already know its password?',
-        answer:
-          'Many archiving systems, accounting platforms, and PDF merger tools reject password-protected PDFs. Removing the prompt lets you combine statements or store them in an already-encrypted team drive.',
-      },
-      {
-        question: 'Are my confidential bank statements uploaded during unlocking?',
-        answer:
-          'No. Both the encrypted PDF and the password you enter are processed solely inside your local browser session.',
-      },
-      {
-        question: 'Will the unlocked PDF keep its original layout and text?',
-        answer:
-          'Yes. The unlocked copy preserves your document pages cleanly so you can view, archive, or print without re-entering the password.',
       },
     ],
   },

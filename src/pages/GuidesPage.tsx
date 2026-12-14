@@ -35,7 +35,7 @@ export function GuidesIndexPage() {
   useSEO({
     title: 'Free Practical Guides — PDFs, Images & Exams | Toolixoo',
     description:
-      'Read clear, step-by-step guides on SSC negative marking, compressing photos to 100KB, shrinking PDFs, loan EMIs, video formats, and JSON—free on Toolixoo.',
+      'Read clear, step-by-step guides on resizing photos, JPG to PNG conversion, essay word limits, PDF merging, audio extraction, and JSON—free on Toolixoo.',
     path: '/guides/',
     breadcrumbs,
   });

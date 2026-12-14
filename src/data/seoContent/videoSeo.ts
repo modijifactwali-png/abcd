@@ -2,7 +2,6 @@ import type { ToolSeoProfile } from './types';
 
 export type VideoToolSlug =
   | 'video-upscaler'
-  | 'video-subtitle-remover'
   | 'video-converter'
   | 'video-to-gif'
   | 'extract-audio-from-video'
@@ -40,38 +39,6 @@ export const VIDEO_SEO: Record<VideoToolSlug, ToolSeoProfile> = {
         question: 'Are my videos uploaded to any server while upscaling?',
         answer:
           'No. Every frame is processed locally using your own browser GPU and MediaRecorder with zero server uploads.',
-      },
-    ],
-  },
-
-  'video-subtitle-remover': {
-    seoTitle: 'Video Subtitle Remover Free — Manual & Auto | Toolixoo',
-    seoDescription:
-      'Remove hardcoded subtitles and text overlays from videos free in your browser. Use Manual Box/Brush or Auto Detection with smooth inpainting—no login.',
-    whatIs:
-      'Video Subtitle Remover cleans burned-in subtitles, hardcoded captions, date stamps, and text overlays from your own MP4, WebM, and MOV videos right inside your browser—offering both Manual Mode (draggable boxes, freehand paint brush, eraser, and undo) and AI Multi-Frame Auto Subtitle Detection paired with Multi-Grid Seamless inpainting.',
-    whyUse:
-      'Cropping out old subtitles ruins your video framing, while cloud editors often force paid credits or upload private clips to remote servers. Toolixoo detects subtitle bands in your recordings and inpaints clean surrounding background pixels locally on your device with live preview and audio preservation.',
-    faqs: [
-      {
-        question: 'How does AI Auto Detect locate subtitles in a video?',
-        answer:
-          'When you click Detect Subtitles Now, Toolixoo scans keyframes across your video timeline locally, detects high-contrast text-stroke energy in your chosen zone (Bottom, Top + Bottom, or Full Frame), and places tight editable boxes over detected caption regions.',
-      },
-      {
-        question: 'Can I manually paint or draw boxes over custom captions or timestamps?',
-        answer:
-          'Yes. Switch to Manual Mode to draw multiple resizable boxes, paint irregular shapes with the Brush tool, refine with the Mask Eraser, or press Delete/Backspace to remove any selected box.',
-      },
-      {
-        question: 'What is the difference between Basic and Pro Smooth inpainting?',
-        answer:
-          'Basic uses fast directional boundary interpolation ideal for clean solid or gradient backgrounds, while Pro Smooth adds multi-pass diffusion and feathered blending for natural transitions over complex video scenes.',
-      },
-      {
-        question: 'Will my exported subtitle-free video keep its original sound?',
-        answer:
-          'Yes. Keep Audio is enabled by default so your cleaned MP4, WebM, MOV, MKV, AVI, or FLV video exports with synchronized audio.',
       },
     ],
   },

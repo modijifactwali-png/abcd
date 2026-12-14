@@ -4,7 +4,6 @@ import { Link, useRouter } from '../lib/router';
 import { useShortcutHint } from '../lib/platform';
 import { BrandLogo } from './BrandLogo';
 import { ThemeSwitcher } from './ThemeSwitcher';
-import { PWAInstallButton } from './PWAInstallButton';
 
 interface HeaderProps {
   onOpenSearch: () => void;
@@ -82,9 +81,8 @@ export function Header({ onOpenSearch }: HeaderProps) {
           })}
         </nav>
 
-        {/* Zone 3: Install App, animated theme switcher, search trigger & mobile toggle */}
+        {/* Zone 3: Animated theme switcher, search trigger & mobile toggle */}
         <div className="flex items-center gap-2 shrink-0">
-          <PWAInstallButton variant="header" />
           <ThemeSwitcher />
 
           <button
@@ -179,7 +177,6 @@ export function Header({ onOpenSearch }: HeaderProps) {
               >
                 About Toolixoo
               </Link>
-              <PWAInstallButton variant="mobile-menu" />
             </li>
           </ul>
         </nav>

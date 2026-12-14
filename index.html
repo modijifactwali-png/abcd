@@ -3,35 +3,34 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Free Online PDF, Image, Video &amp; Utility Tools | Toolixoo</title>
+    <title>Free Online PDF, Image, Video &amp; AI Tools | Toolixoo</title>
     <meta
       name="description"
-      content="Use 100 free, fast online tools on Toolixoo—compress images to 100KB, merge or shrink PDFs, edit videos, and calculate scores instantly with no sign-up."
+      content="Use 129 free online tools on Toolixoo—compress images to 100KB, merge or shrink PDFs, edit videos, format JSON, and use AI tools with no sign-up."
     />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <link rel="canonical" href="https://toolixoo.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Toolixoo" />
-    <meta property="og:title" content="Free Online PDF, Image, Video &amp; Utility Tools | Toolixoo" />
+    <meta property="og:title" content="Free Online PDF, Image, Video &amp; AI Tools | Toolixoo" />
     <meta
       property="og:description"
-      content="Use 100 free, fast online tools on Toolixoo—compress images to 100KB, merge or shrink PDFs, edit videos, and calculate scores instantly with no sign-up."
+      content="Use 129 free online tools on Toolixoo—compress images to 100KB, merge or shrink PDFs, edit videos, format JSON, and use AI tools with no sign-up."
     />
     <meta property="og:url" content="https://toolixoo.com/" />
-    <meta property="og:image" content="https://toolixoo.com/favicon-192x192.png" />
+    <meta property="og:image" content="https://toolixoo.com/pwa-512x512.png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="Free Online PDF, Image, Video &amp; AI Tools | Toolixoo" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Free Online PDF, Image, Video &amp; Utility Tools | Toolixoo" />
+    <meta name="twitter:title" content="Free Online PDF, Image, Video &amp; AI Tools | Toolixoo" />
     <meta
       name="twitter:description"
-      content="Use 100 free, fast online tools on Toolixoo—compress images to 100KB, merge or shrink PDFs, edit videos, and calculate scores instantly with no sign-up."
+      content="Use 129 free online tools on Toolixoo—compress images to 100KB, merge or shrink PDFs, edit videos, format JSON, and use AI tools with no sign-up."
     />
-    <meta name="twitter:image" content="https://toolixoo.com/favicon-192x192.png" />
+    <meta name="twitter:image" content="https://toolixoo.com/pwa-512x512.png" />
     <meta name="theme-color" content="#2563EB" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="Toolixoo" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
@@ -49,16 +48,35 @@
         "@graph": [
           {
             "@type": "Organization",
+            "@id": "https://toolixoo.com/#organization",
             "name": "Toolixoo",
             "url": "https://toolixoo.com/",
-            "logo": "https://toolixoo.com/favicon-192x192.png",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://toolixoo.com/pwa-512x512.png",
+              "width": 512,
+              "height": 512
+            },
             "description": "Free privacy-conscious online tools and practical digital guides platform for everyday tasks."
           },
           {
             "@type": "WebSite",
+            "@id": "https://toolixoo.com/#website",
             "name": "Toolixoo",
             "url": "https://toolixoo.com/",
-            "description": "Everything You Need, All in One Place. Free browser-based online tools and step-by-step tutorials."
+            "inLanguage": "en-US",
+            "description": "Everything You Need, All in One Place. Free browser-based online tools, AI productivity utilities, and step-by-step tutorials.",
+            "publisher": {
+              "@id": "https://toolixoo.com/#organization"
+            },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://toolixoo.com/all-tools/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
           }
         ]
       }
@@ -91,10 +109,13 @@
         <a href="/" style="font-weight:800;font-size:20px;color:#0F172A;text-decoration:none;">Toolixoo</a>
         <nav aria-label="Primary navigation" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:14px;font-size:14px;">
           <a href="/all-tools/">All Tools</a>
+          <a href="/ai-tools/">AI Tools</a>
           <a href="/image-tools/">Image Tools</a>
           <a href="/pdf-tools/">PDF Tools</a>
           <a href="/video-tools/">Video Tools</a>
           <a href="/calculators/">Calculators</a>
+          <a href="/text-tools/">Text Tools</a>
+          <a href="/developer-tools/">Developer Tools</a>
           <a href="/guides/">Guides &amp; Tutorials</a>
           <a href="/about/">About Us</a>
           <a href="/contact/">Contact</a>
@@ -104,25 +125,29 @@
       <main style="max-width:1120px;margin:0 auto;padding:32px 20px;font-family:system-ui,sans-serif;line-height:1.6;">
         <h1>Fast, Private Online Tools for Images, PDFs, Videos &amp; Everyday Work</h1>
         <p>
-          Toolixoo provides 101 free, browser-local online utilities and original step-by-step guides. Convert Word, Excel, PowerPoint, and HTML to or from PDF, compress passport photos to 100KB, edit photos and remove backgrounds, merge or shrink PDFs, convert and enhance videos, compute SSC &amp; UPSC negative marking scores, calculate home loan EMIs and GST, and format JSON—all processed locally inside your browser with zero file uploads.
+          Toolixoo provides 129 free online utilities, AI productivity workflows, and original step-by-step guides. Convert Word, Excel, PowerPoint, and HTML to or from PDF, compress images to 100KB, resize photos without losing quality, remove backgrounds, merge or shrink PDFs, convert and trim videos, extract MP3/WAV audio, count words, calculate loan EMIs and percentages, and format JSON—processed privately in your browser with no sign-up.
         </p>
         <h2>Core Tool Categories</h2>
         <ul>
-          <li><a href="/image-tools/">Image Tools</a> — Image Compressor (100KB), Photo Editor, Background Remover, Resizer, Cropper, and EXIF Viewer.</li>
-          <li><a href="/pdf-tools/">PDF Tools</a> — Image to PDF, PDF Merger, PDF Splitter, PDF Compressor, PDF to JPG, <a href="/pdf-converter/">PDF Converter (Word, Excel, PPT, PNG, HTML)</a>, and Watermark Tool.</li>
-          <li><a href="/video-tools/">Video Tools</a> — Video Quality Upscaler, Video Subtitle Remover, Audio Extractor (MP3/WAV), Video Compressor, Converter, and GIF Maker.</li>
-          <li><a href="/calculators/">Calculators</a> — SSC &amp; Competitive Exam Negative Marking Calculator, Loan EMI, SIP, GST, Percentage, Salary, and Age Calculators.</li>
-          <li><a href="/developer-tools/">Developer &amp; Text Tools</a> — JSON Formatter &amp; Validator, Base64 Encoder/Decoder, Word Counter, Typing Speed Test, and Password Generator.</li>
+          <li><a href="/ai-tools/">AI Tools Hub</a> — Chat with PDF, AI Resume Builder, AI Email Writer, AI Meeting Notes, AI Text Summarizer, and AI Grammar Checker.</li>
+          <li><a href="/image-tools/">Image Tools</a> — Image Compressor (100KB), Image Resizer, Photo Editor, Background Remover, Cropper, JPG/PNG/WebP/HEIC Converters, and Image OCR.</li>
+          <li><a href="/pdf-tools/">PDF Tools</a> — Image to PDF, PDF Merger, PDF Splitter, PDF Compressor, PDF to JPG, <a href="/pdf-converter/">PDF Converter (Word, Excel, PPT, PNG, HTML)</a>, PDF OCR, and Watermark Tool.</li>
+          <li><a href="/video-tools/">Video &amp; Audio Tools</a> — Video Compressor, Video Trimmer, Video Converter, Video to GIF, Extract Audio from Video, Audio Trimmer, and Video Quality Upscaler.</li>
+          <li><a href="/calculators/">Calculators</a> — Percentage, Loan EMI, Compound Interest, Discount, GST, Age, and Exam Negative Marking Calculators.</li>
+          <li><a href="/developer-tools/">Developer &amp; Text Tools</a> — JSON Formatter &amp; Validator, Base64 Encoder/Decoder, UUID &amp; Hash Generators, Word Counter, Typing Speed Test, QR Code &amp; Password Generators.</li>
         </ul>
         <h2>Practical Guides &amp; Tutorials</h2>
         <ul>
-          <li><a href="/guides/ssc-negative-marking-calculation-guide/">Complete Guide to SSC &amp; Competitive Exam Negative Marking (CGL, CHSL, GD, RRB &amp; UPSC)</a></li>
-          <li><a href="/guides/compress-image-to-100kb-for-government-forms/">How to Compress Passport Photos &amp; Signatures to 20KB, 50KB, or 100KB for Online Forms</a></li>
+          <li><a href="/guides/compress-image-to-100kb-for-government-forms/">How to Compress Photos &amp; Signatures to 20KB, 50KB, or 100KB Without Losing Quality</a></li>
+          <li><a href="/guides/resize-image-for-online-applications/">How to Resize an Image for Online Applications Without Blurry Photos</a></li>
+          <li><a href="/guides/convert-jpg-to-png-and-webp-guide/">How to Convert JPG to PNG (and When WebP Is the Better Format)</a></li>
           <li><a href="/guides/merge-and-compress-pdf-documents-securely/">How to Merge, Split &amp; Compress PDF Documents Safely Without Cloud Uploads</a></li>
-          <li><a href="/guides/home-loan-emi-calculation-and-prepayment-guide/">Home Loan &amp; Personal Loan EMI Formula Explained: How Prepayments Save Lakhs</a></li>
+          <li><a href="/guides/how-to-count-words-in-an-essay/">How to Count Words in an Essay &amp; Hit Academic or Editorial Limits</a></li>
+          <li><a href="/guides/extract-audio-from-video-mp3-wav-guide/">How to Extract Audio from a Video (MP4 to MP3 &amp; WAV Guide)</a></li>
+          <li><a href="/guides/json-formatting-validation-and-debugging-guide/">JSON Formatting, Validation &amp; Common Syntax Fixes</a></li>
           <li><a href="/guides/video-formats-explained-mp4-webm-mov-mkv/">MP4 vs WebM vs MOV vs MKV: Which Video Format Should You Export?</a></li>
         </ul>
-        <h2>Popular Exam &amp; Target-Size Presets</h2>
+        <h2>Popular Target-Size &amp; Exam Presets</h2>
         <ul>
           <li><a href="/compress-image-to-20kb/">Compress Image to 20KB</a> · <a href="/compress-image-to-50kb/">Compress Image to 50KB</a> · <a href="/compress-image-to-100kb/">Compress Image to 100KB</a> · <a href="/compress-image-to-200kb/">Compress Image to 200KB</a></li>
           <li><a href="/ssc-photo-signature-resizer/">SSC Photo &amp; Signature Resizer</a> · <a href="/pan-card-photo-signature-resizer/">PAN Card Photo &amp; Signature Resizer</a> · <a href="/passport-size-photo-maker/">Passport Size Photo Maker + A4 Sheet</a></li>
@@ -131,7 +156,7 @@
         </ul>
       </main>
       <footer style="max-width:1120px;margin:0 auto;padding:24px 20px;border-top:1px solid #E2E8F0;font-size:13px;color:#475569;">
-        <p>© Toolixoo — Client-side browser utilities and original guides. <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a> · <a href="/disclaimer/">Disclaimer</a> · <a href="/contact/">Contact Us</a></p>
+        <p>© Toolixoo — Client-side browser utilities, AI productivity tools, and original guides. <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a> · <a href="/disclaimer/">Disclaimer</a> · <a href="/contact/">Contact Us</a></p>
       </footer>
     </div>
     <script type="module" src="/src/main.tsx"></script>
