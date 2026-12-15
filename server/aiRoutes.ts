@@ -1,7 +1,8 @@
 import express, { type Request, type Response, type Router } from 'express';
-import { GoogleGenAI, Type } from '@google/genai';
+import { GoogleGenAI, ThinkingLevel, Type, type GenerateContentParameters, type GenerateContentResponse } from '@google/genai';
 
-const MODEL = 'gemini-4-hydrogen';
+const PRIMARY_MODEL = 'gemini-4-hydrogen';
+const FALLBACK_MODEL = 'gemini-3.5-flash-lite';
 
 interface RateBucket {
   timestamps: number[];
@@ -100,17 +101,84 @@ function parseJsonSafe<T>(raw: string | undefined, fallback: T): T {
   }
 }
 
+function extractErrorStatus(err: unknown): number {
+  if (typeof err === 'object' && err !== null && 'status' in err) {
+    const s = (err as { status: unknown }).status;
+    if (typeof s === 'number') return s;
+  }
+  const msg = err instanceof Error ? err.message : String(err ?? '');
+  if (msg.includes('RESOURCE_EXHAUSTED') || msg.includes('"code":429') || msg.includes('429')) return 429;
+  if (msg.includes('PERMISSION_DENIED') || msg.includes('"code":403')) return 403;
+  if (msg.includes('API_KEY_INVALID') || msg.includes('"code":400')) return 400;
+  return 500;
+}
+
+// Track primary model daily quota cooldown so we don't repeatedly hammer an exhausted quota bucket
+let primaryQuotaBlockedUntil = 0;
+
+async function generateWithFallback(
+  ai: GoogleGenAI,
+  params: Omit<GenerateContentParameters, 'model'>
+): Promise<GenerateContentResponse> {
+  const now = Date.now();
+  const baseConfig = params.config ?? {};
+
+  // Try primary model first unless its daily quota was recently exhausted
+  if (now >= primaryQuotaBlockedUntil) {
+    try {
+      return await ai.models.generateContent({
+        ...params,
+        model: PRIMARY_MODEL,
+        config: {
+          ...baseConfig,
+          thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+        },
+      });
+    } catch (err) {
+      const status = extractErrorStatus(err);
+      if (status === 429) {
+        // Cool down primary model for 10 minutes and fall back to flash-lite's separate free-tier bucket
+        primaryQuotaBlockedUntil = Date.now() + 10 * 60_000;
+      } else if (status >= 500) {
+        // One brief retry on transient upstream error before falling back
+        await new Promise((r) => setTimeout(r, 600));
+      } else {
+        throw err;
+      }
+    }
+  }
+
+  // Real Gemini fallback model (gemini-3.5-flash-lite)
+  return await ai.models.generateContent({
+    ...params,
+    model: FALLBACK_MODEL,
+    config: baseConfig,
+  });
+}
+
 function handleAiError(err: unknown, res: Response) {
-  const message = err instanceof Error ? err.message : 'Unexpected AI processing error.';
-  const status =
-    typeof err === 'object' && err !== null && 'status' in err && typeof (err as { status: unknown }).status === 'number'
-      ? (err as { status: number }).status
-      : 500;
-  console.error('[AI Route Error]', message);
+  const status = extractErrorStatus(err);
+  const msg = err instanceof Error ? err.message : 'Unexpected AI processing error.';
+
   if (status === 429) {
-    res.status(429).json({ error: 'AI provider rate limit reached. Please retry in a few seconds.' });
+    console.warn('[AI Route Quota]', 'Gemini API quota or rate limit reached.');
+    res.status(429).json({
+      error:
+        'Gemini API free-tier quota reached. Please wait a little while or select a billing-enabled API key in Settings > Secrets for higher limits.',
+    });
     return;
   }
+
+  if (status === 403 || msg.includes('API_KEY_INVALID')) {
+    console.warn('[AI Route Auth]', 'Gemini API key permission or validity error.');
+    res.status(403).json({
+      error:
+        'The configured Gemini API key was rejected or lacks permission. Please verify your API key in Settings > Secrets.',
+    });
+    return;
+  }
+
+  console.error('[AI Route Error]', msg.slice(0, 300));
   res.status(502).json({
     error: 'AI processing failed right now. Please try again with shorter input or retry shortly.',
   });
@@ -123,7 +191,7 @@ export function createAiRouter(): Router {
   router.get('/status', (_req, res) => {
     res.json({
       configured: Boolean(getConfiguredApiKey()),
-      model: MODEL,
+      model: Date.now() < primaryQuotaBlockedUntil ? FALLBACK_MODEL : PRIMARY_MODEL,
     });
   });
 
