@@ -7,6 +7,7 @@ import { ThemeProvider } from './lib/theme';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { SearchModal } from './components/SearchModal';
+import { CookieConsent } from './components/CookieConsent';
 import { HomePage } from './pages/HomePage';
 
 const AllToolsPage = lazy(() =>
@@ -262,6 +263,7 @@ function AppShell() {
       <Footer />
 
       <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
+      <CookieConsent />
     </div>
   );
 }

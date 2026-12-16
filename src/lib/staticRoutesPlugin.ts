@@ -473,7 +473,13 @@ function buildAllRouteSpecs(): StaticRouteSpec[] {
       crumbName: 'About Us',
       priority: '0.5',
       changefreq: 'yearly',
-      bodyHtml: `<p>Toolixoo is an independent, privacy-first suite of ${TOOLS.length} free online utilities, AI productivity tools, and practical digital guides built to help students, professionals, and creators finish everyday work safely without sign-up walls.</p>`,
+      bodyHtml: `
+        <p>Toolixoo is an independent, privacy-first suite of ${TOOLS.length} free online utilities across ${CATEGORIES.length} categories, stateless AI productivity workflows, and original step-by-step guides built to help students, professionals, and creators finish everyday digital tasks without sign-up walls.</p>
+        <h2>Built for Local Browser Processing</h2>
+        <p>All non-AI Image, PDF, Video, Audio, Calculator, Developer, Text, and Utility tools execute directly in your web browser via HTML5 Canvas, WebGL, pdf-lib, PDF.js, Web Audio API, and Web Crypto API—keeping your private files on your device.</p>
+        <h2>Editorial &amp; Accuracy Standards</h2>
+        <p>Every calculator formula, exam marking preset, and practical tutorial is reviewed for clarity and factual accuracy. Toolixoo is independently operated and supported by non-intrusive advertising so every tool remains free.</p>
+      `.trim(),
     },
     {
       routePath: '/contact/',
@@ -484,8 +490,13 @@ function buildAllRouteSpecs(): StaticRouteSpec[] {
       crumbName: 'Contact',
       priority: '0.5',
       changefreq: 'yearly',
-      bodyHtml:
-        '<p>Reach the Toolixoo editorial and engineering team at support@toolixoo.com for tool requests, bug reports, exam preset updates, or privacy questions.</p>',
+      bodyHtml: `
+        <p>Have a bug report, exam preset update, privacy inquiry, or suggestion for a new tool or guide? Reach the Toolixoo editorial and engineering team directly.</p>
+        <h2>Direct Support Email</h2>
+        <p>Email: <a href="mailto:support@toolixoo.com">support@toolixoo.com</a> · Typical response window: 1–2 business days.</p>
+        <h2>Reporting an Issue</h2>
+        <p>Please do not attach confidential PDFs, ID photos, or private passwords to support emails. Include your browser version, file format, approximate file size, and the tool URL.</p>
+      `.trim(),
     },
     {
       routePath: '/faq/',
@@ -495,8 +506,14 @@ function buildAllRouteSpecs(): StaticRouteSpec[] {
       crumbName: 'FAQ',
       priority: '0.6',
       changefreq: 'monthly',
-      bodyHtml:
-        '<p>Answers to common questions about browser-local file processing, stateless AI tools, privacy, supported formats, and free access on Toolixoo.</p>',
+      bodyHtml: `
+        <h2>Do I need an account or subscription to use Toolixoo?</h2>
+        <p>No. All ${TOOLS.length} tools and guides on Toolixoo are completely free to use immediately without registration, credit cards, or watermarks.</p>
+        <h2>Where are my files processed?</h2>
+        <p>Non-AI tools run 100% locally in your web browser so files stay on your device. AI Hub tools transmit only the text prompt you explicitly submit over HTTPS without storing user documents.</p>
+        <h2>How does Toolixoo remain free?</h2>
+        <p>Running utilities in your browser keeps server overhead low and is supported by non-intrusive Google AdSense advertising.</p>
+      `.trim(),
     },
     {
       routePath: '/privacy-policy/',
@@ -507,8 +524,16 @@ function buildAllRouteSpecs(): StaticRouteSpec[] {
       crumbName: 'Privacy Policy',
       priority: '0.4',
       changefreq: 'yearly',
-      bodyHtml:
-        '<p>Toolixoo processes images, PDFs, videos, text, and calculator inputs locally inside your browser so your files never leave your device.</p>',
+      bodyHtml: `
+        <h2>1. Local In-Browser File Processing &amp; Stateless AI Tools</h2>
+        <p>All non-AI tools across Toolixoo execute 100% locally inside your web browser. Images, PDFs, videos, audio tracks, and passwords processed locally are never uploaded to our servers. AI Hub tools transmit only submitted text prompts over encrypted HTTPS and do not store documents or user accounts.</p>
+        <h2>2. Cookies, Consent Controls &amp; Local Browser Storage</h2>
+        <p>Toolixoo uses localStorage to store your Light/Dark theme preference, recent tools list, and cookie consent preference (toolixoo_cookie_consent). Visitors can accept, limit to essential storage, or change consent choices anytime via the Cookie Settings control in the footer.</p>
+        <h2>3. Google AdSense &amp; Third-Party Advertising Cookies</h2>
+        <p>Third-party vendors, including Google, use cookies to serve ads based on prior visits to Toolixoo or other websites. You may opt out of personalized advertising via <a href="https://adssettings.google.com/">Google Ads Settings</a> or <a href="https://optout.aboutads.info/">www.aboutads.info</a>.</p>
+        <h2>4. EEA/UK (GDPR), California (CCPA/CPRA) &amp; Contact</h2>
+        <p>Visitors in the EEA, UK, Switzerland, and US states with privacy laws may manage or withdraw advertising cookie consent anytime. Privacy inquiries: <a href="mailto:support@toolixoo.com">support@toolixoo.com</a>.</p>
+      `.trim(),
     },
     {
       routePath: '/terms/',
@@ -519,8 +544,14 @@ function buildAllRouteSpecs(): StaticRouteSpec[] {
       crumbName: 'Terms of Service',
       priority: '0.4',
       changefreq: 'yearly',
-      bodyHtml:
-        '<p>Clear terms governing your access to and use of Toolixoo browser-based online utilities and published guides.</p>',
+      bodyHtml: `
+        <h2>1. Acceptance &amp; Acceptable Conduct</h2>
+        <p>By using Toolixoo (https://toolixoo.com), you agree to these Terms of Service and our Privacy Policy. Tools and editorial articles are provided for lawful personal, academic, and commercial productivity.</p>
+        <h2>2. Authorized User Files &amp; Intellectual Property</h2>
+        <p>You retain full ownership and responsibility for any files or data you process using Toolixoo, and agree to process only files you own or have permission to edit, convert, or modify.</p>
+        <h2>3. No Warranty</h2>
+        <p>Toolixoo is provided as-is without express or implied warranties. Always verify outputs used for official exam applications, tax filings, legal filings, or financial decisions.</p>
+      `.trim(),
     },
     {
       routePath: '/disclaimer/',
@@ -531,8 +562,12 @@ function buildAllRouteSpecs(): StaticRouteSpec[] {
       crumbName: 'Disclaimer',
       priority: '0.4',
       changefreq: 'yearly',
-      bodyHtml:
-        '<p>Important notices regarding calculator outputs, official exam marking schemes, browser file processing, and third-party services on Toolixoo.</p>',
+      bodyHtml: `
+        <h2>General Informational &amp; Calculator Notice</h2>
+        <p>All calculators (including Negative Marking, Loan EMI, SIP, GST, Salary, and Tax calculators), converters, and guides on Toolixoo are provided for informational and productivity purposes and do not constitute official financial, tax, legal, or exam-authority advice.</p>
+        <h2>Verification &amp; Third-Party Advertising</h2>
+        <p>Always inspect exported images, PDFs, and videos before submitting them to official portals. Toolixoo may display advertisements served by Google AdSense and does not endorse third-party advertisers.</p>
+      `.trim(),
     },
   ];
 

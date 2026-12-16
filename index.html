@@ -97,6 +97,56 @@
         } catch (e) {}
       })();
     </script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+      (function () {
+        var eeaRegions = [
+          'AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT',
+          'LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO',
+          'GB','CH'
+        ];
+        var savedAdvertising = null;
+        var savedAnalytics = null;
+        try {
+          var raw = localStorage.getItem('toolixoo_cookie_consent');
+          if (raw === 'accepted') {
+            savedAdvertising = true;
+            savedAnalytics = true;
+          } else if (raw === 'essential') {
+            savedAdvertising = false;
+            savedAnalytics = false;
+          } else if (raw) {
+            var parsed = JSON.parse(raw);
+            if (typeof parsed.advertising === 'boolean') savedAdvertising = parsed.advertising;
+            if (typeof parsed.analytics === 'boolean') savedAnalytics = parsed.analytics;
+          }
+        } catch (e) {}
+
+        gtag('consent', 'default', {
+          region: eeaRegions,
+          ad_storage: savedAdvertising === true ? 'granted' : 'denied',
+          ad_user_data: savedAdvertising === true ? 'granted' : 'denied',
+          ad_personalization: savedAdvertising === true ? 'granted' : 'denied',
+          analytics_storage: savedAnalytics === true ? 'granted' : 'denied',
+          functionality_storage: 'granted',
+          security_storage: 'granted',
+          wait_for_update: 500
+        });
+
+        gtag('consent', 'default', {
+          ad_storage: savedAdvertising === false ? 'denied' : 'granted',
+          ad_user_data: savedAdvertising === false ? 'denied' : 'granted',
+          ad_personalization: savedAdvertising === false ? 'denied' : 'granted',
+          analytics_storage: savedAnalytics === false ? 'denied' : 'granted',
+          functionality_storage: 'granted',
+          security_storage: 'granted',
+          wait_for_update: 500
+        });
+      })();
+    </script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4028495881961242"
      crossorigin="anonymous"></script>
   </head>

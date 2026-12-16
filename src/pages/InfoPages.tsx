@@ -76,7 +76,7 @@ export function AboutPage() {
       subtitle={`An independent, privacy-first suite of ${TOOLS.length} free browser-based utilities and practical digital guides built to help students, professionals, and creators finish everyday work safely without uploads or sign-up walls.`}
       path="/about/"
       seoTitle="About Toolixoo — Free Browser-Local Tools & Mission"
-      seoDescription="Discover how Toolixoo builds 100 free, browser-local tools and practical guides that process files privately on your device—fast, accurate, and no login."
+      seoDescription={`Discover how Toolixoo builds ${TOOLS.length} free browser-local and AI tools plus practical guides—fast, private, and no login.`}
     >
       <section className="space-y-3">
         <h2 className="text-xl font-bold text-[#0F172A]">Our Mission</h2>
@@ -101,7 +101,7 @@ export function AboutPage() {
             <strong>PDF Documents:</strong> Merging, splitting, compression, rotation, watermarking, and PDF-to-JPG conversion execute locally with <code className="font-mono text-xs">pdf-lib</code> and Mozilla PDF.js.
           </li>
           <li>
-            <strong>Video &amp; Audio:</strong> Video conversion, resolution enhancement, audio extraction, and burned-in caption cleaning run locally via WebGL, HTML5 Canvas, Web Audio API, and MediaRecorder.
+            <strong>Video &amp; Audio:</strong> Video conversion, trimming, resolution enhancement, and audio extraction run locally via WebGL, HTML5 Canvas, Web Audio API, and MediaRecorder.
           </li>
           <li>
             <strong>Security &amp; Calculators:</strong> Passwords use the hardware-backed Web Crypto API (<code className="font-mono text-xs">crypto.getRandomValues</code>), and exam/financial calculators compute results transparently in browser memory.
@@ -374,16 +374,17 @@ export function PrivacyPolicyPage() {
       </section>
 
       <section className="space-y-2.5">
-        <h2 className="text-xl font-bold text-[#0F172A]">3. Cookies &amp; Local Browser Storage</h2>
+        <h2 className="text-xl font-bold text-[#0F172A]">3. Cookies, Consent Controls &amp; Local Browser Storage</h2>
         <p>
           Toolixoo uses lightweight browser storage (<code className="font-mono text-xs">localStorage</code>) strictly on your device to remember:
         </p>
         <ul className="list-disc pl-5 space-y-1">
           <li>Your chosen Light or Dark theme preference (<code className="font-mono text-xs">toolixoo_theme</code>).</li>
           <li>Your recently opened tools list on the current device (which you can clear with one click on the homepage).</li>
+          <li>Your cookie &amp; privacy consent preference (<code className="font-mono text-xs">toolixoo_cookie_consent</code>) for Google Consent Mode.</li>
         </ul>
         <p>
-          You can clear or disable cookies and local browser storage at any time directly through your browser&rsquo;s privacy settings.
+          You can review, update, or withdraw your cookie preferences at any time by clicking <strong>Cookie Settings</strong> in the website footer, or by clearing/blocking cookies in your browser&rsquo;s privacy settings.
         </p>
       </section>
 
@@ -452,7 +453,7 @@ export function PrivacyPolicyPage() {
           6. EEA/UK (GDPR), California (CCPA/CPRA) &amp; Children&rsquo;s Privacy
         </h2>
         <p>
-          Visitors in the European Economic Area (EEA), the United Kingdom, and US states with privacy legislation (including California) have the right to request information about personal data collected, object to or opt out of personalized advertising cookies, and withdraw consent at any time via browser cookie controls or Google Ads Settings.
+          Visitors in the European Economic Area (EEA), the United Kingdom, Switzerland, and US states with privacy legislation (including California) have the right to request information about personal data collected, choose Essential Only / non-personalized advertising via our Cookie Consent banner or the footer <strong>Cookie Settings</strong> link, and withdraw consent at any time.
         </p>
         <p>
           Toolixoo is a general-audience productivity website and does not knowingly collect personal information from children under 13 years of age.
@@ -512,7 +513,7 @@ export function TermsPage() {
       <section className="space-y-2.5">
         <h2 className="text-xl font-bold text-[#0F172A]">3. Authorized User Files &amp; Intellectual Property</h2>
         <p>
-          You retain full ownership and legal responsibility for any images, videos, PDFs, text, or data you process using Toolixoo tools. You agree to process only files and media that you own or have explicit legal permission to edit, convert, unlock, or modify. Always keep backup copies of important original files before converting or editing them.
+          You retain full ownership and legal responsibility for any images, videos, PDFs, text, or data you process using Toolixoo tools. You agree to process only files and media that you own or have explicit legal permission to edit, convert, or modify. Always keep backup copies of important original files before converting or editing them.
         </p>
         <p>
           All original Toolixoo website code, interface design, and editorial guides are the intellectual property of Toolixoo and may not be republished verbatim without permission.
@@ -617,7 +618,7 @@ export function FaqPage() {
       subtitle="Clear answers to common questions about Toolixoo privacy, local browser processing, supported formats, and free access."
       path="/faq/"
       seoTitle="Toolixoo FAQ — Privacy, Speed & Free Online Tools"
-      seoDescription="Get quick answers about Toolixoo's 100 free browser-local tools, zero file uploads, supported PDF, image, and video formats, and instant no-login access."
+      seoDescription={`Get quick answers about Toolixoo's ${TOOLS.length} free browser-local tools, zero file uploads, supported PDF, image, and video formats, and instant no-login access.`}
       faqs={GENERAL_FAQS}
       framed={false}
     >

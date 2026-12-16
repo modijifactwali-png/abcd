@@ -1,6 +1,7 @@
 import { Link } from '../lib/router';
 import { CATEGORIES, TOOL_MAP, TOOLS, type ToolSlug } from '../data/toolsCatalog';
 import { SITE_CONFIG } from '../config/siteConfig';
+import { openCookiePreferences } from '../lib/cookieConsent';
 import { BrandLogo } from './BrandLogo';
 
 const FOOTER_PRIORITY_SLUGS: ToolSlug[] = [
@@ -119,6 +120,15 @@ export function Footer() {
                 <Link to="/disclaimer/" className="hover:text-[#2563EB] transition-colors">
                   Disclaimer
                 </Link>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={openCookiePreferences}
+                  className="hover:text-[#2563EB] transition-colors cursor-pointer text-left"
+                >
+                  Cookie Settings
+                </button>
               </li>
             </ul>
           </div>
