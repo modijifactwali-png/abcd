@@ -58,7 +58,7 @@ export const SITE_CONFIG = {
 
   ads: {
     enabled: false,
-    publisherId: 'ca-pub-2100588164961067',
+    publisherId: 'ca-pub-4028495881961242',
     slots: {
       homepageContent: '',
       categoryContent: '',

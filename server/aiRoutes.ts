@@ -260,8 +260,7 @@ export function createAiRouter(): Router {
           }User Question: ${question}`;
 
     try {
-      const response = await ai.models.generateContent({
-        model: MODEL,
+      const response = await generateWithFallback(ai, {
         contents: `DOCUMENT PAGES:\n${contextChunks.join('\n')}\n\nTASK:\n${taskPrompt}`,
         config: {
           systemInstruction:
@@ -321,8 +320,7 @@ export function createAiRouter(): Router {
     }
 
     try {
-      const response = await ai.models.generateContent({
-        model: MODEL,
+      const response = await generateWithFallback(ai, {
         contents: `Target Role: ${targetRole || 'Not specified'}\nExperience Level: ${experienceLevel}\nCurrent Summary: ${currentSummary || '(none)'}\nSkills: ${skills || '(none)'}\nWork Experience Draft:\n${experienceText || '(none)'}`,
         config: {
           systemInstruction:
@@ -385,8 +383,7 @@ export function createAiRouter(): Router {
     }
 
     try {
-      const response = await ai.models.generateContent({
-        model: MODEL,
+      const response = await generateWithFallback(ai, {
         contents:
           mode === 'reply'
             ? `Mode: Reply to an email\nTone: ${tone}\nLength: ${length}\nSender Name: ${senderName || '[Your Name]'}\nIncoming Email:\n${incomingEmail}\n\nKey points to include in reply:\n${purpose || 'Write a polite, helpful reply.'}`
@@ -440,8 +437,7 @@ export function createAiRouter(): Router {
     }
 
     try {
-      const response = await ai.models.generateContent({
-        model: MODEL,
+      const response = await generateWithFallback(ai, {
         contents: `${meetingTitle ? `Meeting Title: ${meetingTitle}\n\n` : ''}Meeting Transcript:\n${transcript}`,
         config: {
           systemInstruction:
@@ -512,8 +508,7 @@ export function createAiRouter(): Router {
           : '1 balanced paragraph covering the core ideas clearly';
 
     try {
-      const response = await ai.models.generateContent({
-        model: MODEL,
+      const response = await generateWithFallback(ai, {
         contents: `Target length: ${lengthGuide}\nPrimary style: ${formatMode}\n\nSource Text:\n${text}`,
         config: {
           systemInstruction:
@@ -568,8 +563,7 @@ export function createAiRouter(): Router {
     }
 
     try {
-      const response = await ai.models.generateContent({
-        model: MODEL,
+      const response = await generateWithFallback(ai, {
         contents: `Target rewrite style: ${style}\n\nText to review:\n${text}`,
         config: {
           systemInstruction:
