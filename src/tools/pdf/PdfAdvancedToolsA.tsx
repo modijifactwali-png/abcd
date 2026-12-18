@@ -412,12 +412,16 @@ ${parsed.chapters
           ...(parsed.author ? [{ type: 'paragraph' as const, text: `By ${parsed.author}`, italic: true }] : []),
           { type: 'divider' },
         ];
-        for (const ch of parsed.chapters) {
+        for (let ci = 0; ci < parsed.chapters.length; ci++) {
+          const ch = parsed.chapters[ci];
           blocks.push(...htmlToDocBlocks(ch.html));
-          blocks.push({ type: 'page-break' });
+          if (ci < parsed.chapters.length - 1) {
+            blocks.push({ type: 'page-break' });
+          }
         }
         const { bytes } = await buildPdfFromBlocks(blocks, { title: parsed.title, showPageNumbers: true });
-        downloadBlob(new Blob([bytes.buffer as ArrayBuffer], { type: 'application/pdf' }), `${base}.pdf`);
+        const pdfSlice = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
+        downloadBlob(new Blob([pdfSlice], { type: 'application/pdf' }), `${base}.pdf`);
       }
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Export failed.');
