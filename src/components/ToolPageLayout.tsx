@@ -10,6 +10,8 @@ import { recordRecentTool } from '../lib/platform';
 import { Breadcrumbs } from './Breadcrumbs';
 import { ToolBadgeIcon } from './ToolIcon';
 import { AdSlot } from './AdSlot';
+import { SITE_CONFIG } from '../config/siteConfig';
+import { useAdvertisingAllowed, useMediaQuery } from '../lib/adsterra';
 
 interface ToolPageLayoutProps {
   tool: ToolMeta;
@@ -58,10 +60,22 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
     faqs,
   });
 
+  const advertisingAllowed = useAdvertisingAllowed();
+  const isWideDesktop = useMediaQuery('(min-width: 1280px)');
+  const showDesktopSidebar =
+    SITE_CONFIG.adsterra.enabled && advertisingAllowed && isWideDesktop;
+
   return (
-    <article className="mx-auto max-w-5xl px-4 py-7 sm:px-6 sm:py-10 lg:px-8">
-      {/* A. Back button + Breadcrumb navigation */}
-      <Breadcrumbs items={breadcrumbs} showBackButton backFallback={category.path} />
+    <div
+      className={`mx-auto px-4 py-7 sm:px-6 sm:py-10 lg:px-8 ${
+        showDesktopSidebar
+          ? 'max-w-[1280px] xl:flex xl:items-start xl:justify-center xl:gap-6'
+          : 'max-w-5xl'
+      }`}
+    >
+      <article className="min-w-0 flex-1 max-w-5xl">
+        {/* A. Back button + Breadcrumb navigation */}
+        <Breadcrumbs items={breadcrumbs} showBackButton backFallback={category.path} />
 
       {/* B. Tool heading with relevant icon, category context, and clear intro */}
       <header className="mb-7">
@@ -277,6 +291,9 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
           </div>
         </section>
 
+        {/* Responsive horizontal banner (728x90 Desktop / 320x50 Mobile & Tablet) */}
+        <AdSlot placement="responsiveBanner" />
+
         {/* F. Related tools with internal links */}
         {relatedTools.length > 0 && (
           <section aria-labelledby="related-tools-heading" className="border-t border-slate-200 pt-10">
@@ -405,6 +422,13 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
           </section>
         )}
       </div>
-    </article>
+      </article>
+
+      {showDesktopSidebar && (
+        <div className="hidden xl:block xl:w-[178px] xl:shrink-0 xl:sticky xl:top-24">
+          <AdSlot placement="desktopSidebar" />
+        </div>
+      )}
+    </div>
   );
 }

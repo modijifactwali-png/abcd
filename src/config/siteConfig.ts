@@ -11,7 +11,16 @@ export type AdPlacementKey =
   | 'homepageContent'
   | 'categoryContent'
   | 'toolAfterMain'
-  | 'longContent';
+  | 'longContent'
+  | 'responsiveBanner'
+  | 'desktopSidebar';
+
+export type AdsterraUnitKey =
+  | 'native'
+  | 'banner300x250'
+  | 'banner728x90'
+  | 'banner320x50'
+  | 'banner160x600';
 
 export interface AdSenseConfig {
   /** Master switch. Must remain `false` until Google AdSense approves the site. */
@@ -26,6 +35,25 @@ export interface AdSenseConfig {
    * Slots with empty strings will never render.
    */
   slots: Record<AdPlacementKey, string>;
+}
+
+export interface AdsterraConfig {
+  enabled: boolean;
+  native: {
+    containerId: string;
+    scriptSrc: string;
+  };
+  banners: Record<
+    Exclude<AdsterraUnitKey, 'native'>,
+    {
+      key: string;
+      format: 'iframe';
+      height: number;
+      width: number;
+      params: Record<string, never>;
+      scriptSrc: string;
+    }
+  >;
 }
 
 export interface AnalyticsConfig {
@@ -64,8 +92,52 @@ export const SITE_CONFIG = {
       categoryContent: '',
       toolAfterMain: '',
       longContent: '',
+      responsiveBanner: '',
+      desktopSidebar: '',
     },
   } as AdSenseConfig,
+
+  adsterra: {
+    enabled: true,
+    native: {
+      containerId: 'container-a5f5c3692b8aae07232c6617e0187528',
+      scriptSrc: 'https://bauval.org/21/a5f5c3692b8aae07232c6617e0187528',
+    },
+    banners: {
+      banner300x250: {
+        key: '68d608dfd8facf4709b610a74b655e30',
+        format: 'iframe',
+        height: 250,
+        width: 300,
+        params: {},
+        scriptSrc: 'https://bauval.org/22/68d608dfd8facf4709b610a74b655e30',
+      },
+      banner728x90: {
+        key: '92c9d1f283bf9ac059bcb8ac104a19fe',
+        format: 'iframe',
+        height: 90,
+        width: 728,
+        params: {},
+        scriptSrc: 'https://bauval.org/22/92c9d1f283bf9ac059bcb8ac104a19fe',
+      },
+      banner320x50: {
+        key: '84ed40b814a4a758747e62d3227606ca',
+        format: 'iframe',
+        height: 50,
+        width: 320,
+        params: {},
+        scriptSrc: 'https://bauval.org/22/84ed40b814a4a758747e62d3227606ca',
+      },
+      banner160x600: {
+        key: '925f0cefc998c0181882d076d0448560',
+        format: 'iframe',
+        height: 600,
+        width: 160,
+        params: {},
+        scriptSrc: 'https://bauval.org/22/925f0cefc998c0181882d076d0448560',
+      },
+    },
+  } as AdsterraConfig,
 
   analytics: {
     ga4MeasurementId: '',

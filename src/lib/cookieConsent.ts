@@ -15,6 +15,7 @@ declare global {
 }
 
 const openModalListeners = new Set<() => void>();
+const consentChangeListeners = new Set<(prefs: CookieConsentPreferences) => void>();
 
 export function subscribeOpenCookiePreferences(listener: () => void): () => void {
   openModalListeners.add(listener);
@@ -25,6 +26,15 @@ export function subscribeOpenCookiePreferences(listener: () => void): () => void
 
 export function openCookiePreferences(): void {
   openModalListeners.forEach((listener) => listener());
+}
+
+export function subscribeCookieConsentChanges(
+  listener: (prefs: CookieConsentPreferences) => void
+): () => void {
+  consentChangeListeners.add(listener);
+  return () => {
+    consentChangeListeners.delete(listener);
+  };
 }
 
 export function getSavedCookieConsent(): CookieConsentPreferences | null {
@@ -61,6 +71,12 @@ export function getSavedCookieConsent(): CookieConsentPreferences | null {
   } catch {
     return null;
   }
+}
+
+export function isAdvertisingConsentAllowed(): boolean {
+  const saved = getSavedCookieConsent();
+  if (!saved) return true;
+  return saved.advertising;
 }
 
 export function applyGoogleConsentMode(prefs: CookieConsentPreferences): void {
@@ -102,6 +118,7 @@ export function saveCookieConsent(
       // Ignore storage quota / private mode restrictions
     }
     applyGoogleConsentMode(full);
+    consentChangeListeners.forEach((listener) => listener(full));
   }
 
   return full;

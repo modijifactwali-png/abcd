@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { SITE_CONFIG, type AdPlacementKey } from '../config/siteConfig';
+import { AdsterraUnit } from './AdsterraUnit';
 
 declare global {
   interface Window {
@@ -8,16 +9,48 @@ declare global {
 }
 
 /**
- * Reserved Google AdSense placement container.
+ * Unified responsive advertisement placement container.
  *
- * Remains completely hidden (returns null) unless:
- *   1. SITE_CONFIG.ads.enabled === true
- *   2. A real approved publisherId ("ca-pub-...") is configured
- *   3. A real approved ad unit slot ID is configured for this placement
+ * When Adsterra is enabled in `SITE_CONFIG.adsterra.enabled`, maps each safe layout
+ * placement to the exact supplied Adsterra ad unit without disrupting controls or layout:
+ *  - `toolAfterMain` / `homepageContent`: Native Banner
+ *  - `longContent`: Banner 300×250
+ *  - `categoryContent` / `responsiveBanner`: Banner 728×90 (desktop) / Banner 320×50 (mobile/tablet)
+ *  - `desktopSidebar`: Banner 160×600 (wide desktop sidebar >= 1280px only)
  *
- * Never renders fake ads, simulated banners, or interactive decoys.
+ * Falls back to Google AdSense only if Adsterra is disabled and AdSense credentials are active.
  */
 export function AdSlot({
+  placement,
+  className = '',
+}: {
+  placement: AdPlacementKey;
+  className?: string;
+}) {
+  if (SITE_CONFIG.adsterra.enabled) {
+    switch (placement) {
+      case 'toolAfterMain':
+      case 'homepageContent':
+        return <AdsterraUnit unit="native" className={className} />;
+      case 'longContent':
+        return <AdsterraUnit unit="banner300x250" className={className} />;
+      case 'categoryContent':
+      case 'responsiveBanner':
+        return (
+          <>
+            <AdsterraUnit unit="banner728x90" className={className} />
+            <AdsterraUnit unit="banner320x50" className={className} />
+          </>
+        );
+      case 'desktopSidebar':
+        return <AdsterraUnit unit="banner160x600" className={className} />;
+    }
+  }
+
+  return <AdSenseSlot placement={placement} className={className} />;
+}
+
+function AdSenseSlot({
   placement,
   className = '',
 }: {
