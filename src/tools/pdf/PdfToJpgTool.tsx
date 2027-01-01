@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import JSZip from 'jszip';
 import {
   FileImage,
@@ -13,6 +13,7 @@ import { FileDropzone } from '../../components/FileDropzone';
 import { MAX_PDF_BYTES, downloadBlob, formatBytes, sanitizeBaseName } from '../../lib/fileUtils';
 import { pdfjsLib } from '../../lib/pdfjsSetup';
 import { consumeToolHandoff } from '../../lib/toolHandoff';
+import { triggerPdfConvertRedirect } from '../../lib/pdfConvertRedirect';
 import { useToast } from '../../lib/toast';
 
 interface RenderedPage {
@@ -71,6 +72,7 @@ export function PdfToJpgTool() {
 
   const [pages, setPages] = useState<RenderedPage[]>([]);
   const [rendering, setRendering] = useState(false);
+  const convertBusyRef = useRef(false);
   const [progress, setProgress] = useState<{ current: number; total: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -132,9 +134,7 @@ export function PdfToJpgTool() {
   };
 
   const handleConvert = async () => {
-    if (!file || !pdfData) return;
-    setError(null);
-    clearRendered();
+    if (convertBusyRef.current || rendering || !file || !pdfData) return;
 
     let targetPages: number[] = [];
     if (selectionMode === 'all') {
@@ -153,6 +153,11 @@ export function PdfToJpgTool() {
       }
       targetPages = parsed.pages;
     }
+
+    convertBusyRef.current = true;
+    triggerPdfConvertRedirect('pdf-to-jpg', (msg) => showToast(msg, 'info'));
+    setError(null);
+    clearRendered();
 
     setRendering(true);
     setProgress({ current: 0, total: targetPages.length });
@@ -204,6 +209,7 @@ export function PdfToJpgTool() {
     } catch (err) {
       setError(err instanceof Error ? err.message : 'PDF rendering failed.');
     } finally {
+      convertBusyRef.current = false;
       setRendering(false);
       setProgress(null);
     }

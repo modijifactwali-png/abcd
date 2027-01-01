@@ -28,6 +28,7 @@ import {
   loadImageElement,
 } from '../../lib/fileUtils';
 import { consumeToolHandoff } from '../../lib/toolHandoff';
+import { triggerPdfConvertRedirect } from '../../lib/pdfConvertRedirect';
 import { useToast } from '../../lib/toast';
 
 type PageSizeOption = 'a4' | 'letter' | 'fit';
@@ -134,6 +135,7 @@ export function ImageToPdfTool() {
   const [generatedPageCount, setGeneratedPageCount] = useState<number>(0);
   const [loadingFiles, setLoadingFiles] = useState(false);
   const [creating, setCreating] = useState(false);
+  const convertBusyRef = useRef(false);
   const [progress, setProgress] = useState<{ current: number; total: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -283,10 +285,14 @@ export function ImageToPdfTool() {
   };
 
   const handleCreatePdf = async () => {
+    if (convertBusyRef.current || creating) return;
     if (images.length === 0) {
       setError('Add at least one image before creating a PDF.');
       return;
     }
+
+    convertBusyRef.current = true;
+    triggerPdfConvertRedirect('image-to-pdf', (msg) => showToast(msg, 'info'));
 
     setError(null);
     setCreating(true);
@@ -356,6 +362,7 @@ export function ImageToPdfTool() {
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to generate PDF.');
     } finally {
+      convertBusyRef.current = false;
       setCreating(false);
       setProgress(null);
     }

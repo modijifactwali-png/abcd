@@ -16,6 +16,8 @@ import { FileDropzone } from '../../components/FileDropzone';
 import { pdfjsLib } from '../../lib/pdfjsSetup';
 import { buildPdfFromBlocks, htmlToDocBlocks, sanitizeWinAnsi, type DocBlock } from '../../lib/pdfDocBuilder';
 import { copyTextToClipboard, downloadBlob, formatBytes, MAX_PDF_BYTES, sanitizeBaseName } from '../../lib/fileUtils';
+import { triggerPdfConvertRedirect } from '../../lib/pdfConvertRedirect';
+import { useToast } from '../../lib/toast';
 
 /* =========================================================================
    7. PDF OCR (Real Tesseract.js OCR on Scanned PDFs)
@@ -29,11 +31,13 @@ const OCR_LANGUAGES = [
 ];
 
 export function PdfOcrTool() {
+  const { showToast } = useToast();
   const [file, setFile] = useState<File | null>(null);
   const [pageCount, setPageCount] = useState(0);
   const [lang, setLang] = useState('eng');
   const [maxPages, setMaxPages] = useState(5);
   const [processing, setProcessing] = useState(false);
+  const convertBusyRef = useRef(false);
   const [progressText, setProgressText] = useState('');
   const [progressPct, setProgressPct] = useState(0);
   const [extractedText, setExtractedText] = useState('');
@@ -59,7 +63,9 @@ export function PdfOcrTool() {
   };
 
   const runOcr = async () => {
-    if (!file) return;
+    if (convertBusyRef.current || processing || !file) return;
+    convertBusyRef.current = true;
+    triggerPdfConvertRedirect('pdf-ocr', (msg) => showToast(msg, 'info'));
     setProcessing(true);
     setError('');
     setExtractedText('');
@@ -102,6 +108,7 @@ export function PdfOcrTool() {
     } catch (e) {
       setError(e instanceof Error ? e.message : 'OCR processing failed.');
     } finally {
+      convertBusyRef.current = false;
       setProcessing(false);
     }
   };
@@ -268,11 +275,13 @@ function resolveRelativePath(baseDir: string, href: string): string {
 }
 
 export function EpubConverterTool() {
+  const { showToast } = useToast();
   const [file, setFile] = useState<File | null>(null);
   const [parsed, setParsed] = useState<ParsedEpub | null>(null);
   const [format, setFormat] = useState<'pdf' | 'txt' | 'html'>('pdf');
   const [loading, setLoading] = useState(false);
   const [exporting, setExporting] = useState(false);
+  const convertBusyRef = useRef(false);
   const [error, setError] = useState('');
 
   const handleFile = async (files: File[]) => {
@@ -364,7 +373,9 @@ export function EpubConverterTool() {
   };
 
   const handleExport = async () => {
-    if (!parsed || !file) return;
+    if (convertBusyRef.current || exporting || !parsed || !file) return;
+    convertBusyRef.current = true;
+    triggerPdfConvertRedirect('epub-converter', (msg) => showToast(msg, 'info'));
     setExporting(true);
     setError('');
     try {
@@ -426,6 +437,7 @@ ${parsed.chapters
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Export failed.');
     } finally {
+      convertBusyRef.current = false;
       setExporting(false);
     }
   };
@@ -555,6 +567,7 @@ interface PdfAnnotation {
 }
 
 export function PdfFormFillerTool() {
+  const { showToast } = useToast();
   const [file, setFile] = useState<File | null>(null);
   const [pdfBytes, setPdfBytes] = useState<Uint8Array | null>(null);
   const [pageCount, setPageCount] = useState(0);
@@ -566,6 +579,7 @@ export function PdfFormFillerTool() {
   const [annotations, setAnnotations] = useState<PdfAnnotation[]>([]);
   const [signatureDataUrl, setSignatureDataUrl] = useState('');
   const [exporting, setExporting] = useState(false);
+  const convertBusyRef = useRef(false);
   const [error, setError] = useState('');
 
   const pageCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -670,7 +684,9 @@ export function PdfFormFillerTool() {
   };
 
   const exportAnnotatedPdf = async () => {
-    if (!pdfBytes || !file) return;
+    if (convertBusyRef.current || exporting || !pdfBytes || !file) return;
+    convertBusyRef.current = true;
+    triggerPdfConvertRedirect('pdf-form-filler', (msg) => showToast(msg, 'info'));
     setExporting(true);
     setError('');
     try {
@@ -712,6 +728,7 @@ export function PdfFormFillerTool() {
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Unable to save annotated PDF.');
     } finally {
+      convertBusyRef.current = false;
       setExporting(false);
     }
   };

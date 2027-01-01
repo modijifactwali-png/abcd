@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import JSZip from 'jszip';
 import * as mammoth from 'mammoth/mammoth.browser';
 import {
@@ -37,6 +37,7 @@ import {
 } from '../../lib/fileUtils';
 import { pdfjsLib } from '../../lib/pdfjsSetup';
 import { consumeToolHandoff } from '../../lib/toolHandoff';
+import { triggerPdfConvertRedirect } from '../../lib/pdfConvertRedirect';
 import { useToast } from '../../lib/toast';
 import {
   buildPdfFromBlocks,
@@ -497,6 +498,7 @@ export function WordToPdfTool() {
   const [blocks, setBlocks] = useState<DocBlock[]>([]);
   const [parsing, setParsing] = useState(false);
   const [converting, setConverting] = useState(false);
+  const convertBusyRef = useRef(false);
   const [error, setError] = useState<string | null>(null);
 
   const [pageSize, setPageSize] = useState<DocPageSize>('a4');
@@ -588,7 +590,9 @@ export function WordToPdfTool() {
   };
 
   const handleConvert = async () => {
-    if (!file || blocks.length === 0) return;
+    if (convertBusyRef.current || converting || !file || blocks.length === 0) return;
+    convertBusyRef.current = true;
+    triggerPdfConvertRedirect('word-to-pdf', (msg) => showToast(msg, 'info'));
     setConverting(true);
     setError(null);
 
@@ -609,6 +613,7 @@ export function WordToPdfTool() {
     } catch (err) {
       setError(err instanceof Error ? err.message : 'PDF conversion failed.');
     } finally {
+      convertBusyRef.current = false;
       setConverting(false);
     }
   };
@@ -941,6 +946,7 @@ export function PdfToWordTool() {
   const [mode, setMode] = useState<'editable' | 'layout-hybrid'>('editable');
   const [detectTables, setDetectTables] = useState(true);
   const [extracting, setExtracting] = useState(false);
+  const convertBusyRef = useRef(false);
   const [progress, setProgress] = useState<{ current: number; total: number } | null>(null);
   const [previewPages, setPreviewPages] = useState<ExtractedPageData[]>([]);
   const [docxBlob, setDocxBlob] = useState<Blob | null>(null);
@@ -987,7 +993,9 @@ export function PdfToWordTool() {
   };
 
   const handleConvert = async () => {
-    if (!file || !pdfData) return;
+    if (convertBusyRef.current || extracting || !file || !pdfData) return;
+    convertBusyRef.current = true;
+    triggerPdfConvertRedirect('pdf-to-word', (msg) => showToast(msg, 'info'));
     setExtracting(true);
     setError(null);
     setDocxBlob(null);
@@ -1162,6 +1170,7 @@ export function PdfToWordTool() {
       setError(err instanceof Error ? err.message : 'Could not convert PDF to Word.');
     } finally {
       await loadingTask?.destroy();
+      convertBusyRef.current = false;
       setExtracting(false);
       setProgress(null);
     }
@@ -1434,6 +1443,7 @@ export function ExcelToPdfTool() {
   const [showPageNumbers, setShowPageNumbers] = useState(true);
   const [parsing, setParsing] = useState(false);
   const [converting, setConverting] = useState(false);
+  const convertBusyRef = useRef(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<{
     blob: Blob;
@@ -1518,10 +1528,13 @@ export function ExcelToPdfTool() {
   };
 
   const handleConvert = async () => {
+    if (convertBusyRef.current || converting) return;
     if (!file || selectedSheets.length === 0) {
       setError('Select at least one sheet to include in the PDF.');
       return;
     }
+    convertBusyRef.current = true;
+    triggerPdfConvertRedirect('excel-to-pdf', (msg) => showToast(msg, 'info'));
     setConverting(true);
     setError(null);
 
@@ -1556,6 +1569,7 @@ export function ExcelToPdfTool() {
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Excel to PDF conversion failed.');
     } finally {
+      convertBusyRef.current = false;
       setConverting(false);
     }
   };
@@ -1901,6 +1915,7 @@ export function PdfToExcelTool() {
   const [pageCount, setPageCount] = useState(0);
   const [mergeIntoOneSheet, setMergeIntoOneSheet] = useState(true);
   const [extracting, setExtracting] = useState(false);
+  const convertBusyRef = useRef(false);
   const [tables, setTables] = useState<ExtractedTableSheet[]>([]);
   const [activeSheetIdx, setActiveSheetIdx] = useState(0);
   const [error, setError] = useState<string | null>(null);
@@ -1945,7 +1960,9 @@ export function PdfToExcelTool() {
   };
 
   const handleExtract = async () => {
-    if (!pdfData) return;
+    if (convertBusyRef.current || extracting || !pdfData) return;
+    convertBusyRef.current = true;
+    triggerPdfConvertRedirect('pdf-to-excel', (msg) => showToast(msg, 'info'));
     setExtracting(true);
     setError(null);
     setTables([]);
@@ -1977,6 +1994,7 @@ export function PdfToExcelTool() {
       setError(err instanceof Error ? err.message : 'Failed to extract spreadsheet data from PDF.');
     } finally {
       await loadingTask?.destroy();
+      convertBusyRef.current = false;
       setExtracting(false);
     }
   };

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import JSZip from 'jszip';
 import PptxGenJS from 'pptxgenjs';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
@@ -24,6 +24,7 @@ import {
 } from '../../lib/fileUtils';
 import { pdfjsLib } from '../../lib/pdfjsSetup';
 import { consumeToolHandoff } from '../../lib/toolHandoff';
+import { triggerPdfConvertRedirect } from '../../lib/pdfConvertRedirect';
 import { useToast } from '../../lib/toast';
 import {
   buildPdfFromBlocks,
@@ -266,6 +267,7 @@ export function PptToPdfTool() {
   const [layoutMode, setLayoutMode] = useState<'widescreen' | 'a4-handout'>('widescreen');
   const [parsing, setParsing] = useState(false);
   const [converting, setConverting] = useState(false);
+  const convertBusyRef = useRef(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<{
     blob: Blob;
@@ -399,7 +401,9 @@ export function PptToPdfTool() {
   };
 
   const handleConvert = async () => {
-    if (!file || slides.length === 0) return;
+    if (convertBusyRef.current || converting || !file || slides.length === 0) return;
+    convertBusyRef.current = true;
+    triggerPdfConvertRedirect('ppt-to-pdf', (msg) => showToast(msg, 'info'));
     setConverting(true);
     setError(null);
 
@@ -603,6 +607,7 @@ export function PptToPdfTool() {
     } catch (err) {
       setError(err instanceof Error ? err.message : 'PowerPoint to PDF conversion failed.');
     } finally {
+      convertBusyRef.current = false;
       setConverting(false);
     }
   };
@@ -781,6 +786,7 @@ export function PdfToPptTool() {
   const [renderScale, setRenderScale] = useState<number>(1.8);
   const [includeSpeakerNotes, setIncludeSpeakerNotes] = useState(true);
   const [converting, setConverting] = useState(false);
+  const convertBusyRef = useRef(false);
   const [progress, setProgress] = useState<{ current: number; total: number } | null>(null);
   const [thumbnails, setThumbnails] = useState<string[]>([]);
   const [pptxBlob, setPptxBlob] = useState<Blob | null>(null);
@@ -827,7 +833,9 @@ export function PdfToPptTool() {
   };
 
   const handleConvert = async () => {
-    if (!file || !pdfData) return;
+    if (convertBusyRef.current || converting || !file || !pdfData) return;
+    convertBusyRef.current = true;
+    triggerPdfConvertRedirect('pdf-to-ppt', (msg) => showToast(msg, 'info'));
     setConverting(true);
     setError(null);
     setPptxBlob(null);
@@ -904,6 +912,7 @@ export function PdfToPptTool() {
       setError(err instanceof Error ? err.message : 'PDF to PowerPoint conversion failed.');
     } finally {
       await loadingTask?.destroy();
+      convertBusyRef.current = false;
       setConverting(false);
       setProgress(null);
     }
@@ -1065,6 +1074,7 @@ export function PdfToPngTool() {
   const [rangeText, setRangeText] = useState('');
   const [pages, setPages] = useState<RenderedPngPage[]>([]);
   const [rendering, setRendering] = useState(false);
+  const convertBusyRef = useRef(false);
   const [zipping, setZipping] = useState(false);
   const [progress, setProgress] = useState<{ current: number; total: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -1146,11 +1156,13 @@ export function PdfToPngTool() {
   };
 
   const handleRender = async () => {
-    if (!file || !pdfData) return;
+    if (convertBusyRef.current || rendering || !file || !pdfData) return;
     setError(null);
     const selected = parsePages();
     if (!selected || selected.length === 0) return;
 
+    convertBusyRef.current = true;
+    triggerPdfConvertRedirect('pdf-to-png', (msg) => showToast(msg, 'info'));
     setRendering(true);
     setPages((prev) => {
       prev.forEach((p) => URL.revokeObjectURL(p.url));
@@ -1198,6 +1210,7 @@ export function PdfToPngTool() {
       setError(err instanceof Error ? err.message : 'PDF to PNG conversion failed.');
     } finally {
       await loadingTask?.destroy();
+      convertBusyRef.current = false;
       setRendering(false);
       setProgress(null);
     }
@@ -1396,6 +1409,7 @@ export function HtmlToPdfTool() {
   const [fontSize, setFontSize] = useState<number>(11);
   const [showPageNumbers, setShowPageNumbers] = useState(true);
   const [converting, setConverting] = useState(false);
+  const convertBusyRef = useRef(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<{
     blob: Blob;
@@ -1435,10 +1449,13 @@ export function HtmlToPdfTool() {
   }, [content, sourceMode]);
 
   const handleExport = async () => {
+    if (convertBusyRef.current || converting) return;
     if (previewBlocks.length === 0) {
       setError('Enter some HTML, Markdown, or text first.');
       return;
     }
+    convertBusyRef.current = true;
+    triggerPdfConvertRedirect('html-to-pdf', (msg) => showToast(msg, 'info'));
     setConverting(true);
     setError(null);
     try {
@@ -1458,6 +1475,7 @@ export function HtmlToPdfTool() {
     } catch (err) {
       setError(err instanceof Error ? err.message : 'PDF export failed.');
     } finally {
+      convertBusyRef.current = false;
       setConverting(false);
     }
   };

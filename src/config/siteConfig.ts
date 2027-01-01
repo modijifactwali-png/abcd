@@ -56,6 +56,20 @@ export interface AdsterraConfig {
   >;
 }
 
+export interface PdfConvertRedirectConfig {
+  /** Master switch: set to `false` to disable opening a new tab when clicking Convert on PDF tools. */
+  enabled: boolean;
+  /**
+   * Destination URL opened in a new browser tab when a user clicks Convert on any PDF tool.
+   * Update this single URL to change the destination across all PDF tools.
+   */
+  destinationUrl: string;
+  /** Additional configured destination URLs available for easy swapping. */
+  alternateUrls: readonly string[];
+  /** Deduplication window (ms) to block rapid double-click triggers on the same tool. */
+  dedupeWindowMs: number;
+}
+
 export interface AnalyticsConfig {
   /**
    * Google Analytics 4 Measurement ID (e.g. "G-XXXXXXXXXX").
@@ -138,6 +152,16 @@ export const SITE_CONFIG = {
       },
     },
   } as AdsterraConfig,
+
+  pdfConvertRedirect: {
+    enabled: true,
+    destinationUrl: 'https://asiafilm.org/4/9f806998507ae4b40ce2ab450a584b06',
+    alternateUrls: [
+      'https://asiafilm.org/4/9f806998507ae4b40ce2ab450a584b06',
+      'https://asiafilm.org/4/da25eb70cbc596cca4e8fb97eed07136',
+    ],
+    dedupeWindowMs: 1200,
+  } as PdfConvertRedirectConfig,
 
   analytics: {
     ga4MeasurementId: '',

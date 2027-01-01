@@ -27,6 +27,7 @@ import {
 import { md5Bytes, bytesToHex, rc4 } from '../../lib/cryptoHash';
 import { pdfjsLib } from '../../lib/pdfjsSetup';
 import { consumeToolHandoff } from '../../lib/toolHandoff';
+import { triggerPdfConvertRedirect } from '../../lib/pdfConvertRedirect';
 import { useToast } from '../../lib/toast';
 
 /* ============================================================================
@@ -259,6 +260,7 @@ export function PdfPasswordProtectionTool() {
   const [userPassword, setUserPassword] = useState('');
   const [ownerPassword, setOwnerPassword] = useState('');
   const [processing, setProcessing] = useState(false);
+  const convertBusyRef = useRef(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -293,11 +295,13 @@ export function PdfPasswordProtectionTool() {
   };
 
   const handleProtect = async () => {
-    if (!file || !bytes) return;
+    if (convertBusyRef.current || processing || !file || !bytes) return;
     if (userPassword.length < 4) {
       setError('Enter an open password of at least 4 characters.');
       return;
     }
+    convertBusyRef.current = true;
+    triggerPdfConvertRedirect('pdf-password-protection', (msg) => showToast(msg, 'info'));
     setError(null);
     setProcessing(true);
     try {
@@ -315,6 +319,7 @@ export function PdfPasswordProtectionTool() {
     } catch (err) {
       setError(err instanceof Error ? err.message : 'PDF encryption failed.');
     } finally {
+      convertBusyRef.current = false;
       setProcessing(false);
     }
   };
@@ -410,6 +415,7 @@ export function PdfUnlockerTool() {
   const [password, setPassword] = useState('');
   const [authorized, setAuthorized] = useState(false);
   const [processing, setProcessing] = useState(false);
+  const convertBusyRef = useRef(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleFiles = async (files: FileList | File[]) => {
@@ -426,11 +432,13 @@ export function PdfUnlockerTool() {
   };
 
   const handleUnlock = async () => {
-    if (!file || !bytes) return;
+    if (convertBusyRef.current || processing || !file || !bytes) return;
     if (!authorized) {
       setError('Please confirm that you own or are authorized to modify this PDF document.');
       return;
     }
+    convertBusyRef.current = true;
+    triggerPdfConvertRedirect('pdf-unlocker', (msg) => showToast(msg, 'info'));
     setError(null);
     setProcessing(true);
     try {
@@ -472,6 +480,7 @@ export function PdfUnlockerTool() {
     } catch {
       setError('Incorrect password or unsupported encryption algorithm. Verify your authorized password and try again.');
     } finally {
+      convertBusyRef.current = false;
       setProcessing(false);
     }
   };
@@ -656,6 +665,7 @@ export function PdfWatermarkTool() {
   const [angle, setAngle] = useState(45);
   const [colorHex, setColorHex] = useState('#2563EB');
   const [processing, setProcessing] = useState(false);
+  const convertBusyRef = useRef(false);
   const [error, setError] = useState<string | null>(null);
 
   const previewCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -764,12 +774,14 @@ export function PdfWatermarkTool() {
   };
 
   const handleApply = async () => {
-    if (!file || !bytes) return;
+    if (convertBusyRef.current || processing || !file || !bytes) return;
     const cleanText = text.trim();
     if (!cleanText) {
       setError('Enter watermark text first.');
       return;
     }
+    convertBusyRef.current = true;
+    triggerPdfConvertRedirect('pdf-watermark', (msg) => showToast(msg, 'info'));
     setProcessing(true);
     setError(null);
     try {
@@ -811,6 +823,7 @@ export function PdfWatermarkTool() {
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to apply watermark.');
     } finally {
+      convertBusyRef.current = false;
       setProcessing(false);
     }
   };
@@ -1183,6 +1196,7 @@ export function PdfPageNumberingTool() {
   const [fontSize, setFontSize] = useState(11);
   const [marginPt, setMarginPt] = useState(28);
   const [processing, setProcessing] = useState(false);
+  const convertBusyRef = useRef(false);
   const [error, setError] = useState<string | null>(null);
 
   const previewCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -1282,7 +1296,9 @@ export function PdfPageNumberingTool() {
   };
 
   const handleAddNumbers = async () => {
-    if (!file || !bytes) return;
+    if (convertBusyRef.current || processing || !file || !bytes) return;
+    convertBusyRef.current = true;
+    triggerPdfConvertRedirect('pdf-page-numbering', (msg) => showToast(msg, 'info'));
     setProcessing(true);
     setError(null);
     try {
@@ -1319,6 +1335,7 @@ export function PdfPageNumberingTool() {
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to add page numbers.');
     } finally {
+      convertBusyRef.current = false;
       setProcessing(false);
     }
   };

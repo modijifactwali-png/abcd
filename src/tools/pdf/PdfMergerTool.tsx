@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { PDFDocument } from 'pdf-lib';
 import {
   ArrowUp,
@@ -14,6 +14,7 @@ import {
 import { FileDropzone } from '../../components/FileDropzone';
 import { NextStepChain } from '../../components/NextStepChain';
 import { MAX_PDF_BYTES, downloadBlob, formatBytes } from '../../lib/fileUtils';
+import { triggerPdfConvertRedirect } from '../../lib/pdfConvertRedirect';
 import { useToast } from '../../lib/toast';
 
 interface QueuedPdf {
@@ -32,6 +33,7 @@ export function PdfMergerTool() {
   const [mergedPages, setMergedPages] = useState<number>(0);
   const [loadingFiles, setLoadingFiles] = useState(false);
   const [merging, setMerging] = useState(false);
+  const mergeBusyRef = useRef(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleFiles = async (fileList: FileList | File[]) => {
@@ -104,6 +106,7 @@ export function PdfMergerTool() {
   };
 
   const handleMerge = async () => {
+    if (mergeBusyRef.current || merging) return;
     if (items.length < 2) {
       setError('Please add at least two PDF files to merge.');
       return;
@@ -112,6 +115,8 @@ export function PdfMergerTool() {
       setError(`Combined page count (${totalPagesQueued}) exceeds the 999-page browser limit. Remove a file to stay within 999 pages.`);
       return;
     }
+    mergeBusyRef.current = true;
+    triggerPdfConvertRedirect('pdf-merger', (msg) => showToast(msg, 'info'));
     setError(null);
     setMerging(true);
 
@@ -141,6 +146,7 @@ export function PdfMergerTool() {
           : 'Merging failed. Ensure none of the PDFs are encrypted or damaged.'
       );
     } finally {
+      mergeBusyRef.current = false;
       setMerging(false);
     }
   };

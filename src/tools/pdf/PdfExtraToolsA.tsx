@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { PDFDocument, degrees } from 'pdf-lib';
 import {
   Download,
@@ -19,6 +19,7 @@ import { NextStepChain } from '../../components/NextStepChain';
 import { MAX_PDF_BYTES, downloadBlob, formatBytes, sanitizeBaseName } from '../../lib/fileUtils';
 import { pdfjsLib } from '../../lib/pdfjsSetup';
 import { consumeToolHandoff } from '../../lib/toolHandoff';
+import { triggerPdfConvertRedirect } from '../../lib/pdfConvertRedirect';
 import { useToast } from '../../lib/toast';
 
 /* ============================================================================
@@ -39,6 +40,7 @@ export function PdfCompressorTool({ initialLevel, targetKbHint }: PdfCompressorT
   const [pageCount, setPageCount] = useState(0);
   const [level, setLevel] = useState<CompressLevel>(initialLevel ?? 'balanced');
   const [processing, setProcessing] = useState(false);
+  const convertBusyRef = useRef(false);
   const [progress, setProgress] = useState(0);
   const [currentPage, setCurrentPage] = useState(0);
   const [resultBlob, setResultBlob] = useState<Blob | null>(null);
@@ -84,7 +86,14 @@ export function PdfCompressorTool({ initialLevel, targetKbHint }: PdfCompressorT
   };
 
   const handleCompress = async () => {
-    if (!file || !bytes) return;
+    if (convertBusyRef.current || processing || !file || !bytes) return;
+    if (level !== 'light' && pageCount > 999) {
+      setError('Raster compression supports up to 999 pages per batch. Use Light (Lossless) for longer PDFs.');
+      return;
+    }
+
+    convertBusyRef.current = true;
+    triggerPdfConvertRedirect('pdf-compressor', (msg) => showToast(msg, 'info'));
     setError(null);
     setProcessing(true);
     setProgress(4);
@@ -100,11 +109,6 @@ export function PdfCompressorTool({ initialLevel, targetKbHint }: PdfCompressorT
         setResultBlob(blob);
         showToast(`Optimized PDF (${formatBytes(file.size)} → ${formatBytes(blob.size)})`);
       } else {
-        if (pageCount > 999) {
-          setError('Raster compression supports up to 999 pages per batch. Use Light (Lossless) for longer PDFs.');
-          setProcessing(false);
-          return;
-        }
         const scale = level === 'balanced' ? 1.25 : 0.95;
         const quality = level === 'balanced' ? 0.65 : 0.42;
         const loadingTask = pdfjsLib.getDocument({ data: bytes.slice() });
@@ -168,6 +172,7 @@ export function PdfCompressorTool({ initialLevel, targetKbHint }: PdfCompressorT
     } catch (err) {
       setError(err instanceof Error ? err.message : 'PDF compression failed.');
     } finally {
+      convertBusyRef.current = false;
       setProcessing(false);
     }
   };
@@ -489,6 +494,7 @@ export function PdfPageExtractorTool() {
   const [pageCount, setPageCount] = useState(0);
   const [selected, setSelected] = useState<Set<number>>(new Set());
   const [extracting, setExtracting] = useState(false);
+  const convertBusyRef = useRef(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleFiles = async (files: FileList | File[]) => {
@@ -532,10 +538,13 @@ export function PdfPageExtractorTool() {
   };
 
   const handleExtract = async () => {
+    if (convertBusyRef.current || extracting) return;
     if (!file || !bytes || selected.size === 0) {
       setError('Select at least one page to extract.');
       return;
     }
+    convertBusyRef.current = true;
+    triggerPdfConvertRedirect('pdf-page-extractor', (msg) => showToast(msg, 'info'));
     setExtracting(true);
     setError(null);
     try {
@@ -554,6 +563,7 @@ export function PdfPageExtractorTool() {
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Extraction failed.');
     } finally {
+      convertBusyRef.current = false;
       setExtracting(false);
     }
   };
@@ -650,6 +660,7 @@ export function PdfPageRotatorTool() {
   const [thumbs, setThumbs] = useState<Record<number, string>>({});
   const [renderingThumbs, setRenderingThumbs] = useState(false);
   const [saving, setSaving] = useState(false);
+  const convertBusyRef = useRef(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -746,7 +757,9 @@ export function PdfPageRotatorTool() {
   };
 
   const handleSave = async () => {
-    if (!file || !bytes) return;
+    if (convertBusyRef.current || saving || !file || !bytes) return;
+    convertBusyRef.current = true;
+    triggerPdfConvertRedirect('pdf-page-rotator', (msg) => showToast(msg, 'info'));
     setSaving(true);
     try {
       const doc = await PDFDocument.load(bytes);
@@ -766,6 +779,7 @@ export function PdfPageRotatorTool() {
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to save rotated PDF.');
     } finally {
+      convertBusyRef.current = false;
       setSaving(false);
     }
   };
@@ -908,6 +922,7 @@ export function PdfPageReorderTool() {
   const [bytes, setBytes] = useState<ArrayBuffer | null>(null);
   const [order, setOrder] = useState<number[]>([]); // 1-based original page numbers
   const [saving, setSaving] = useState(false);
+  const convertBusyRef = useRef(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleFiles = async (files: FileList | File[]) => {
@@ -949,7 +964,9 @@ export function PdfPageReorderTool() {
   };
 
   const handleSave = async () => {
-    if (!file || !bytes || order.length === 0) return;
+    if (convertBusyRef.current || saving || !file || !bytes || order.length === 0) return;
+    convertBusyRef.current = true;
+    triggerPdfConvertRedirect('pdf-page-reorder', (msg) => showToast(msg, 'info'));
     setSaving(true);
     setError(null);
     try {
@@ -968,6 +985,7 @@ export function PdfPageReorderTool() {
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not save reordered PDF.');
     } finally {
+      convertBusyRef.current = false;
       setSaving(false);
     }
   };
@@ -1092,6 +1110,8 @@ export function PdfMetadataViewerTool() {
     created: '—',
     modified: '—',
   });
+  const [saving, setSaving] = useState(false);
+  const convertBusyRef = useRef(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleFiles = async (files: FileList | File[]) => {
@@ -1129,25 +1149,36 @@ export function PdfMetadataViewerTool() {
   };
 
   const handleSaveMetadata = async () => {
-    if (!file || !bytes) return;
-    const doc = await PDFDocument.load(bytes);
-    doc.setTitle(title);
-    doc.setAuthor(author);
-    doc.setSubject(subject);
-    doc.setKeywords(
-      keywords
-        .split(',')
-        .map((k) => k.trim())
-        .filter(Boolean)
-    );
-    doc.setCreator(creator);
-    doc.setProducer(producer);
-    doc.setModificationDate(new Date());
-    const outBytes = await doc.save();
-    const blob = new Blob([outBytes.buffer as ArrayBuffer], { type: 'application/pdf' });
-    const outName = `${sanitizeBaseName(file.name)}-metadata.pdf`;
-    downloadBlob(blob, outName);
-    showToast(`Saved updated PDF (${outName})`);
+    if (convertBusyRef.current || saving || !file || !bytes) return;
+    convertBusyRef.current = true;
+    triggerPdfConvertRedirect('pdf-metadata', (msg) => showToast(msg, 'info'));
+    setSaving(true);
+    setError(null);
+    try {
+      const doc = await PDFDocument.load(bytes);
+      doc.setTitle(title);
+      doc.setAuthor(author);
+      doc.setSubject(subject);
+      doc.setKeywords(
+        keywords
+          .split(',')
+          .map((k) => k.trim())
+          .filter(Boolean)
+      );
+      doc.setCreator(creator);
+      doc.setProducer(producer);
+      doc.setModificationDate(new Date());
+      const outBytes = await doc.save();
+      const blob = new Blob([outBytes.buffer as ArrayBuffer], { type: 'application/pdf' });
+      const outName = `${sanitizeBaseName(file.name)}-metadata.pdf`;
+      downloadBlob(blob, outName);
+      showToast(`Saved updated PDF (${outName})`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not update PDF metadata.');
+    } finally {
+      convertBusyRef.current = false;
+      setSaving(false);
+    }
   };
 
   return (
@@ -1240,7 +1271,12 @@ export function PdfMetadataViewerTool() {
                 Change PDF
               </button>
             </div>
-            <button type="button" onClick={handleSaveMetadata} className="btn-primary px-5 py-2.5">
+            <button
+              type="button"
+              disabled={saving}
+              onClick={handleSaveMetadata}
+              className="btn-primary px-5 py-2.5 disabled:opacity-50"
+            >
               <Save className="h-4 w-4" aria-hidden="true" />
               Save &amp; Download PDF
             </button>

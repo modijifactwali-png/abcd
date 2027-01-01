@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { PDFDocument } from 'pdf-lib';
 import JSZip from 'jszip';
 import {
@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { FileDropzone } from '../../components/FileDropzone';
 import { MAX_PDF_BYTES, downloadBlob, formatBytes, sanitizeBaseName } from '../../lib/fileUtils';
+import { triggerPdfConvertRedirect } from '../../lib/pdfConvertRedirect';
 import { useToast } from '../../lib/toast';
 
 type SplitMode = 'extract-combined' | 'split-ranges' | 'split-all';
@@ -82,6 +83,7 @@ export function PdfSplitterTool() {
   const [rangeText, setRangeText] = useState<string>('1-2');
   const [outputs, setOutputs] = useState<SplitOutput[]>([]);
   const [processing, setProcessing] = useState(false);
+  const splitBusyRef = useRef(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleFiles = async (files: FileList | File[]) => {
@@ -115,7 +117,28 @@ export function PdfSplitterTool() {
   };
 
   const handleSplit = async () => {
-    if (!file || !bytes) return;
+    if (splitBusyRef.current || processing || !file || !bytes) return;
+
+    let parsedRanges: ParsedRange[] | undefined;
+    if (mode === 'split-all') {
+      if (pageCount > 999) {
+        setError(
+          'Splitting every page individually is limited to 999 pages per batch. Use custom ranges for larger documents.'
+        );
+        return;
+      }
+    } else {
+      const parsed = parsePageRanges(rangeText, pageCount);
+      if (parsed.error || !parsed.ranges) {
+        setError(parsed.error ?? 'Invalid page range.');
+        return;
+      }
+      parsedRanges = parsed.ranges;
+    }
+
+    splitBusyRef.current = true;
+    triggerPdfConvertRedirect('pdf-splitter', (msg) => showToast(msg, 'info'));
+
     setError(null);
     setOutputs([]);
     setProcessing(true);
@@ -126,13 +149,6 @@ export function PdfSplitterTool() {
       const created: SplitOutput[] = [];
 
       if (mode === 'split-all') {
-        if (pageCount > 999) {
-          setError(
-            'Splitting every page individually is limited to 999 pages per batch. Use custom ranges for larger documents.'
-          );
-          setProcessing(false);
-          return;
-        }
         for (let i = 0; i < pageCount; i++) {
           const outDoc = await PDFDocument.create();
           const [copied] = await outDoc.copyPages(srcDoc, [i]);
@@ -145,16 +161,9 @@ export function PdfSplitterTool() {
             blob: new Blob([outBytes.buffer as ArrayBuffer], { type: 'application/pdf' }),
           });
         }
-      } else {
-        const parsed = parsePageRanges(rangeText, pageCount);
-        if (parsed.error || !parsed.ranges) {
-          setError(parsed.error ?? 'Invalid page range.');
-          setProcessing(false);
-          return;
-        }
-
+      } else if (parsedRanges) {
         if (mode === 'extract-combined') {
-          const allIndices = parsed.ranges.flatMap((r) => r.indices);
+          const allIndices = parsedRanges.flatMap((r) => r.indices);
           const outDoc = await PDFDocument.create();
           const copied = await outDoc.copyPages(srcDoc, allIndices);
           copied.forEach((p) => outDoc.addPage(p));
@@ -166,8 +175,8 @@ export function PdfSplitterTool() {
             blob: new Blob([outBytes.buffer as ArrayBuffer], { type: 'application/pdf' }),
           });
         } else {
-          for (let idx = 0; idx < parsed.ranges.length; idx++) {
-            const range = parsed.ranges[idx];
+          for (let idx = 0; idx < parsedRanges.length; idx++) {
+            const range = parsedRanges[idx];
             const outDoc = await PDFDocument.create();
             const copied = await outDoc.copyPages(srcDoc, range.indices);
             copied.forEach((p) => outDoc.addPage(p));
@@ -187,6 +196,7 @@ export function PdfSplitterTool() {
     } catch (err) {
       setError(err instanceof Error ? err.message : 'PDF splitting failed.');
     } finally {
+      splitBusyRef.current = false;
       setProcessing(false);
     }
   };
