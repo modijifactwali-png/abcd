@@ -19,7 +19,6 @@ import { NextStepChain } from '../../components/NextStepChain';
 import { MAX_PDF_BYTES, downloadBlob, formatBytes, sanitizeBaseName } from '../../lib/fileUtils';
 import { pdfjsLib } from '../../lib/pdfjsSetup';
 import { consumeToolHandoff } from '../../lib/toolHandoff';
-import { triggerPdfConvertRedirect } from '../../lib/pdfConvertRedirect';
 import { useToast } from '../../lib/toast';
 
 /* ============================================================================
@@ -93,7 +92,6 @@ export function PdfCompressorTool({ initialLevel, targetKbHint }: PdfCompressorT
     }
 
     convertBusyRef.current = true;
-    triggerPdfConvertRedirect('pdf-compressor', (msg) => showToast(msg, 'info'));
     setError(null);
     setProcessing(true);
     setProgress(4);
@@ -544,7 +542,6 @@ export function PdfPageExtractorTool() {
       return;
     }
     convertBusyRef.current = true;
-    triggerPdfConvertRedirect('pdf-page-extractor', (msg) => showToast(msg, 'info'));
     setExtracting(true);
     setError(null);
     try {
@@ -759,7 +756,6 @@ export function PdfPageRotatorTool() {
   const handleSave = async () => {
     if (convertBusyRef.current || saving || !file || !bytes) return;
     convertBusyRef.current = true;
-    triggerPdfConvertRedirect('pdf-page-rotator', (msg) => showToast(msg, 'info'));
     setSaving(true);
     try {
       const doc = await PDFDocument.load(bytes);
@@ -966,7 +962,6 @@ export function PdfPageReorderTool() {
   const handleSave = async () => {
     if (convertBusyRef.current || saving || !file || !bytes || order.length === 0) return;
     convertBusyRef.current = true;
-    triggerPdfConvertRedirect('pdf-page-reorder', (msg) => showToast(msg, 'info'));
     setSaving(true);
     setError(null);
     try {
@@ -1151,7 +1146,6 @@ export function PdfMetadataViewerTool() {
   const handleSaveMetadata = async () => {
     if (convertBusyRef.current || saving || !file || !bytes) return;
     convertBusyRef.current = true;
-    triggerPdfConvertRedirect('pdf-metadata', (msg) => showToast(msg, 'info'));
     setSaving(true);
     setError(null);
     try {

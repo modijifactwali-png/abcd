@@ -28,7 +28,6 @@ import {
   loadImageElement,
 } from '../../lib/fileUtils';
 import { consumeToolHandoff } from '../../lib/toolHandoff';
-import { triggerPdfConvertRedirect } from '../../lib/pdfConvertRedirect';
 import { useToast } from '../../lib/toast';
 
 type PageSizeOption = 'a4' | 'letter' | 'fit';
@@ -292,7 +291,6 @@ export function ImageToPdfTool() {
     }
 
     convertBusyRef.current = true;
-    triggerPdfConvertRedirect('image-to-pdf', (msg) => showToast(msg, 'info'));
 
     setError(null);
     setCreating(true);

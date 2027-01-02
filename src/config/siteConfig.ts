@@ -15,13 +15,6 @@ export type AdPlacementKey =
   | 'responsiveBanner'
   | 'desktopSidebar';
 
-export type AdsterraUnitKey =
-  | 'native'
-  | 'banner300x250'
-  | 'banner728x90'
-  | 'banner320x50'
-  | 'banner160x600';
-
 export interface AdSenseConfig {
   /** Master switch. Must remain `false` until Google AdSense approves the site. */
   enabled: boolean;
@@ -35,39 +28,6 @@ export interface AdSenseConfig {
    * Slots with empty strings will never render.
    */
   slots: Record<AdPlacementKey, string>;
-}
-
-export interface AdsterraConfig {
-  enabled: boolean;
-  native: {
-    containerId: string;
-    scriptSrc: string;
-  };
-  banners: Record<
-    Exclude<AdsterraUnitKey, 'native'>,
-    {
-      key: string;
-      format: 'iframe';
-      height: number;
-      width: number;
-      params: Record<string, never>;
-      scriptSrc: string;
-    }
-  >;
-}
-
-export interface PdfConvertRedirectConfig {
-  /** Master switch: set to `false` to disable opening a new tab when clicking Convert on PDF tools. */
-  enabled: boolean;
-  /**
-   * Destination URL opened in a new browser tab when a user clicks Convert on any PDF tool.
-   * Update this single URL to change the destination across all PDF tools.
-   */
-  destinationUrl: string;
-  /** Additional configured destination URLs available for easy swapping. */
-  alternateUrls: readonly string[];
-  /** Deduplication window (ms) to block rapid double-click triggers on the same tool. */
-  dedupeWindowMs: number;
 }
 
 export interface AnalyticsConfig {
@@ -100,7 +60,7 @@ export const SITE_CONFIG = {
 
   ads: {
     enabled: false,
-    publisherId: 'ca-pub-4028495881961242',
+    publisherId: 'ca-pub-2408700629713528',
     slots: {
       homepageContent: '',
       categoryContent: '',
@@ -110,58 +70,6 @@ export const SITE_CONFIG = {
       desktopSidebar: '',
     },
   } as AdSenseConfig,
-
-  adsterra: {
-    enabled: true,
-    native: {
-      containerId: 'container-a5f5c3692b8aae07232c6617e0187528',
-      scriptSrc: 'https://bauval.org/21/a5f5c3692b8aae07232c6617e0187528',
-    },
-    banners: {
-      banner300x250: {
-        key: '68d608dfd8facf4709b610a74b655e30',
-        format: 'iframe',
-        height: 250,
-        width: 300,
-        params: {},
-        scriptSrc: 'https://bauval.org/22/68d608dfd8facf4709b610a74b655e30',
-      },
-      banner728x90: {
-        key: '92c9d1f283bf9ac059bcb8ac104a19fe',
-        format: 'iframe',
-        height: 90,
-        width: 728,
-        params: {},
-        scriptSrc: 'https://bauval.org/22/92c9d1f283bf9ac059bcb8ac104a19fe',
-      },
-      banner320x50: {
-        key: '84ed40b814a4a758747e62d3227606ca',
-        format: 'iframe',
-        height: 50,
-        width: 320,
-        params: {},
-        scriptSrc: 'https://bauval.org/22/84ed40b814a4a758747e62d3227606ca',
-      },
-      banner160x600: {
-        key: '925f0cefc998c0181882d076d0448560',
-        format: 'iframe',
-        height: 600,
-        width: 160,
-        params: {},
-        scriptSrc: 'https://bauval.org/22/925f0cefc998c0181882d076d0448560',
-      },
-    },
-  } as AdsterraConfig,
-
-  pdfConvertRedirect: {
-    enabled: true,
-    destinationUrl: 'https://asiafilm.org/4/9f806998507ae4b40ce2ab450a584b06',
-    alternateUrls: [
-      'https://asiafilm.org/4/9f806998507ae4b40ce2ab450a584b06',
-      'https://asiafilm.org/4/da25eb70cbc596cca4e8fb97eed07136',
-    ],
-    dedupeWindowMs: 1200,
-  } as PdfConvertRedirectConfig,
 
   analytics: {
     ga4MeasurementId: '',

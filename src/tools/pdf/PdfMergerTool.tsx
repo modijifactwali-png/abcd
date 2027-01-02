@@ -14,7 +14,6 @@ import {
 import { FileDropzone } from '../../components/FileDropzone';
 import { NextStepChain } from '../../components/NextStepChain';
 import { MAX_PDF_BYTES, downloadBlob, formatBytes } from '../../lib/fileUtils';
-import { triggerPdfConvertRedirect } from '../../lib/pdfConvertRedirect';
 import { useToast } from '../../lib/toast';
 
 interface QueuedPdf {
@@ -116,7 +115,6 @@ export function PdfMergerTool() {
       return;
     }
     mergeBusyRef.current = true;
-    triggerPdfConvertRedirect('pdf-merger', (msg) => showToast(msg, 'info'));
     setError(null);
     setMerging(true);
 

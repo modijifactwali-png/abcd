@@ -24,7 +24,6 @@ import {
 } from '../../lib/fileUtils';
 import { pdfjsLib } from '../../lib/pdfjsSetup';
 import { consumeToolHandoff } from '../../lib/toolHandoff';
-import { triggerPdfConvertRedirect } from '../../lib/pdfConvertRedirect';
 import { useToast } from '../../lib/toast';
 import {
   buildPdfFromBlocks,
@@ -403,7 +402,6 @@ export function PptToPdfTool() {
   const handleConvert = async () => {
     if (convertBusyRef.current || converting || !file || slides.length === 0) return;
     convertBusyRef.current = true;
-    triggerPdfConvertRedirect('ppt-to-pdf', (msg) => showToast(msg, 'info'));
     setConverting(true);
     setError(null);
 
@@ -835,7 +833,6 @@ export function PdfToPptTool() {
   const handleConvert = async () => {
     if (convertBusyRef.current || converting || !file || !pdfData) return;
     convertBusyRef.current = true;
-    triggerPdfConvertRedirect('pdf-to-ppt', (msg) => showToast(msg, 'info'));
     setConverting(true);
     setError(null);
     setPptxBlob(null);
@@ -1162,7 +1159,6 @@ export function PdfToPngTool() {
     if (!selected || selected.length === 0) return;
 
     convertBusyRef.current = true;
-    triggerPdfConvertRedirect('pdf-to-png', (msg) => showToast(msg, 'info'));
     setRendering(true);
     setPages((prev) => {
       prev.forEach((p) => URL.revokeObjectURL(p.url));
@@ -1455,7 +1451,6 @@ export function HtmlToPdfTool() {
       return;
     }
     convertBusyRef.current = true;
-    triggerPdfConvertRedirect('html-to-pdf', (msg) => showToast(msg, 'info'));
     setConverting(true);
     setError(null);
     try {

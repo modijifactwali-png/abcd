@@ -12,7 +12,6 @@ import {
 } from 'lucide-react';
 import { FileDropzone } from '../../components/FileDropzone';
 import { MAX_PDF_BYTES, downloadBlob, formatBytes, sanitizeBaseName } from '../../lib/fileUtils';
-import { triggerPdfConvertRedirect } from '../../lib/pdfConvertRedirect';
 import { useToast } from '../../lib/toast';
 
 type SplitMode = 'extract-combined' | 'split-ranges' | 'split-all';
@@ -137,7 +136,6 @@ export function PdfSplitterTool() {
     }
 
     splitBusyRef.current = true;
-    triggerPdfConvertRedirect('pdf-splitter', (msg) => showToast(msg, 'info'));
 
     setError(null);
     setOutputs([]);

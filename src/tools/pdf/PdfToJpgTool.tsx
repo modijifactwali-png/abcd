@@ -13,7 +13,6 @@ import { FileDropzone } from '../../components/FileDropzone';
 import { MAX_PDF_BYTES, downloadBlob, formatBytes, sanitizeBaseName } from '../../lib/fileUtils';
 import { pdfjsLib } from '../../lib/pdfjsSetup';
 import { consumeToolHandoff } from '../../lib/toolHandoff';
-import { triggerPdfConvertRedirect } from '../../lib/pdfConvertRedirect';
 import { useToast } from '../../lib/toast';
 
 interface RenderedPage {
@@ -155,7 +154,6 @@ export function PdfToJpgTool() {
     }
 
     convertBusyRef.current = true;
-    triggerPdfConvertRedirect('pdf-to-jpg', (msg) => showToast(msg, 'info'));
     setError(null);
     clearRendered();
 

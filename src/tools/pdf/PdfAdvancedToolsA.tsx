@@ -16,8 +16,6 @@ import { FileDropzone } from '../../components/FileDropzone';
 import { pdfjsLib } from '../../lib/pdfjsSetup';
 import { buildPdfFromBlocks, htmlToDocBlocks, sanitizeWinAnsi, type DocBlock } from '../../lib/pdfDocBuilder';
 import { copyTextToClipboard, downloadBlob, formatBytes, MAX_PDF_BYTES, sanitizeBaseName } from '../../lib/fileUtils';
-import { triggerPdfConvertRedirect } from '../../lib/pdfConvertRedirect';
-import { useToast } from '../../lib/toast';
 
 /* =========================================================================
    7. PDF OCR (Real Tesseract.js OCR on Scanned PDFs)
@@ -31,7 +29,6 @@ const OCR_LANGUAGES = [
 ];
 
 export function PdfOcrTool() {
-  const { showToast } = useToast();
   const [file, setFile] = useState<File | null>(null);
   const [pageCount, setPageCount] = useState(0);
   const [lang, setLang] = useState('eng');
@@ -65,7 +62,6 @@ export function PdfOcrTool() {
   const runOcr = async () => {
     if (convertBusyRef.current || processing || !file) return;
     convertBusyRef.current = true;
-    triggerPdfConvertRedirect('pdf-ocr', (msg) => showToast(msg, 'info'));
     setProcessing(true);
     setError('');
     setExtractedText('');
@@ -275,7 +271,6 @@ function resolveRelativePath(baseDir: string, href: string): string {
 }
 
 export function EpubConverterTool() {
-  const { showToast } = useToast();
   const [file, setFile] = useState<File | null>(null);
   const [parsed, setParsed] = useState<ParsedEpub | null>(null);
   const [format, setFormat] = useState<'pdf' | 'txt' | 'html'>('pdf');
@@ -375,7 +370,6 @@ export function EpubConverterTool() {
   const handleExport = async () => {
     if (convertBusyRef.current || exporting || !parsed || !file) return;
     convertBusyRef.current = true;
-    triggerPdfConvertRedirect('epub-converter', (msg) => showToast(msg, 'info'));
     setExporting(true);
     setError('');
     try {
@@ -567,7 +561,6 @@ interface PdfAnnotation {
 }
 
 export function PdfFormFillerTool() {
-  const { showToast } = useToast();
   const [file, setFile] = useState<File | null>(null);
   const [pdfBytes, setPdfBytes] = useState<Uint8Array | null>(null);
   const [pageCount, setPageCount] = useState(0);
@@ -686,7 +679,6 @@ export function PdfFormFillerTool() {
   const exportAnnotatedPdf = async () => {
     if (convertBusyRef.current || exporting || !pdfBytes || !file) return;
     convertBusyRef.current = true;
-    triggerPdfConvertRedirect('pdf-form-filler', (msg) => showToast(msg, 'info'));
     setExporting(true);
     setError('');
     try {

@@ -37,7 +37,6 @@ import {
 } from '../../lib/fileUtils';
 import { pdfjsLib } from '../../lib/pdfjsSetup';
 import { consumeToolHandoff } from '../../lib/toolHandoff';
-import { triggerPdfConvertRedirect } from '../../lib/pdfConvertRedirect';
 import { useToast } from '../../lib/toast';
 import {
   buildPdfFromBlocks,
@@ -592,7 +591,6 @@ export function WordToPdfTool() {
   const handleConvert = async () => {
     if (convertBusyRef.current || converting || !file || blocks.length === 0) return;
     convertBusyRef.current = true;
-    triggerPdfConvertRedirect('word-to-pdf', (msg) => showToast(msg, 'info'));
     setConverting(true);
     setError(null);
 
@@ -995,7 +993,6 @@ export function PdfToWordTool() {
   const handleConvert = async () => {
     if (convertBusyRef.current || extracting || !file || !pdfData) return;
     convertBusyRef.current = true;
-    triggerPdfConvertRedirect('pdf-to-word', (msg) => showToast(msg, 'info'));
     setExtracting(true);
     setError(null);
     setDocxBlob(null);
@@ -1534,7 +1531,6 @@ export function ExcelToPdfTool() {
       return;
     }
     convertBusyRef.current = true;
-    triggerPdfConvertRedirect('excel-to-pdf', (msg) => showToast(msg, 'info'));
     setConverting(true);
     setError(null);
 
@@ -1962,7 +1958,6 @@ export function PdfToExcelTool() {
   const handleExtract = async () => {
     if (convertBusyRef.current || extracting || !pdfData) return;
     convertBusyRef.current = true;
-    triggerPdfConvertRedirect('pdf-to-excel', (msg) => showToast(msg, 'info'));
     setExtracting(true);
     setError(null);
     setTables([]);

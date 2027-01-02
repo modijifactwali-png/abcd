@@ -27,7 +27,6 @@ import {
 import { md5Bytes, bytesToHex, rc4 } from '../../lib/cryptoHash';
 import { pdfjsLib } from '../../lib/pdfjsSetup';
 import { consumeToolHandoff } from '../../lib/toolHandoff';
-import { triggerPdfConvertRedirect } from '../../lib/pdfConvertRedirect';
 import { useToast } from '../../lib/toast';
 
 /* ============================================================================
@@ -301,7 +300,6 @@ export function PdfPasswordProtectionTool() {
       return;
     }
     convertBusyRef.current = true;
-    triggerPdfConvertRedirect('pdf-password-protection', (msg) => showToast(msg, 'info'));
     setError(null);
     setProcessing(true);
     try {
@@ -438,7 +436,6 @@ export function PdfUnlockerTool() {
       return;
     }
     convertBusyRef.current = true;
-    triggerPdfConvertRedirect('pdf-unlocker', (msg) => showToast(msg, 'info'));
     setError(null);
     setProcessing(true);
     try {
@@ -781,7 +778,6 @@ export function PdfWatermarkTool() {
       return;
     }
     convertBusyRef.current = true;
-    triggerPdfConvertRedirect('pdf-watermark', (msg) => showToast(msg, 'info'));
     setProcessing(true);
     setError(null);
     try {
@@ -1298,7 +1294,6 @@ export function PdfPageNumberingTool() {
   const handleAddNumbers = async () => {
     if (convertBusyRef.current || processing || !file || !bytes) return;
     convertBusyRef.current = true;
-    triggerPdfConvertRedirect('pdf-page-numbering', (msg) => showToast(msg, 'info'));
     setProcessing(true);
     setError(null);
     try {

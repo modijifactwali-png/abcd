@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
 import { SITE_CONFIG, type AdPlacementKey } from '../config/siteConfig';
-import { AdsterraUnit } from './AdsterraUnit';
 
 declare global {
   interface Window {
@@ -9,48 +8,11 @@ declare global {
 }
 
 /**
- * Unified responsive advertisement placement container.
- *
- * When Adsterra is enabled in `SITE_CONFIG.adsterra.enabled`, maps each safe layout
- * placement to the exact supplied Adsterra ad unit without disrupting controls or layout:
- *  - `toolAfterMain` / `homepageContent`: Native Banner
- *  - `longContent`: Banner 300×250
- *  - `categoryContent` / `responsiveBanner`: Banner 728×90 (desktop) / Banner 320×50 (mobile/tablet)
- *  - `desktopSidebar`: Banner 160×600 (wide desktop sidebar >= 1280px only)
- *
- * Falls back to Google AdSense only if Adsterra is disabled and AdSense credentials are active.
+ * Reserved, policy-compliant Google AdSense placement container.
+ * Renders nothing unless `SITE_CONFIG.ads.enabled` is true and real
+ * publisher and slot credentials are configured.
  */
 export function AdSlot({
-  placement,
-  className = '',
-}: {
-  placement: AdPlacementKey;
-  className?: string;
-}) {
-  if (SITE_CONFIG.adsterra.enabled) {
-    switch (placement) {
-      case 'toolAfterMain':
-      case 'homepageContent':
-        return <AdsterraUnit unit="native" className={className} />;
-      case 'longContent':
-        return <AdsterraUnit unit="banner300x250" className={className} />;
-      case 'categoryContent':
-      case 'responsiveBanner':
-        return (
-          <>
-            <AdsterraUnit unit="banner728x90" className={className} />
-            <AdsterraUnit unit="banner320x50" className={className} />
-          </>
-        );
-      case 'desktopSidebar':
-        return <AdsterraUnit unit="banner160x600" className={className} />;
-    }
-  }
-
-  return <AdSenseSlot placement={placement} className={className} />;
-}
-
-function AdSenseSlot({
   placement,
   className = '',
 }: {

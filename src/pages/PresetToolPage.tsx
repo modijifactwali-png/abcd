@@ -6,8 +6,6 @@ import { Link } from '../lib/router';
 import { useSEO } from '../lib/seo';
 import { ToolBadgeIcon } from '../components/ToolIcon';
 import { AdSlot } from '../components/AdSlot';
-import { SITE_CONFIG } from '../config/siteConfig';
-import { useAdvertisingAllowed, useMediaQuery } from '../lib/adsterra';
 
 const ImageCompressorTool = lazy(() =>
   import('../tools/image/ImageCompressorTool').then((m) => ({ default: m.ImageCompressorTool }))
@@ -94,20 +92,8 @@ export function PresetToolPage({ preset }: PresetToolPageProps) {
     }
   };
 
-  const advertisingAllowed = useAdvertisingAllowed();
-  const isWideDesktop = useMediaQuery('(min-width: 1280px)');
-  const showDesktopSidebar =
-    SITE_CONFIG.adsterra.enabled && advertisingAllowed && isWideDesktop;
-
   return (
-    <div
-      className={`mx-auto px-4 py-8 sm:px-6 lg:px-8 ${
-        showDesktopSidebar
-          ? 'max-w-[1320px] xl:flex xl:items-start xl:justify-center xl:gap-6'
-          : 'max-w-6xl'
-      }`}
-    >
-      <div className="min-w-0 flex-1 max-w-6xl">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-xs text-[#64748B]">
         <Link to="/" className="hover:text-[#2563EB] transition-colors">
@@ -298,13 +284,6 @@ export function PresetToolPage({ preset }: PresetToolPageProps) {
       )}
 
       <AdSlot placement="responsiveBanner" />
-      </div>
-
-      {showDesktopSidebar && (
-        <div className="hidden xl:block xl:w-[178px] xl:shrink-0 xl:sticky xl:top-24">
-          <AdSlot placement="desktopSidebar" />
-        </div>
-      )}
     </div>
   );
 }
